@@ -253,6 +253,32 @@ const people: Person[] = [
     href: "https://provost.cornell.edu/leadership/paul-krause/",
   },
   {
+    name: "Bruce Tracey",
+    title: "Kenneth and Marjorie Blanchard Professor of Human Resource Management; Area Chair for Management and Organizations",
+    src: "/images/people/bruce-tracey.jpg",
+  },
+  {
+    name: "Erica Kyrst",
+    title: "Assistant Vice President for Career & Professional Development",
+    src: "/images/people/erica-kyrst.jpg",
+  },
+  {
+    name: "Jessamyn Perlus",
+    title: "Director of Career Advising, Training and Development",
+    src: "/images/people/jessamyn-perlus.jpg",
+    imageClassName: "object-[50%_20%]",
+  },
+  {
+    name: "Clayton Cohn",
+    title: "Postdoctoral Associate",
+    src: "/images/people/clayton-cohn.jpg",
+  },
+  {
+    name: "Bakhtawar Ahtisham",
+    title: "PhD Student in Information Science",
+    src: "/images/people/bakhtawar-ahtisham.jpg",
+  },
+  {
     name: "Haocheng Zhang",
     title: "Master's Student in Information Science",
     src: "/images/people/haocheng-zhang-2026.jpg",
@@ -265,14 +291,25 @@ const people: Person[] = [
     href: "https://bowers.cornell.edu/people/jinsook-lee",
   },
   {
-    name: "Diyang Lin",
-    title: "PhD Student",
-    src: "/images/people/diyang-lin.jpeg",
+    name: "Snehashish",
+    title: "Engineer",
+    src: "/images/people/snehashish.jpg",
   },
   {
     name: "Andrew Chun",
     title: "Undergraduate Student",
     src: "/images/people/andrew-chun.jpeg",
+  },
+  {
+    name: "Tanvi Mavani",
+    title: "Undergraduate Student",
+    src: "/images/people/tanvi-mavani.jpg",
+  },
+  {
+    name: "Ben Jordan",
+    title: "Undergraduate Student",
+    src: "/images/people/ben-jordan.jpg",
+    imageClassName: "object-[50%_20%]",
   },
 ];
 
