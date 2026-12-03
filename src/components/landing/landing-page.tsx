@@ -3,8 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ComponentProps, ComponentType, ReactNode } from "react";
-import { useRef } from "react";
-import { MotionConfig, motion, useReducedMotion, useScroll, useTransform, type Variants } from "motion/react";
+import { useRef, useState } from "react";
+import { MotionConfig, motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform, type Variants } from "motion/react";
 import {
   ArrowRightIcon,
   BadgeCheckIcon,
@@ -14,12 +14,15 @@ import {
   FileSearchIcon,
   HandshakeIcon,
   MailIcon,
+  MapPinIcon,
+  MenuIcon,
   MessageSquareTextIcon,
   PresentationIcon,
   RefreshCcwIcon,
   SearchCheckIcon,
   ShieldCheckIcon,
   UsersIcon,
+  XIcon,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -55,8 +58,15 @@ type LogoAsset = {
 
 const smoothEase: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const contactHref = "https://cornell.ca1.qualtrics.com/jfe/form/SV_bKKQKsOe0Y54mYm";
-const sectionHeadingClass = "mt-5 text-4xl font-semibold leading-[1.08] text-[#1f1f1f] sm:text-5xl xl:text-6xl";
-const invertedSectionHeadingClass = "mt-5 text-4xl font-semibold leading-[1.08] sm:text-5xl xl:text-6xl";
+// Shared type scale and surfaces so every section reads at the same rhythm.
+const headingSizeClass = "text-balance text-3xl font-semibold leading-[1.1] tracking-[-0.02em] sm:text-4xl lg:text-[2.75rem]";
+const sectionHeadingClass = cn("mt-4 text-[#1f1f1f]", headingSizeClass);
+const leadClass = "text-pretty text-lg leading-8 text-[#555]";
+const sectionClass = "scroll-mt-16 px-5 py-20 lg:px-8 lg:py-24";
+const containerClass = "mx-auto max-w-[1240px]";
+const cardClass =
+  "rounded-2xl border border-[#e6e0d8] bg-white shadow-[0_1px_2px_rgba(31,31,31,0.04)] transition-[border-color,box-shadow] duration-300 hover:border-[#b31b1b]/25 hover:shadow-[0_20px_44px_-24px_rgba(80,48,30,0.28)]";
+const pillButtonClass = "h-12 rounded-full px-6 text-sm font-semibold";
 
 const revealVariants: Variants = {
   hidden: { opacity: 0, y: 28 },
@@ -445,13 +455,52 @@ function StaggerGroup({ children, className }: { children: ReactNode; className?
   );
 }
 
-function SectionLabel({ children }: { children: ReactNode }) {
-  return <p className="text-xs font-bold uppercase text-[#b31b1b]">{children}</p>;
+function SectionLabel({ children, tone = "default" }: { children: ReactNode; tone?: "default" | "inverted" }) {
+  const inverted = tone === "inverted";
+
+  return (
+    <p className={cn("inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.14em]", inverted ? "text-white/80" : "text-[#b31b1b]")}>
+      <span aria-hidden="true" className={cn("h-px w-6", inverted ? "bg-white/60" : "bg-[#b31b1b]")} />
+      {children}
+    </p>
+  );
+}
+
+function SectionHeader({
+  label,
+  title,
+  lead,
+  align = "split",
+}: {
+  label: string;
+  title: ReactNode;
+  lead?: ReactNode;
+  align?: "split" | "center";
+}) {
+  if (align === "center") {
+    return (
+      <Reveal className="mx-auto max-w-2xl text-center">
+        <SectionLabel>{label}</SectionLabel>
+        <h2 className={sectionHeadingClass}>{title}</h2>
+        {lead ? <p className={cn(leadClass, "mt-5")}>{lead}</p> : null}
+      </Reveal>
+    );
+  }
+
+  return (
+    <Reveal className="grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-end lg:gap-16">
+      <div>
+        <SectionLabel>{label}</SectionLabel>
+        <h2 className={cn(sectionHeadingClass, "max-w-2xl")}>{title}</h2>
+      </div>
+      {lead ? <p className={cn(leadClass, "max-w-xl lg:pb-1")}>{lead}</p> : null}
+    </Reveal>
+  );
 }
 
 function LogoTile({ logo }: { logo: LogoAsset }) {
   return (
-    <div className="inline-flex min-h-16 items-center justify-center gap-3 py-2">
+    <div className="inline-flex items-center justify-center gap-3">
       {logo.mark ? (
         <Image
           alt=""
@@ -475,37 +524,122 @@ function LogoTile({ logo }: { logo: LogoAsset }) {
   );
 }
 
-function FrameworkPillar({ item }: { item: (typeof frameworkPillars)[number] }) {
-  const Icon = item.icon;
-
-  return (
-    <motion.article className="border-t border-[#d8d2ca] pt-7" variants={revealVariants}>
-      <IconFrame icon={Icon} />
-      <h3 className="mt-8 text-3xl font-semibold leading-tight text-[#1f1f1f]">{item.title}</h3>
-      <p className="mt-4 max-w-sm text-base leading-7 text-[#555]">{item.text}</p>
-    </motion.article>
-  );
-}
-
 function AIWMark() {
   return (
     <div className="flex items-center gap-3">
-      <div className="grid size-11 place-items-center rounded-md border border-white/30 bg-white/95 p-1.5 shadow-sm backdrop-blur">
-        <Image alt="" className="size-8 object-contain" height={64} src={withSiteBasePath("/images/aiw-logo.png")} unoptimized width={64} />
+      <div className="grid size-10 place-items-center rounded-xl bg-white/95 p-1.5 shadow-sm">
+        <Image alt="" className="size-7 object-contain" height={64} src={withSiteBasePath("/images/aiw-logo.png")} unoptimized width={64} />
       </div>
       <div>
-        <p className="text-base font-bold leading-none text-white">AI-Ready Workforce Initiative</p>
-        <p className="mt-1 text-sm leading-none text-white/68">Cornell University</p>
+        <p className="text-[15px] font-semibold leading-none text-white">AI-Ready Workforce Initiative</p>
+        <p className="mt-1 text-[13px] leading-none text-white/65">Cornell University</p>
       </div>
     </div>
+  );
+}
+
+function SiteHeader() {
+  const reducedMotion = useReducedMotion();
+  const { scrollY } = useScroll();
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useMotionValueEvent(scrollY, "change", (value) => {
+    setScrolled(value > 24);
+  });
+
+  const solid = scrolled || menuOpen;
+
+  return (
+    <motion.header
+      animate={reducedMotion ? undefined : "visible"}
+      className={cn(
+        "fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-300",
+        solid ? "border-b border-white/10 bg-[#120f0d]/85 backdrop-blur-md" : "border-b border-transparent bg-transparent",
+      )}
+      initial={reducedMotion ? undefined : "hidden"}
+      variants={heroVariants}
+    >
+      <nav aria-label="Main navigation" className="mx-auto flex h-16 max-w-[1304px] items-center justify-between gap-5 px-5 lg:h-[72px] lg:px-8">
+        <Link href="/" aria-label="AI-Ready Workforce home">
+          <AIWMark />
+        </Link>
+        <div className="hidden items-center gap-1 lg:flex">
+          {navItems.map((item) => (
+            <a key={item.href} className="rounded-full px-3.5 py-2 text-sm font-medium text-white/80 transition hover:bg-white/10 hover:text-white" href={item.href}>
+              {item.label}
+            </a>
+          ))}
+          <a className="ml-3 rounded-full bg-white px-4 py-2 text-sm font-semibold text-[#b31b1b] transition hover:bg-[#f2e9e4]" href={contactHref}>
+            Contact
+          </a>
+        </div>
+        <button
+          aria-controls="mobile-menu"
+          aria-expanded={menuOpen}
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          className="grid size-10 place-items-center rounded-full border border-white/20 text-white transition hover:bg-white/10 lg:hidden"
+          onClick={() => setMenuOpen((open) => !open)}
+          type="button"
+        >
+          {menuOpen ? <XIcon className="size-5" /> : <MenuIcon className="size-5" />}
+        </button>
+      </nav>
+      {menuOpen ? (
+        <div id="mobile-menu" className="border-t border-white/10 px-5 pb-5 pt-2 lg:hidden">
+          <div className="grid gap-1">
+            {navItems.map((item) => (
+              <a key={item.href} className="rounded-lg px-3 py-3 text-base font-medium text-white/85 transition hover:bg-white/10 hover:text-white" href={item.href} onClick={() => setMenuOpen(false)}>
+                {item.label}
+              </a>
+            ))}
+            <a className="mt-2 rounded-full bg-white px-4 py-3 text-center text-sm font-semibold text-[#b31b1b]" href={contactHref} onClick={() => setMenuOpen(false)}>
+              Contact the team
+            </a>
+          </div>
+        </div>
+      ) : null}
+    </motion.header>
   );
 }
 
 function IconFrame({ icon: Icon, className }: { icon: IconComponent; className?: string }) {
   return (
-    <div className={cn("grid size-10 place-items-center border border-[#b31b1b]/30 bg-[#fff7f5] text-[#b31b1b]", className)}>
+    <div className={cn("grid size-11 shrink-0 place-items-center rounded-xl bg-[#b31b1b]/[0.07] text-[#b31b1b] ring-1 ring-inset ring-[#b31b1b]/15", className)}>
       <Icon className="size-5" />
     </div>
+  );
+}
+
+function StepNumber({ index, prefix }: { index: number; prefix?: string }) {
+  return (
+    <span className="font-mono text-xs font-medium tracking-wide text-[#9b9b9b]">
+      {prefix ? `${prefix} ` : null}
+      {String(index + 1).padStart(2, "0")}
+    </span>
+  );
+}
+
+function ProblemCard({ item, index }: { item: (typeof problemSignals)[number]; index: number }) {
+  return (
+    <motion.article className={cn(cardClass, "relative overflow-hidden p-7")} variants={revealVariants}>
+      <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-[#b31b1b]" />
+      <StepNumber index={index} />
+      <h3 className="mt-4 text-xl font-semibold leading-snug text-[#1f1f1f]">{item.title}</h3>
+      <p className="mt-3 text-base leading-7 text-[#555]">{item.text}</p>
+    </motion.article>
+  );
+}
+
+function FrameworkPillar({ item }: { item: (typeof frameworkPillars)[number] }) {
+  const Icon = item.icon;
+
+  return (
+    <motion.article className={cn(cardClass, "p-8")} variants={revealVariants}>
+      <IconFrame icon={Icon} className="size-12" />
+      <h3 className="mt-6 text-2xl font-semibold leading-tight tracking-[-0.01em] text-[#1f1f1f]">{item.title}</h3>
+      <p className="mt-3 text-base leading-7 text-[#555]">{item.text}</p>
+    </motion.article>
   );
 }
 
@@ -513,28 +647,32 @@ function PrincipleCard({ item, index }: { item: (typeof designPrinciples)[number
   const Icon = item.icon;
 
   return (
-    <motion.article
-      className="min-h-[260px] border border-[#d8d2ca] bg-white p-7 transition-colors duration-300 hover:border-[#b31b1b]/40 hover:bg-[#fff7f5]"
-      variants={revealVariants}
-    >
-      <div className="flex items-center justify-between gap-5">
-        <IconFrame icon={Icon} />
-        <span className="font-mono text-sm text-[#9b9b9b]">0{index + 1}</span>
+    <motion.article className={cn(cardClass, "flex gap-5 p-7")} variants={revealVariants}>
+      <IconFrame icon={Icon} />
+      <div className="min-w-0 flex-1">
+        <div className="flex items-start justify-between gap-4">
+          <h3 className="text-xl font-semibold leading-snug text-[#1f1f1f]">{item.title}</h3>
+          <span className="pt-1.5">
+            <StepNumber index={index} />
+          </span>
+        </div>
+        <p className="mt-2 text-base leading-7 text-[#555]">{item.text}</p>
       </div>
-      <h3 className="mt-10 text-2xl font-semibold leading-tight text-[#1f1f1f]">{item.title}</h3>
-      <p className="mt-4 text-base leading-7 text-[#555]">{item.text}</p>
     </motion.article>
   );
 }
 
-function PracticeNode({ item }: { item: (typeof practices)[number] }) {
+function PracticeNode({ item, index }: { item: (typeof practices)[number]; index: number }) {
   const Icon = item.icon;
 
   return (
-    <motion.article className="border-l border-[#d8d2ca] bg-white p-5 transition-colors duration-300 hover:border-[#b31b1b]" variants={revealVariants}>
-      <IconFrame icon={Icon} className="size-9" />
-      <h3 className="mt-7 text-2xl font-semibold leading-none text-[#b31b1b]">{item.title}</h3>
-      <p className="mt-4 text-sm leading-6 text-[#555]">{item.text}</p>
+    <motion.article className={cn(cardClass, "p-6")} variants={revealVariants}>
+      <div className="flex items-center justify-between gap-4">
+        <IconFrame icon={Icon} className="size-10" />
+        <span className="text-xs font-semibold uppercase tracking-[0.12em] text-[#b31b1b]">Step {String(index + 1).padStart(2, "0")}</span>
+      </div>
+      <h3 className="mt-5 text-xl font-semibold leading-tight text-[#1f1f1f]">{item.title}</h3>
+      <p className="mt-2 text-[15px] leading-7 text-[#555]">{item.text}</p>
     </motion.article>
   );
 }
@@ -543,10 +681,10 @@ function GrowthValidationCard({ item }: { item: (typeof growthValidationItems)[n
   const Icon = item.icon;
 
   return (
-    <motion.article className="bg-white p-7 transition-colors duration-300 hover:bg-[#fff7f5]" variants={revealVariants}>
+    <motion.article className={cn(cardClass, "p-7")} variants={revealVariants}>
       <IconFrame icon={Icon} />
-      <h3 className="mt-8 text-2xl font-semibold leading-tight text-[#1f1f1f]">{item.title}</h3>
-      <p className="mt-4 text-base leading-7 text-[#555]">{item.text}</p>
+      <h3 className="mt-6 text-xl font-semibold leading-snug text-[#1f1f1f]">{item.title}</h3>
+      <p className="mt-2 text-base leading-7 text-[#555]">{item.text}</p>
     </motion.article>
   );
 }
@@ -554,19 +692,19 @@ function GrowthValidationCard({ item }: { item: (typeof growthValidationItems)[n
 function PersonCard({ person }: { person: Person }) {
   const content = (
     <>
-      <div className="relative aspect-square overflow-hidden bg-[#e8e2dc]">
+      <div className="relative aspect-square overflow-hidden rounded-2xl bg-[#e8e2dc] ring-1 ring-inset ring-black/5">
         <Image
           alt={`${person.name} headshot`}
-          className={cn("object-cover", person.imageClassName)}
+          className={cn("object-cover transition-transform duration-500 group-hover:scale-[1.03]", person.imageClassName)}
           fill
           quality={90}
-          sizes="(min-width: 1024px) 320px, (min-width: 768px) 34vw, 100vw"
+          sizes="(min-width: 1024px) 260px, (min-width: 768px) 30vw, 50vw"
           src={withSiteBasePath(person.src)}
         />
       </div>
-      <div className="border-b border-[#d8d2ca] py-4 text-center">
-        <h3 className="text-lg font-semibold leading-tight text-[#1f1f1f]">{person.name}</h3>
-        <p className="mt-2 text-sm leading-6 text-[#555]">{person.title}</p>
+      <div className="px-1 pt-4 text-center">
+        <h3 className="text-base font-semibold leading-snug text-[#1f1f1f] sm:text-lg">{person.name}</h3>
+        <p className="mt-1 text-[13px] leading-5 text-[#555] sm:text-sm sm:leading-6">{person.title}</p>
       </div>
     </>
   );
@@ -574,7 +712,7 @@ function PersonCard({ person }: { person: Person }) {
   return (
     <motion.article className="group" variants={revealVariants}>
       {person.href ? (
-        <a className="block transition duration-300 hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b31b1b]" href={person.href} rel="noreferrer" target="_blank">
+        <a className="block rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b31b1b]" href={person.href} rel="noreferrer" target="_blank">
           {content}
         </a>
       ) : (
@@ -596,6 +734,7 @@ export function AIWLandingPage() {
 
   return (
     <MotionConfig reducedMotion="user" transition={{ ease: smoothEase }}>
+      <SiteHeader />
       <main className="min-h-screen overflow-x-hidden bg-[#fbfaf7] text-[#1f1f1f]">
         <section ref={heroRef} id="about" className="relative min-h-[100svh] overflow-hidden bg-[#120f0d] text-white">
           <motion.div className="absolute inset-0" style={reducedMotion ? undefined : { y: heroImageY }}>
@@ -611,96 +750,75 @@ export function AIWLandingPage() {
           </motion.div>
           <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(12,13,18,0.88)_0%,rgba(12,13,18,0.58)_38%,rgba(12,13,18,0.1)_72%)]" />
           <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(12,13,18,0.45)_0%,rgba(12,13,18,0)_44%,rgba(12,13,18,0.7)_100%)]" />
-          <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-[1440px] flex-col px-5 py-5 lg:px-8">
-            <motion.nav
+          <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-[1304px] items-center px-5 pb-16 pt-28 lg:px-8 lg:pb-20 lg:pt-32">
+            <motion.div
               animate={reducedMotion ? undefined : "visible"}
-              aria-label="Main navigation"
-              className="flex items-center justify-between gap-5"
+              className="max-w-4xl"
               initial={reducedMotion ? undefined : "hidden"}
-              variants={heroVariants}
+              style={reducedMotion ? undefined : { y: heroTextY }}
+              variants={staggerVariants}
             >
-              <Link href="/" aria-label="AI-Ready Workforce home">
-                <AIWMark />
-              </Link>
-              <div className="hidden items-center gap-8 lg:flex">
-                {navItems.map((item) => (
-                  <a key={item.href} className="text-sm font-semibold text-white/82 transition hover:text-white" href={item.href}>
-                    {item.label}
-                  </a>
-                ))}
-              </div>
-            </motion.nav>
-
-            <div className="grid flex-1 items-center py-16 lg:py-20">
-              <motion.div
-                animate={reducedMotion ? undefined : "visible"}
-                className="max-w-5xl"
-                initial={reducedMotion ? undefined : "hidden"}
-                style={reducedMotion ? undefined : { y: heroTextY }}
-                variants={staggerVariants}
+              <motion.p
+                className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-medium tracking-wide text-white/85 backdrop-blur-md"
+                variants={heroVariants}
               >
-                <motion.h1 className="mt-7 max-w-[340px] text-[clamp(2.3rem,9.4vw,6.4rem)] font-semibold leading-[0.96] text-white sm:max-w-[1160px]" variants={heroVariants}>
-                  Measure and Grow AI-ready workforce skills with realistic work simulations.
-                </motion.h1>
-                <motion.p className="mt-7 max-w-[340px] text-lg leading-7 text-white/78 sm:max-w-2xl sm:text-xl sm:leading-8" variants={heroVariants}>
-                  We create AI-scaled, case-based simulations that reveal how people use AI, adapt to feedback, and collaborate with others under realistic workplace constraints.
-                </motion.p>
-                <motion.div className="mt-10 grid max-w-[340px] gap-3 sm:flex sm:max-w-none sm:flex-wrap sm:[&>div]:w-auto [&>div]:w-full" variants={heroVariants}>
-                  <CtaButton className="h-12 w-full rounded-md bg-[#b31b1b] px-6 text-sm font-semibold text-white shadow-[0_18px_40px_rgba(179,27,27,0.35)] hover:bg-[#8f1414] sm:w-auto" href="#evidence" size="lg">
-                    Explore the model
-                    <ArrowRightIcon data-icon="inline-end" />
-                  </CtaButton>
-                  <CtaButton className="h-12 w-full rounded-md border-white/30 bg-white/10 px-6 text-sm font-semibold text-white backdrop-blur-md hover:bg-white/18 sm:w-auto" href="#team" size="lg" variant="outline">
-                    Meet our team
-                  </CtaButton>
-                </motion.div>
+                <span aria-hidden="true" className="size-1.5 rounded-full bg-white" />
+                A Cornell University research initiative
+              </motion.p>
+              <motion.h1
+                className="mt-6 text-balance text-[clamp(2.5rem,6vw,4.75rem)] font-semibold leading-[1.02] tracking-[-0.03em] text-white"
+                variants={heroVariants}
+              >
+                Measure and Grow AI-ready workforce skills with realistic work simulations.
+              </motion.h1>
+              <motion.p className="mt-6 max-w-2xl text-pretty text-lg leading-8 text-white/80 sm:text-xl sm:leading-9" variants={heroVariants}>
+                We create AI-scaled, case-based simulations that reveal how people use AI, adapt to feedback, and collaborate with others under realistic workplace constraints.
+              </motion.p>
+              <motion.div className="mt-10 flex flex-col gap-3 sm:flex-row [&>div]:w-full sm:[&>div]:w-auto" variants={heroVariants}>
+                <CtaButton
+                  className={cn(pillButtonClass, "w-full bg-[#b31b1b] text-white shadow-[0_12px_32px_-12px_rgba(179,27,27,0.7)] hover:bg-[#8f1414] sm:w-auto")}
+                  href="#evidence"
+                  size="lg"
+                >
+                  Explore the model
+                  <ArrowRightIcon data-icon="inline-end" />
+                </CtaButton>
+                <CtaButton
+                  className={cn(pillButtonClass, "w-full border-white/30 bg-white/10 text-white backdrop-blur-md hover:bg-white/20 hover:text-white sm:w-auto")}
+                  href="#team"
+                  size="lg"
+                  variant="outline"
+                >
+                  Meet our team
+                </CtaButton>
               </motion.div>
-            </div>
+            </motion.div>
           </div>
         </section>
 
-        <section id="problem" className="border-y border-[#d8d2ca] bg-[#fbfaf7] px-5 py-20 lg:px-8 lg:py-28">
-          <div className="mx-auto max-w-[1320px]">
-            <Reveal className="grid items-end gap-8 lg:grid-cols-[1.15fr_0.85fr]">
-              <div>
-                <SectionLabel>Problem</SectionLabel>
-                <h2 className={sectionHeadingClass}>
-                  <span className="block sm:whitespace-nowrap">Workforce decisions</span>{" "}
-                  <span className="block sm:whitespace-nowrap">need better evidence</span>{" "}
-                  <span className="block sm:whitespace-nowrap">of real capability.</span>
-                </h2>
-              </div>
-              <p className="max-w-xl text-xl leading-9 text-[#444]">
-                Employers need to see how people frame problems, use AI, evaluate evidence, adapt to feedback, and communicate decisions in role-relevant work.
-              </p>
-            </Reveal>
-            <StaggerGroup className="mt-12 grid gap-px bg-[#d8d2ca] lg:grid-cols-3">
-              {problemSignals.map((item) => (
-                <motion.article key={item.title} className="bg-white p-7" variants={revealVariants}>
-                  <h3 className="text-2xl font-semibold leading-tight text-[#1f1f1f]">{item.title}</h3>
-                  <p className="mt-5 text-base leading-7 text-[#555]">{item.text}</p>
-                </motion.article>
+        <section id="problem" className={cn(sectionClass, "bg-[#fbfaf7]")}>
+          <div className={containerClass}>
+            <SectionHeader
+              label="Problem"
+              title="Workforce decisions need better evidence of real capability."
+              lead="Employers need to see how people frame problems, use AI, evaluate evidence, adapt to feedback, and communicate decisions in role-relevant work."
+            />
+            <StaggerGroup className="mt-12 grid gap-5 lg:grid-cols-3">
+              {problemSignals.map((item, index) => (
+                <ProblemCard key={item.title} index={index} item={item} />
               ))}
             </StaggerGroup>
           </div>
         </section>
 
-        <section id="framework" className="border-b border-[#d8d2ca] bg-[#fbfaf7] px-5 py-20 lg:px-8 lg:py-28">
-          <div className="mx-auto max-w-[1320px]">
-            <Reveal className="grid items-end gap-8 lg:grid-cols-[1.25fr_0.75fr]">
-              <div>
-                <SectionLabel>Framework</SectionLabel>
-                <h2 className={cn(sectionHeadingClass, "max-w-none")}>
-                  <span className="lg:block lg:whitespace-nowrap">Three competencies</span>{" "}
-                  <span className="lg:block lg:whitespace-nowrap">define AI-ready work.</span>
-                </h2>
-              </div>
-              <p className="max-w-xl text-xl leading-9 text-[#444]">
-                Our framework separates practical AI use from the human capabilities that make AI-supported work effective, trustworthy, and learnable.
-              </p>
-            </Reveal>
-
-            <StaggerGroup className="mt-14 grid gap-10 md:grid-cols-3">
+        <section id="framework" className={cn(sectionClass, "bg-white")}>
+          <div className={containerClass}>
+            <SectionHeader
+              label="Framework"
+              title="Three competencies define AI-ready work."
+              lead="Our framework separates practical AI use from the human capabilities that make AI-supported work effective, trustworthy, and learnable."
+            />
+            <StaggerGroup className="mt-12 grid gap-5 md:grid-cols-3">
               {frameworkPillars.map((item) => (
                 <FrameworkPillar key={item.title} item={item} />
               ))}
@@ -708,21 +826,14 @@ export function AIWLandingPage() {
           </div>
         </section>
 
-        <section id="evidence" className="relative border-b border-[#d8d2ca] bg-white px-5 py-20 lg:px-8 lg:py-28">
-          <div className="mx-auto max-w-[1320px]">
-            <Reveal className="grid items-end gap-10 lg:grid-cols-[1fr_0.7fr]">
-              <div>
-                <SectionLabel>Design principles</SectionLabel>
-                <h2 className={cn(sectionHeadingClass, "max-w-4xl")}>
-                  Case-based simulations that make work visible.
-                </h2>
-              </div>
-              <p className="max-w-xl text-lg leading-8 text-[#555]">
-                Each simulation links role-relevant tasks, source materials, AI collaboration, work artifacts, and reviewer evidence into an inspectable assessment record.
-              </p>
-            </Reveal>
-
-            <StaggerGroup className="mt-14 grid gap-4 md:grid-cols-2">
+        <section id="evidence" className={cn(sectionClass, "bg-[#fbfaf7]")}>
+          <div className={containerClass}>
+            <SectionHeader
+              label="Design principles"
+              title="Case-based simulations that make work visible."
+              lead="Each simulation links role-relevant tasks, source materials, AI collaboration, work artifacts, and reviewer evidence into an inspectable assessment record."
+            />
+            <StaggerGroup className="mt-12 grid gap-5 md:grid-cols-2">
               {designPrinciples.map((item, index) => (
                 <PrincipleCard key={item.title} index={index} item={item} />
               ))}
@@ -730,88 +841,63 @@ export function AIWLandingPage() {
           </div>
         </section>
 
-        <section id="practices" className="border-b border-[#d8d2ca] bg-[#fbfaf7] px-5 py-20 lg:px-8 lg:py-28">
-          <div className="mx-auto max-w-[1320px]">
-            <Reveal className="grid items-end gap-8 lg:grid-cols-[1fr_0.62fr]">
-              <div>
-                <SectionLabel>Six practices</SectionLabel>
-                <h2 className={cn(sectionHeadingClass, "max-w-4xl")}>
-                  A common work pattern reveals AI-ready behavior.
-                </h2>
-              </div>
-              <p className="max-w-xl text-lg leading-8 text-[#555]">
-                Across roles, simulations follow a shared pattern: plan the work, prepare the evidence, collaborate with AI, adapt through feedback, and deliver a decision-ready artifact.
-              </p>
-            </Reveal>
-
-            <StaggerGroup className="mt-14 grid gap-px bg-[#d8d2ca] md:grid-cols-2 lg:grid-cols-6">
-              {practices.map((item) => (
-                <PracticeNode key={item.title} item={item} />
+        <section id="practices" className={cn(sectionClass, "bg-white")}>
+          <div className={containerClass}>
+            <SectionHeader
+              label="Six practices"
+              title="A common work pattern reveals AI-ready behavior."
+              lead="Across roles, simulations follow a shared pattern: plan the work, prepare the evidence, collaborate with AI, adapt through feedback, and deliver a decision-ready artifact."
+            />
+            <StaggerGroup className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {practices.map((item, index) => (
+                <PracticeNode key={item.title} index={index} item={item} />
               ))}
             </StaggerGroup>
           </div>
         </section>
 
-        <section className="border-b border-[#d8d2ca] bg-white px-5 py-20 lg:px-8 lg:py-28">
-          <div className="mx-auto grid max-w-[1320px] gap-10 lg:grid-cols-[0.78fr_1fr] lg:items-center">
+        <section className={cn(sectionClass, "bg-[#fbfaf7]")}>
+          <div className={cn(containerClass, "grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)] lg:items-center lg:gap-16")}>
             <Reveal>
               <SectionLabel>Assessment evidence loop</SectionLabel>
-              <h2 className={cn(sectionHeadingClass, "max-w-3xl")}>
-                AI scales the evidence. Humans own the decision.
-              </h2>
-              <p className="mt-7 max-w-xl text-lg leading-8 text-[#555]">
+              <h2 className={cn(sectionHeadingClass, "max-w-xl")}>AI scales the evidence. Humans own the decision.</h2>
+              <p className={cn(leadClass, "mt-5 max-w-xl")}>
                 The system is designed around visible behavioral evidence, reviewer calibration, feedback, and partner learning—not opaque scores.
               </p>
             </Reveal>
-            <Reveal className="overflow-hidden rounded-lg border border-[#d8d2ca] bg-white shadow-[0_24px_70px_rgba(80,48,30,0.08)]">
-              <div className="relative aspect-[16/10] min-h-[340px]">
+            <Reveal className="overflow-hidden rounded-2xl border border-[#e6e0d8] bg-white p-2 shadow-[0_30px_70px_-30px_rgba(80,48,30,0.3)]">
+              <div className="relative aspect-[16/10] overflow-hidden rounded-xl">
                 <Image
                   alt="Light assessment evidence loop connecting simulation, evidence, review, and scoring"
                   className="object-cover"
                   fill
-                  sizes="(min-width: 1024px) 720px, 100vw"
+                  sizes="(min-width: 1024px) 680px, 100vw"
                   src={withSiteBasePath("/images/aiw-assessment-loop-light.png")}
                 />
               </div>
             </Reveal>
           </div>
         </section>
-        
-        <section className="border-b border-[#d8d2ca] bg-[#fbfaf7] px-5 py-20 lg:px-8 lg:py-28">
-          <div className="mx-auto max-w-[1320px]">
-            <Reveal className="grid items-end gap-8 lg:grid-cols-[1fr_0.85fr]">
-              <div>
-                <SectionLabel>Growth and validation</SectionLabel>
-                <h2 className={cn(sectionHeadingClass, "max-w-2xl")}>
-                  <span className="block sm:whitespace-nowrap">Measure capability.</span>{" "}
-                  <span className="block sm:whitespace-nowrap">Help people improve.</span>
-                </h2>
-              </div>
-              <p className="max-w-2xl text-xl leading-9 text-[#444]">
-                Simulations can support hiring and promotion, but also upskilling, internal mobility, and workforce-wide AI-readiness assessment. Participants receive feedback, try again, and show how quickly they adapt.
-              </p>
-            </Reveal>
 
-            <StaggerGroup className="mt-14 grid gap-px bg-[#d8d2ca] md:grid-cols-3">
+        <section className={cn(sectionClass, "bg-white")}>
+          <div className={containerClass}>
+            <SectionHeader
+              label="Growth and validation"
+              title="Measure capability. Help people improve."
+              lead="Simulations can support hiring and promotion, but also upskilling, internal mobility, and workforce-wide AI-readiness assessment. Participants receive feedback, try again, and show how quickly they adapt."
+            />
+            <StaggerGroup className="mt-12 grid gap-5 md:grid-cols-3">
               {growthValidationItems.map((item) => (
                 <GrowthValidationCard key={item.title} item={item} />
               ))}
             </StaggerGroup>
           </div>
         </section>
-        
-        <section id="team" className="border-b border-[#d8d2ca] bg-[#fbfaf7] px-5 py-20 lg:px-8 lg:py-28">
-          <div className="mx-auto max-w-[1320px]">
-            <Reveal className="mx-auto max-w-3xl text-center">
-              <div>
-                <SectionLabel>Our team</SectionLabel>
-                <h2 className={sectionHeadingClass}>
-                  Team
-                </h2>
-              </div>
-            </Reveal>
 
-            <StaggerGroup className="mx-auto mt-14 grid max-w-[1080px] gap-x-7 gap-y-10 md:grid-cols-3 lg:grid-cols-4">
+        <section id="team" className={cn(sectionClass, "bg-[#fbfaf7]")}>
+          <div className={containerClass}>
+            <SectionHeader align="center" label="Our team" title="Meet the team" />
+            <StaggerGroup className="mx-auto mt-12 grid max-w-[1120px] grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-8 lg:gap-y-12">
               {people.map((person) => (
                 <PersonCard key={person.name} person={person} />
               ))}
@@ -819,46 +905,47 @@ export function AIWLandingPage() {
           </div>
         </section>
 
-        <footer id="contact" className="bg-[#b31b1b] px-5 py-12 text-white lg:px-8">
-          <div className="mx-auto max-w-[1320px]">
-            <Reveal className="grid gap-10 border-b border-white/25 pb-10 lg:grid-cols-[1fr_auto] lg:items-end">
-              <div>
-                <p className="text-xs font-bold uppercase text-white/75">Contact</p>
-                <h2 className={cn(invertedSectionHeadingClass, "max-w-4xl")}>
-                  Partner with us to build and validate AI-ready workforce simulations. We are recruiting employer partners to co-design realistic use cases, pilot simulations, and evaluate evidence together.
-                </h2>
-                <div className="mt-7 grid gap-2 text-base leading-7 text-white/82">
-                  <p>Location: Computing and Information Science Building 363, Cornell University, Ithaca, NY.</p>
-                </div>
+        <footer id="contact" className="scroll-mt-16 bg-[#b31b1b] px-5 pb-10 pt-20 text-white lg:px-8 lg:pt-24">
+          <div className={containerClass}>
+            <Reveal className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-16">
+              <div className="max-w-3xl">
+                <SectionLabel tone="inverted">Contact</SectionLabel>
+                <h2 className={cn("mt-4 text-white", headingSizeClass)}>Partner with us to build and validate AI-ready workforce simulations.</h2>
+                <p className="mt-5 max-w-2xl text-pretty text-lg leading-8 text-white/85">
+                  We are recruiting employer partners to co-design realistic use cases, pilot simulations, and evaluate evidence together.
+                </p>
+                <p className="mt-6 flex items-start gap-2 text-sm leading-6 text-white/75">
+                  <MapPinIcon aria-hidden="true" className="mt-1 size-4 shrink-0" />
+                  Computing and Information Science Building 363, Cornell University, Ithaca, NY
+                </p>
               </div>
-              <CtaButton className="h-12 rounded-md bg-white px-7 text-sm font-semibold text-[#b31b1b] hover:bg-[#f2e9e4]" href={contactHref} size="lg">
+              <CtaButton className={cn(pillButtonClass, "bg-white px-7 text-[#b31b1b] hover:bg-[#f2e9e4]")} href={contactHref} size="lg">
                 Contact the team
                 <MailIcon />
               </CtaButton>
             </Reveal>
 
-            <div className="grid gap-8 pt-8 lg:grid-cols-[1fr_auto] lg:items-end">
-              <div className="grid gap-8">
-                <div>
-                  <p className="text-xs font-bold uppercase text-white/70">Partners</p>
-                  <div className="mt-4 flex flex-wrap gap-3">
-                    {institutionalLogos.map((logo) => (
-                      <LogoTile key={logo.name} logo={logo} />
-                    ))}
-                  </div>
-                </div>
-                <div>
-                  <p className="text-xs font-bold uppercase text-white/70">Supporters</p>
-                  <div className="mt-4 flex flex-wrap gap-3">
-                    {supporterLogos.map((logo) => (
-                      <LogoTile key={logo.name} logo={logo} />
-                    ))}
-                  </div>
+            <div className="mt-14 grid gap-10 border-t border-white/20 pt-10">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-white/70">Partners</p>
+                <div className="mt-5 flex flex-wrap items-center gap-x-10 gap-y-6">
+                  {institutionalLogos.map((logo) => (
+                    <LogoTile key={logo.name} logo={logo} />
+                  ))}
                 </div>
               </div>
-              <div className="grid gap-6 lg:justify-items-end">
-                <p className="text-sm text-white/75">&copy; 2026 AI-Ready Workforce.</p>
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-white/70">Supporters</p>
+                <div className="mt-5 flex flex-wrap items-center gap-x-10 gap-y-6">
+                  {supporterLogos.map((logo) => (
+                    <LogoTile key={logo.name} logo={logo} />
+                  ))}
+                </div>
               </div>
+            </div>
+
+            <div className="mt-12 border-t border-white/20 pt-6">
+              <p className="text-sm text-white/70">&copy; 2026 AI-Ready Workforce.</p>
             </div>
           </div>
         </footer>
