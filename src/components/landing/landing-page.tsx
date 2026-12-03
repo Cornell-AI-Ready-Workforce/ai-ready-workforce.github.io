@@ -96,13 +96,14 @@ const heroVariants: Variants = {
   },
 };
 
-const navItems = [
+const navItems: { label: string; href: string; highlight?: boolean }[] = [
   { label: "About", href: "#problem" },
   { label: "Framework", href: "#framework" },
   { label: "Evidence", href: "#evidence" },
   { label: "Practices", href: "#practices" },
   { label: "Team", href: "#team" },
-  { label: "Partners", href: withSiteBasePath("/partners/") },
+  { label: "Contact", href: "#contact" },
+  { label: "Partner With Us", href: withSiteBasePath("/partners/"), highlight: true },
 ];
 
 const problemSignals = [
@@ -566,13 +567,19 @@ function SiteHeader() {
         </Link>
         <div className="hidden items-center gap-1 lg:flex">
           {navItems.map((item) => (
-            <a key={item.href} className="rounded-full px-3.5 py-2 text-sm font-medium text-white/80 transition hover:bg-white/10 hover:text-white" href={item.href}>
+            <a
+              key={item.href}
+              className={cn(
+                "rounded-full transition",
+                item.highlight
+                  ? "ml-3 bg-white px-4 py-2 text-sm font-semibold text-[#b31b1b] hover:bg-[#f2e9e4]"
+                  : "px-3.5 py-2 text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white",
+              )}
+              href={item.href}
+            >
               {item.label}
             </a>
           ))}
-          <a className="ml-3 rounded-full bg-white px-4 py-2 text-sm font-semibold text-[#b31b1b] transition hover:bg-[#f2e9e4]" href={contactHref}>
-            Contact
-          </a>
         </div>
         <button
           aria-controls="mobile-menu"
@@ -589,13 +596,20 @@ function SiteHeader() {
         <div id="mobile-menu" className="border-t border-white/10 px-5 pb-5 pt-2 lg:hidden">
           <div className="grid gap-1">
             {navItems.map((item) => (
-              <a key={item.href} className="rounded-lg px-3 py-3 text-base font-medium text-white/85 transition hover:bg-white/10 hover:text-white" href={item.href} onClick={() => setMenuOpen(false)}>
+              <a
+                key={item.href}
+                className={cn(
+                  "transition",
+                  item.highlight
+                    ? "mt-2 rounded-full bg-white px-4 py-3 text-center text-sm font-semibold text-[#b31b1b] hover:bg-[#f2e9e4]"
+                    : "rounded-lg px-3 py-3 text-base font-medium text-white/85 hover:bg-white/10 hover:text-white",
+                )}
+                href={item.href}
+                onClick={() => setMenuOpen(false)}
+              >
                 {item.label}
               </a>
             ))}
-            <a className="mt-2 rounded-full bg-white px-4 py-3 text-center text-sm font-semibold text-[#b31b1b]" href={contactHref} onClick={() => setMenuOpen(false)}>
-              Contact the team
-            </a>
           </div>
         </div>
       ) : null}
