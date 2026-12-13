@@ -1,35 +1,76 @@
 "use client";
 
-import Image from "next/image";
-import Link from "next/link";
 import type { ReactNode } from "react";
-import { MailIcon } from "lucide-react";
+import { MotionConfig, motion, useReducedMotion } from "motion/react";
+import {
+  ArrowRightIcon,
+  BrainCircuitIcon,
+  Building2Icon,
+  CheckIcon,
+  ClockIcon,
+  GiftIcon,
+  HandshakeIcon,
+  InfoIcon,
+  MailIcon,
+  MapPinIcon,
+  PlusIcon,
+  RefreshCcwIcon,
+  SearchCheckIcon,
+  UserIcon,
+} from "lucide-react";
 
-import { withSiteBasePath } from "@/lib/site-path";
+import {
+  CtaButton,
+  IconFrame,
+  Reveal,
+  SectionHeader,
+  SectionLabel,
+  SiteHeader,
+  StaggerGroup,
+  cardClass,
+  containerClass,
+  contactHref,
+  ghostButtonClass,
+  headingSizeClass,
+  heroHeadingClass,
+  heroVariants,
+  primaryButtonClass,
+  revealVariants,
+  sectionClass,
+  sectionHeadingClass,
+  smoothEase,
+  staggerVariants,
+  whiteButtonClass,
+  type IconComponent,
+  type NavItem,
+} from "@/components/site/site-ui";
 import { cn } from "@/lib/utils";
 
-const contactHref = "https://cornell.ca1.qualtrics.com/jfe/form/SV_bKKQKsOe0Y54mYm";
-const sectionHeadingClass = "mt-5 max-w-5xl text-4xl font-semibold leading-[1.08] text-[#1f1f1f] sm:text-5xl xl:text-6xl";
-
-const navItems = [
-  { label: "About", href: withSiteBasePath("/#problem") },
-  { label: "Framework", href: withSiteBasePath("/#framework") },
-  { label: "Evidence", href: withSiteBasePath("/#evidence") },
-  { label: "Practices", href: withSiteBasePath("/#practices") },
-  { label: "Team", href: withSiteBasePath("/#team") },
-  { label: "Partners", href: withSiteBasePath("/partners/"), active: true },
+// Partners-page sections only. The logo in the header is the way back to the landing page.
+const navItems: NavItem[] = [
+  { label: "Ways to Partner", href: "#ways" },
+  { label: "Data & Privacy", href: "#data" },
+  { label: "Deliverables", href: "#deliverables" },
+  { label: "Timeline", href: "#timeline" },
+  { label: "FAQ", href: "#faq" },
+  { label: "Start a Conversation", href: "#cta", highlight: true },
 ];
 
-const competencies = [
+const heroAssurances = ["No cost", "No software to install", "Your organization can stay anonymous"];
+
+const competencies: { icon: IconComponent; title: string; text: string }[] = [
   {
+    icon: BrainCircuitIcon,
     title: "AI Fluency",
     text: "Deciding when and how to use AI, describing the work clearly, evaluating what comes back, and taking responsibility for the result. Measured individually and across team workflows.",
   },
   {
+    icon: RefreshCcwIcon,
     title: "Adaptive Flexibility",
     text: "How quickly someone picks up a new approach, integrates feedback, and carries what they learned into the next task.",
   },
   {
+    icon: HandshakeIcon,
     title: "Relational Fluency",
     text: "Working through the human parts AI does not remove: giving hard feedback, repairing after a mistake, and keeping a room safe enough that people say what they actually think.",
   },
@@ -102,287 +143,276 @@ const frequentlyAsked = [
   },
 ];
 
-function Reveal({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={className}>{children}</div>;
+function formatWeeks(weeks: string) {
+  return weeks.includes("–") ? `Weeks ${weeks}` : `Week ${weeks}`;
 }
 
-function SectionLabel({ children }: { children: ReactNode }) {
-  return <p className="text-xs font-bold uppercase text-[#b31b1b]">{children}</p>;
-}
-
-function AIWMark() {
+/** Long-form prose section: heading on the left (sticky on desktop), paragraphs on the right. */
+function ProseSection({ id, label, title, children, className }: { id?: string; label: string; title: string; children: ReactNode; className?: string }) {
   return (
-    <div className="flex items-center gap-3">
-      <div className="grid size-11 place-items-center rounded-md border border-[#d8d2ca] bg-white p-1.5 shadow-sm">
-        <Image alt="" className="size-8 object-contain" height={64} src={withSiteBasePath("/images/aiw-logo.png")} unoptimized width={64} />
+    <section id={id} className={cn(sectionClass, className)}>
+      <div className={cn(containerClass, "grid gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16")}>
+        <Reveal className="lg:sticky lg:top-28 lg:self-start">
+          <SectionLabel>{label}</SectionLabel>
+          <h2 className={sectionHeadingClass}>{title}</h2>
+        </Reveal>
+        <Reveal className="space-y-5 text-pretty text-lg leading-8 text-[#444]">{children}</Reveal>
       </div>
-      <div>
-        <p className="text-base font-bold leading-none text-[#1f1f1f]">AI-Ready Workforce Initiative</p>
-        <p className="mt-1 text-sm leading-none text-[#666]">Cornell University</p>
-      </div>
-    </div>
-  );
-}
-
-function PageSection({ children, className }: { children: ReactNode; className?: string }) {
-  return (
-    <section className={cn("border-b border-[#d8d2ca] px-5 py-20 lg:px-8 lg:py-28", className)}>
-      <div className="mx-auto max-w-[1320px]">{children}</div>
     </section>
   );
 }
 
-function PrimaryLink({ children, href }: { children: ReactNode; href: string }) {
+function InfoCard({ icon, title, children }: { icon: IconComponent; title: string; children: ReactNode }) {
   return (
-    <a
-      className="inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-md bg-[#b31b1b] px-6 text-sm font-semibold text-white shadow-[0_18px_40px_rgba(179,27,27,0.2)] transition-colors hover:bg-[#8f1414] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b31b1b]/40"
-      href={href}
-    >
-      {children}
-    </a>
-  );
-}
-
-function SecondaryLink({ children, href, inverted = false }: { children: ReactNode; href: string; inverted?: boolean }) {
-  return (
-    <a
-      href={href}
-      className={cn(
-        "inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-md border px-6 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2",
-        inverted
-          ? "border-white/70 bg-transparent text-white hover:bg-white/10 focus-visible:ring-white/40"
-          : "border-[#b31b1b] bg-white text-[#b31b1b] hover:bg-[#fff7f5] hover:text-[#8f1414] focus-visible:ring-[#b31b1b]/40",
-      )}
-    >
-      {children}
-    </a>
+    <motion.article className={cn(cardClass, "p-7 lg:p-8")} variants={revealVariants}>
+      <IconFrame icon={icon} />
+      <h3 className="mt-6 text-xl font-semibold leading-snug text-[#1f1f1f]">{title}</h3>
+      <p className="mt-3 text-base leading-7 text-[#555]">{children}</p>
+    </motion.article>
   );
 }
 
 export function PartnersPage() {
+  const reducedMotion = useReducedMotion();
+
   return (
-    <main className="min-h-screen overflow-x-hidden bg-[#fbfaf7] text-[#1f1f1f]">
-      <header className="sticky top-0 z-50 border-b border-[#d8d2ca] bg-[#fbfaf7]/95 px-5 py-4 backdrop-blur lg:px-8">
-        <nav aria-label="Main navigation" className="mx-auto flex max-w-[1440px] items-center justify-between gap-6">
-          <Link href="/" aria-label="AI-Ready Workforce home">
-            <AIWMark />
-          </Link>
-          <div className="hidden items-center gap-8 lg:flex">
-            {navItems.map((item) => (
-              <a
-                key={item.href}
-                aria-current={item.active ? "page" : undefined}
-                className={cn(
-                  "border-b-2 py-2 text-sm font-semibold transition",
-                  item.active
-                    ? "border-[#b31b1b] text-[#b31b1b]"
-                    : "border-transparent text-[#555] hover:border-[#d8d2ca] hover:text-[#1f1f1f]",
-                )}
-                href={item.href}
-              >
-                {item.label}
-              </a>
-            ))}
+    <MotionConfig reducedMotion="user" transition={{ ease: smoothEase }}>
+      <SiteHeader items={navItems} />
+      <main className="min-h-screen overflow-x-hidden bg-[#fbfaf7] text-[#1f1f1f]">
+        <section className="relative overflow-hidden bg-[#120f0d] text-white">
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-[radial-gradient(ellipse_at_85%_10%,rgba(179,27,27,0.38),transparent_55%),radial-gradient(ellipse_at_0%_100%,rgba(179,27,27,0.16),transparent_50%)]"
+          />
+          <div className="relative z-10 mx-auto max-w-[1304px] px-5 pb-20 pt-32 lg:px-8 lg:pb-28 lg:pt-44">
+            <motion.div
+              animate={reducedMotion ? undefined : "visible"}
+              className="max-w-4xl"
+              initial={reducedMotion ? undefined : "hidden"}
+              variants={staggerVariants}
+            >
+              <motion.div variants={heroVariants}>
+                <SectionLabel tone="inverted">For Employers</SectionLabel>
+              </motion.div>
+              <motion.h1 className={cn("mt-5", heroHeadingClass)} variants={heroVariants}>
+                Partner with us
+              </motion.h1>
+              <motion.p className="mt-6 max-w-3xl text-pretty text-lg leading-8 text-white/80 sm:text-xl sm:leading-9" variants={heroVariants}>
+                We build and validate realistic work simulations that measure whether people can actually do their work well with AI in it — not whether they finished a course or say they feel confident. Partner organizations shape what we build, run it with their own teams, and see the results first.
+              </motion.p>
+              <motion.div className="mt-10 flex flex-col gap-3 sm:flex-row [&>div]:w-full sm:[&>div]:w-auto" variants={heroVariants}>
+                <CtaButton className={cn(primaryButtonClass, "w-full sm:w-auto")} href="#cta">
+                  Start a conversation
+                  <ArrowRightIcon data-icon="inline-end" />
+                </CtaButton>
+                <CtaButton className={cn(ghostButtonClass, "w-full sm:w-auto")} href="#cta" variant="outline">
+                  Book 30 minutes
+                </CtaButton>
+              </motion.div>
+              <motion.ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/70" variants={heroVariants}>
+                {heroAssurances.map((item) => (
+                  <li key={item} className="inline-flex items-center gap-2">
+                    <CheckIcon aria-hidden="true" className="size-4 text-white" />
+                    {item}
+                  </li>
+                ))}
+              </motion.ul>
+            </motion.div>
           </div>
-        </nav>
-      </header>
+        </section>
 
-      <section className="border-b border-[#d8d2ca] bg-white px-5 py-20 lg:px-8 lg:py-28">
-        <div className="mx-auto max-w-[1320px]">
-          <SectionLabel>For Employers</SectionLabel>
-          <h1 className="mt-5 max-w-5xl text-5xl font-semibold leading-[0.98] tracking-[-0.03em] text-[#1f1f1f] sm:text-7xl xl:text-8xl">
-            Partner with us
-          </h1>
-          <p className="mt-8 max-w-4xl text-xl leading-9 text-[#444] sm:text-2xl sm:leading-10">
-            We build and validate realistic work simulations that measure whether people can actually do their work well with AI in it — not whether they finished a course or say they feel confident. Partner organizations shape what we build, run it with their own teams, and see the results first.
-          </p>
-          <div className="mt-10 flex flex-wrap gap-3">
-            <PrimaryLink href="#cta">Start a conversation</PrimaryLink>
-            <SecondaryLink href="#cta">Book 30 minutes</SecondaryLink>
+        <ProseSection id="why" label="Why this exists" title="The problem with how AI readiness is measured today" className="bg-[#fbfaf7]">
+          <p>Most organizations can report how many employees completed AI training and how many say they feel confident using AI tools. Neither number tells you whether anyone does better work. Course completion measures exposure and self-report measures comfort, and both leave leaders guessing about the thing they actually need to plan around.</p>
+          <p>The alternative most often proposed — a skills taxonomy, a certification, a battery of questions about AI — has the opposite problem. It is precise about categories and silent about behavior. Knowing that someone can define a hallucination does not tell you whether they check the output before it goes to a customer.</p>
+          <p>What is missing is evidence from the work itself. We put a person into a realistic task from their own function, with AI available, and observe what they do at each step: what they hand to the model and what they keep, how they specify the work, whether they verify against the source, and whether they take responsibility for what they deliver. They receive targeted feedback and attempt a second, comparable task. The change between the two attempts is a measurement in its own right — it separates a gap that closes with coaching from one that does not.</p>
+        </ProseSection>
+
+        <section className={cn(sectionClass, "bg-white")}>
+          <div className={containerClass}>
+            <SectionHeader label="What we measure" title="Three competencies" />
+            <StaggerGroup className="mt-12 grid gap-5 md:grid-cols-3">
+              {competencies.map((item) => (
+                <InfoCard key={item.title} icon={item.icon} title={item.title}>
+                  {item.text}
+                </InfoCard>
+              ))}
+            </StaggerGroup>
           </div>
-          <p className="mt-5 text-sm leading-6 text-[#666]">No cost. No software to install. Your organization can stay anonymous.</p>
-        </div>
-      </section>
+        </section>
 
-      <PageSection>
-        <Reveal>
-          <SectionLabel>Why this exists</SectionLabel>
-          <h2 className={sectionHeadingClass}>The problem with how AI readiness is measured today</h2>
-          <div className="mt-8 max-w-4xl space-y-5 text-lg leading-8 text-[#444]">
-            <p>Most organizations can report how many employees completed AI training and how many say they feel confident using AI tools. Neither number tells you whether anyone does better work. Course completion measures exposure and self-report measures comfort, and both leave leaders guessing about the thing they actually need to plan around.</p>
-            <p>The alternative most often proposed — a skills taxonomy, a certification, a battery of questions about AI — has the opposite problem. It is precise about categories and silent about behavior. Knowing that someone can define a hallucination does not tell you whether they check the output before it goes to a customer.</p>
-            <p>What is missing is evidence from the work itself. We put a person into a realistic task from their own function, with AI available, and observe what they do at each step: what they hand to the model and what they keep, how they specify the work, whether they verify against the source, and whether they take responsibility for what they deliver. They receive targeted feedback and attempt a second, comparable task. The change between the two attempts is a measurement in its own right — it separates a gap that closes with coaching from one that does not.</p>
-          </div>
-        </Reveal>
-      </PageSection>
-
-      <PageSection className="bg-white">
-        <Reveal>
-          <SectionLabel>What we measure</SectionLabel>
-          <h2 className={sectionHeadingClass}>Three competencies</h2>
-        </Reveal>
-        <div className="mt-14 grid gap-px bg-[#d8d2ca] md:grid-cols-3">
-          {competencies.map((competency) => (
-            <Reveal key={competency.title} className="bg-white p-7 lg:p-9">
-              <div className="h-1 w-12 bg-[#b31b1b]" />
-              <h3 className="mt-8 text-2xl font-semibold leading-tight">{competency.title}</h3>
-              <p className="mt-4 text-base leading-7 text-[#555]">{competency.text}</p>
+        <section id="ways" className={cn(sectionClass, "bg-[#fbfaf7]")}>
+          <div className={containerClass}>
+            <SectionHeader
+              label="Ways to partner"
+              title="Four ways in, at four levels of commitment"
+              lead="Not every organization is ready to run a pilot, and you do not need to be. Each of these is useful to us on its own, and each one is a reasonable place to stop."
+            />
+            <StaggerGroup className="mt-12 grid gap-5 md:grid-cols-2">
+              {partnershipTiers.map((tier) => (
+                <motion.article key={tier.number} className={cn(cardClass, "flex flex-col p-7 lg:p-8")} variants={revealVariants}>
+                  <div className="flex items-center justify-between gap-4">
+                    <span className="grid size-11 place-items-center rounded-full bg-[#b31b1b] text-lg font-semibold text-white">{tier.number}</span>
+                    <span className="text-xs font-semibold uppercase tracking-[0.12em] text-[#9b9b9b]">Level {tier.number} of 4</span>
+                  </div>
+                  <h3 className="mt-6 text-xl font-semibold leading-snug text-[#1f1f1f]">{tier.title}</h3>
+                  <p className="mt-3 inline-flex items-start gap-2 self-start rounded-full bg-[#b31b1b]/[0.07] px-3 py-1.5 text-[13px] font-medium leading-5 text-[#b31b1b]">
+                    <ClockIcon aria-hidden="true" className="mt-0.5 size-3.5 shrink-0" />
+                    {tier.cost}
+                  </p>
+                  <p className="mt-4 text-base leading-7 text-[#555]">{tier.text}</p>
+                </motion.article>
+              ))}
+            </StaggerGroup>
+            <Reveal className="mt-10">
+              <CtaButton className={primaryButtonClass} href="#cta">
+                Tell us which one fits
+                <ArrowRightIcon data-icon="inline-end" />
+              </CtaButton>
             </Reveal>
-          ))}
-        </div>
-      </PageSection>
+          </div>
+        </section>
 
-      <PageSection>
-        <Reveal>
-          <SectionLabel>Ways to partner</SectionLabel>
-          <h2 className={sectionHeadingClass}>Four ways in, at four levels of commitment</h2>
-          <p className="mt-8 max-w-4xl text-lg leading-8 text-[#444]">Not every organization is ready to run a pilot, and you do not need to be. Each of these is useful to us on its own, and each one is a reasonable place to stop.</p>
-        </Reveal>
-        <div className="mt-10 border-t border-[#d8d2ca]">
-          {partnershipTiers.map((tier) => (
-            <Reveal key={tier.number} className="grid gap-5 border-b border-[#d8d2ca] py-9 md:grid-cols-[72px_1fr] md:gap-8">
-              <p className="font-mono text-4xl font-semibold leading-none text-[#b31b1b]">{tier.number}</p>
-              <div>
-                <h3 className="text-2xl font-semibold leading-tight">{tier.title}</h3>
-                <p className="mt-2 text-sm font-semibold text-[#b31b1b]">{tier.cost}</p>
-                <p className="mt-4 max-w-4xl text-base leading-7 text-[#444]">{tier.text}</p>
+        <section className={cn(sectionClass, "bg-white")}>
+          <div className={containerClass}>
+            <SectionHeader label="The exchange" title="What it costs, and what we ask" />
+            <StaggerGroup className="mt-12 grid gap-5 md:grid-cols-2">
+              <InfoCard icon={GiftIcon} title="What it costs you">
+                Nothing. Cornell funds the build, the platform, and the analysis. There is no licence, no per-seat fee, and no commercial commitment attached to a partnership.
+              </InfoCard>
+              <InfoCard icon={HandshakeIcon} title="What we ask in return">
+                This is a research initiative, and the thing we cannot manufacture is work that is real. We ask for the subject-matter-expert time to make a scenario honest, permission to use de-identified data in academic research, and your candid reaction to what we produce — including when it turns out not to be useful. A null result is a finding we need.
+              </InfoCard>
+            </StaggerGroup>
+          </div>
+        </section>
+
+        <ProseSection id="data" label="Your people and your data" title="How we handle participation and results" className="bg-[#fbfaf7]">
+          <p>Participation is voluntary, carries no employment consequence, and both facts are disclosed to participants before they consent. All data collection runs under Cornell University IRB approval.</p>
+          <p>Individual results go to the individual. Your organization receives aggregated, de-identified results at the group or function level, with a minimum reporting group size of five and cross-tabulation limited so small groups cannot be reconstructed. Cornell holds identifiable data as the research data controller; it is not transferred to you.</p>
+          <p>We recommend against giving managers visibility into individual results, at least on a first run. The reason is practical rather than ideological: participants who believe their results reach their manager tend to perform to the instrument rather than work the way they normally would, which costs you both the accuracy of the measurement and the honesty of the feedback.</p>
+          <p>
+            Every partnership is governed by a Data Use Agreement covering purpose, retention, security, and publication. Your organization is not named in any public material or publication unless you choose to be.{" "}
+            <a className="font-semibold text-[#b31b1b] underline decoration-[#b31b1b]/30 underline-offset-4 hover:decoration-[#b31b1b]" href="#cta">
+              Request our standard data terms →
+            </a>
+          </p>
+        </ProseSection>
+
+        <section id="deliverables" className={cn(sectionClass, "bg-white")}>
+          <div className={containerClass}>
+            <SectionHeader label="Deliverables" title="What you receive" />
+            <StaggerGroup className="mt-12 grid gap-5 md:grid-cols-2">
+              <InfoCard icon={UserIcon} title="Each participant, privately">
+                A scored profile across each competency dimension, anchored to specific evidence quoted from their own work. Written feedback on what to do differently. Their own change between the first and second attempt.
+              </InfoCard>
+              <InfoCard icon={Building2Icon} title="Your organization, in aggregate">
+                Score distributions by competency and dimension. A dimension-by-function map of strengths and gaps. The growth signal — how much people improved after one round of feedback, and how many did. Behavioral indicators: who verified AI output against the source, who disclosed their AI use, who correctly chose not to use AI at all. Development recommendations tied to specific dimensions. A written interpretation from our team, and a live debrief.
+              </InfoCard>
+            </StaggerGroup>
+            <Reveal className="mt-5 flex gap-4 rounded-2xl border border-[#b31b1b]/20 bg-[#fff7f5] p-6 lg:p-7">
+              <InfoIcon aria-hidden="true" className="mt-1 size-5 shrink-0 text-[#b31b1b]" />
+              <p className="text-base leading-7 text-[#444]">
+                <strong className="font-semibold text-[#b31b1b]">On benchmarks.</strong> No credible external benchmark for these competencies exists yet, and we would rather say so than imply otherwise. What we offer is comparison within your own organization, comparison of each person against their own earlier attempt, and reference distributions from our university pilots. The instrument is built for feedback and development, not for a score that ranks you against an outside standard.
+              </p>
+            </Reveal>
+          </div>
+        </section>
+
+        <ProseSection label="Fit" title="Where this works today, and where it does not yet" className="bg-[#fbfaf7]">
+          <p>The simulations currently target desk-based work where AI tools sit inside the workflow — analysis, writing, planning, client-facing communication, and the judgment calls around them. We have built scenarios in and around finance, human resources, sales, operations, and technology functions.</p>
+          <p>We have not yet built for frontline and field roles where the work is physical and the AI touchpoint is narrower. It is a direction we find genuinely interesting and want partners for, but we would not want an organization to expect a deployable assessment there today.</p>
+          <p>Organizations of any size can partner with us. The pilot design needs roughly forty participants to produce a useful signal, but the first three ways in have no size requirement at all.</p>
+        </ProseSection>
+
+        <section id="timeline" className={cn(sectionClass, "bg-white")}>
+          <div className={cn(containerClass, "grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16")}>
+            <Reveal className="lg:sticky lg:top-28 lg:self-start">
+              <SectionLabel>Timeline</SectionLabel>
+              <h2 className={sectionHeadingClass}>What a pilot looks like, week by week</h2>
+              <p className="mt-6 flex gap-3 rounded-2xl border border-[#e6e0d8] bg-[#fbfaf7] p-5 text-sm leading-6 text-[#555]">
+                <SearchCheckIcon aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-[#b31b1b]" />
+                In our experience the legal review, not the design work, is what moves this date. Starting it in week 0 is the single best thing a partner can do to hold the schedule.
+              </p>
+            </Reveal>
+            <StaggerGroup className="relative">
+              <ol className="relative border-l border-[#e6e0d8] pl-8">
+                {timeline.map(([weeks, event]) => (
+                  <motion.li key={weeks} className="relative pb-8 last:pb-0" variants={revealVariants}>
+                    <span aria-hidden="true" className="absolute -left-[39px] top-1.5 size-3.5 rounded-full border-[3px] border-white bg-[#b31b1b] ring-1 ring-[#b31b1b]/30" />
+                    <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#b31b1b]">{formatWeeks(weeks)}</p>
+                    <p className="mt-1.5 text-lg leading-7 text-[#1f1f1f]">{event}</p>
+                  </motion.li>
+                ))}
+              </ol>
+            </StaggerGroup>
+          </div>
+        </section>
+
+        <section id="faq" className={cn(sectionClass, "bg-[#fbfaf7]")}>
+          <div className={cn(containerClass, "grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16")}>
+            <Reveal className="lg:sticky lg:top-28 lg:self-start">
+              <SectionLabel>Questions</SectionLabel>
+              <h2 className={sectionHeadingClass}>Frequently asked</h2>
+            </Reveal>
+            <StaggerGroup className="grid gap-3">
+              {frequentlyAsked.map((item, index) => (
+                <motion.details key={item.question} className={cn(cardClass, "group px-6 py-5 open:border-[#b31b1b]/25")} open={index === 0} variants={revealVariants}>
+                  <summary className="flex cursor-pointer list-none items-start justify-between gap-6 text-lg font-semibold leading-snug text-[#1f1f1f] marker:content-none [&::-webkit-details-marker]:hidden">
+                    {item.question}
+                    <span aria-hidden="true" className="grid size-7 shrink-0 place-items-center rounded-full bg-[#b31b1b]/[0.07] text-[#b31b1b] transition-transform duration-300 group-open:rotate-45">
+                      <PlusIcon className="size-4" />
+                    </span>
+                  </summary>
+                  <p className="mt-3 pr-10 text-base leading-7 text-[#555]">{item.answer}</p>
+                </motion.details>
+              ))}
+            </StaggerGroup>
+          </div>
+        </section>
+
+        <footer id="cta" className="scroll-mt-16 bg-[#b31b1b] px-5 pb-10 pt-20 text-white lg:px-8 lg:pt-24">
+          <div className={containerClass}>
+            <Reveal className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-16">
+              <div className="max-w-3xl">
+                <SectionLabel tone="inverted">Get in touch</SectionLabel>
+                <h2 className={cn("mt-4 text-white", headingSizeClass)}>Start with a conversation</h2>
+                <p className="mt-5 max-w-2xl text-pretty text-lg leading-8 text-white/85">
+                  Tell us what your people do and where AI is changing it. We will tell you honestly whether we can help, and what it would take.
+                </p>
+              </div>
+              <div className="flex flex-col gap-3 sm:flex-row lg:flex-col [&>div]:w-full sm:[&>div]:w-auto lg:[&>div]:w-full">
+                <CtaButton className={cn(whiteButtonClass, "w-full")} href={contactHref}>
+                  Contact us
+                  <MailIcon />
+                </CtaButton>
+                <CtaButton className={cn(ghostButtonClass, "w-full border-white/60 bg-transparent px-7 hover:bg-white/10")} href={contactHref} variant="outline">
+                  Book 30 minutes with our team
+                </CtaButton>
               </div>
             </Reveal>
-          ))}
-        </div>
-        <Reveal className="mt-10">
-          <PrimaryLink href="#cta">Tell us which one fits</PrimaryLink>
-        </Reveal>
-      </PageSection>
 
-      <PageSection className="bg-white">
-        <Reveal>
-          <SectionLabel>The exchange</SectionLabel>
-          <h2 className={sectionHeadingClass}>What it costs, and what we ask</h2>
-          <div className="mt-12 grid gap-px bg-[#d8d2ca] md:grid-cols-2">
-            <article className="bg-white p-7 lg:p-9">
-              <h3 className="text-2xl font-semibold leading-tight">What it costs you</h3>
-              <p className="mt-5 text-base leading-7 text-[#444]">Nothing. Cornell funds the build, the platform, and the analysis. There is no licence, no per-seat fee, and no commercial commitment attached to a partnership.</p>
-            </article>
-            <article className="bg-white p-7 lg:p-9">
-              <h3 className="text-2xl font-semibold leading-tight">What we ask in return</h3>
-              <p className="mt-5 text-base leading-7 text-[#444]">This is a research initiative, and the thing we cannot manufacture is work that is real. We ask for the subject-matter-expert time to make a scenario honest, permission to use de-identified data in academic research, and your candid reaction to what we produce — including when it turns out not to be useful. A null result is a finding we need.</p>
-            </article>
-          </div>
-        </Reveal>
-      </PageSection>
+            <div className="mt-14 grid gap-4 border-t border-white/20 pt-8 text-sm leading-6 text-white/80 sm:grid-cols-2">
+              <p className="flex items-start gap-2">
+                <MailIcon aria-hidden="true" className="mt-1 size-4 shrink-0" />
+                <span>
+                  <strong className="font-semibold text-white">Rachel Slama</strong>, Associate Director —{" "}
+                  <a className="underline decoration-white/40 underline-offset-4 hover:decoration-white" href="mailto:rslama@cornell.edu">
+                    rslama@cornell.edu
+                  </a>
+                </span>
+              </p>
+              <p className="flex items-start gap-2">
+                <MapPinIcon aria-hidden="true" className="mt-1 size-4 shrink-0" />
+                Cornell University · Computing and Information Science Building 363 · Ithaca, NY
+              </p>
+            </div>
 
-      <PageSection>
-        <Reveal>
-          <SectionLabel>Your people and your data</SectionLabel>
-          <h2 className={sectionHeadingClass}>How we handle participation and results</h2>
-          <div className="mt-8 max-w-4xl space-y-5 text-lg leading-8 text-[#444]">
-            <p>Participation is voluntary, carries no employment consequence, and both facts are disclosed to participants before they consent. All data collection runs under Cornell University IRB approval.</p>
-            <p>Individual results go to the individual. Your organization receives aggregated, de-identified results at the group or function level, with a minimum reporting group size of five and cross-tabulation limited so small groups cannot be reconstructed. Cornell holds identifiable data as the research data controller; it is not transferred to you.</p>
-            <p>We recommend against giving managers visibility into individual results, at least on a first run. The reason is practical rather than ideological: participants who believe their results reach their manager tend to perform to the instrument rather than work the way they normally would, which costs you both the accuracy of the measurement and the honesty of the feedback.</p>
-            <p>
-              Every partnership is governed by a Data Use Agreement covering purpose, retention, security, and publication. Your organization is not named in any public material or publication unless you choose to be.{" "}
-              <a className="font-semibold text-[#b31b1b] underline decoration-[#b31b1b]/30 underline-offset-4 hover:decoration-[#b31b1b]" href="#cta">
-                Request our standard data terms →
-              </a>
-            </p>
+            <div className="mt-10 border-t border-white/20 pt-6">
+              <p className="text-sm text-white/70">&copy; 2026 AI-Ready Workforce.</p>
+            </div>
           </div>
-        </Reveal>
-      </PageSection>
-
-      <PageSection className="bg-white">
-        <Reveal>
-          <SectionLabel>Deliverables</SectionLabel>
-          <h2 className={sectionHeadingClass}>What you receive</h2>
-          <div className="mt-12 grid gap-px bg-[#d8d2ca] md:grid-cols-2">
-            <article className="bg-white p-7 lg:p-9">
-              <h3 className="text-2xl font-semibold leading-tight">Each participant, privately</h3>
-              <p className="mt-5 text-base leading-7 text-[#444]">A scored profile across each competency dimension, anchored to specific evidence quoted from their own work. Written feedback on what to do differently. Their own change between the first and second attempt.</p>
-            </article>
-            <article className="bg-white p-7 lg:p-9">
-              <h3 className="text-2xl font-semibold leading-tight">Your organization, in aggregate</h3>
-              <p className="mt-5 text-base leading-7 text-[#444]">Score distributions by competency and dimension. A dimension-by-function map of strengths and gaps. The growth signal — how much people improved after one round of feedback, and how many did. Behavioral indicators: who verified AI output against the source, who disclosed their AI use, who correctly chose not to use AI at all. Development recommendations tied to specific dimensions. A written interpretation from our team, and a live debrief.</p>
-            </article>
-          </div>
-          <div className="mt-8 border-l-4 border-[#b31b1b] bg-[#fff7f5] p-6 text-base leading-7 text-[#444]">
-            <p><strong className="text-[#b31b1b]">On benchmarks.</strong> No credible external benchmark for these competencies exists yet, and we would rather say so than imply otherwise. What we offer is comparison within your own organization, comparison of each person against their own earlier attempt, and reference distributions from our university pilots. The instrument is built for feedback and development, not for a score that ranks you against an outside standard.</p>
-          </div>
-        </Reveal>
-      </PageSection>
-
-      <PageSection>
-        <Reveal>
-          <SectionLabel>Fit</SectionLabel>
-          <h2 className={sectionHeadingClass}>Where this works today, and where it does not yet</h2>
-          <div className="mt-8 max-w-4xl space-y-5 text-lg leading-8 text-[#444]">
-            <p>The simulations currently target desk-based work where AI tools sit inside the workflow — analysis, writing, planning, client-facing communication, and the judgment calls around them. We have built scenarios in and around finance, human resources, sales, operations, and technology functions.</p>
-            <p>We have not yet built for frontline and field roles where the work is physical and the AI touchpoint is narrower. It is a direction we find genuinely interesting and want partners for, but we would not want an organization to expect a deployable assessment there today.</p>
-            <p>Organizations of any size can partner with us. The pilot design needs roughly forty participants to produce a useful signal, but the first three ways in have no size requirement at all.</p>
-          </div>
-        </Reveal>
-      </PageSection>
-
-      <PageSection className="bg-white">
-        <Reveal>
-          <SectionLabel>Timeline</SectionLabel>
-          <h2 className={sectionHeadingClass}>What a pilot looks like, week by week</h2>
-          <div className="mt-10 overflow-x-auto border border-[#d8d2ca]">
-            <table className="w-full min-w-[620px] border-collapse text-left text-base">
-              <thead className="bg-[#b31b1b] text-white">
-                <tr>
-                  <th className="w-32 px-5 py-4 font-semibold">Weeks</th>
-                  <th className="px-5 py-4 font-semibold">What happens</th>
-                </tr>
-              </thead>
-              <tbody>
-                {timeline.map(([weeks, event]) => (
-                  <tr key={weeks} className="border-b border-[#d8d2ca] last:border-0">
-                    <td className="px-5 py-4 font-semibold text-[#666]">{weeks}</td>
-                    <td className="px-5 py-4 leading-7 text-[#444]">{event}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p className="mt-5 max-w-4xl text-sm italic leading-6 text-[#666]">In our experience the legal review, not the design work, is what moves this date. Starting it in week 0 is the single best thing a partner can do to hold the schedule.</p>
-        </Reveal>
-      </PageSection>
-
-      <PageSection>
-        <Reveal>
-          <SectionLabel>Questions</SectionLabel>
-          <h2 className={sectionHeadingClass}>Frequently asked</h2>
-          <div className="mt-10 max-w-5xl border-t border-[#d8d2ca]">
-            {frequentlyAsked.map((item, index) => (
-              <details key={item.question} className="group border-b border-[#d8d2ca] py-5" open={index === 0}>
-                <summary className="flex cursor-pointer list-none items-start justify-between gap-6 text-lg font-semibold marker:content-none [&::-webkit-details-marker]:hidden">
-                  {item.question}
-                  <span aria-hidden="true" className="text-2xl font-normal leading-none text-[#b31b1b]">
-                    <span className="group-open:hidden">+</span>
-                    <span className="hidden group-open:inline">–</span>
-                  </span>
-                </summary>
-                <p className="mt-4 max-w-4xl text-base leading-7 text-[#444]">{item.answer}</p>
-              </details>
-            ))}
-          </div>
-        </Reveal>
-      </PageSection>
-
-      <section id="cta" className="bg-[#b31b1b] px-5 py-20 text-white lg:px-8 lg:py-24">
-        <Reveal className="mx-auto max-w-[1320px]">
-          <h2 className="max-w-4xl text-4xl font-semibold leading-[1.08] sm:text-5xl xl:text-6xl">Start with a conversation</h2>
-          <p className="mt-6 max-w-3xl text-lg leading-8 text-white/90">Tell us what your people do and where AI is changing it. We will tell you honestly whether we can help, and what it would take.</p>
-          <div className="mt-9 flex flex-wrap gap-3">
-            <a className="inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-md bg-white px-6 text-sm font-semibold text-[#b31b1b] transition-colors hover:bg-[#f2e9e4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60" href={contactHref}>
-              Contact us
-              <MailIcon className="size-4" />
-            </a>
-            <SecondaryLink href={contactHref} inverted>Book 30 minutes with our team</SecondaryLink>
-          </div>
-          <p className="mt-9 text-base leading-7 text-white/85"><strong className="text-white">Rachel Slama</strong>, Associate Director — rslama@cornell.edu<br />Cornell University · Computing and Information Science Building 363 · Ithaca, NY</p>
-        </Reveal>
-      </section>
-    </main>
+        </footer>
+      </main>
+    </MotionConfig>
   );
 }
