@@ -280,7 +280,7 @@ const people: Person[] = [
     href: "https://bowers.cornell.edu/people/jinsook-lee",
   },
   {
-    name: "Snehashish",
+    name: "Snehasish Satpathy",
     title: "Engineer",
     src: "/images/people/snehashish.jpg",
   },
