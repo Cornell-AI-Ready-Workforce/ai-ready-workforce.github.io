@@ -46,6 +46,9 @@ import {
   whiteButtonClass,
   type NavItem,
 } from "@/components/site/site-ui";
+import { NewsList } from "@/components/news/news-list";
+import { ResourceCard } from "@/components/resources/resource-card";
+import { featuredResources } from "@/components/resources/resources-data";
 import { withSiteBasePath } from "@/lib/site-path";
 import { cn } from "@/lib/utils";
 
@@ -79,6 +82,8 @@ const navItems: NavItem[] = [
   { label: "Framework", href: "#framework" },
   { label: "Evidence", href: "#evidence" },
   { label: "Practices", href: "#practices" },
+  { label: "News", href: "#news" },
+  { label: "Resources", href: "#resources" },
   { label: "Team", href: "#team" },
   { label: "Contact", href: "#contact" },
   { label: "Partner With Us", href: withSiteBasePath("/partners/"), highlight: true },
@@ -670,6 +675,38 @@ export function AIWLandingPage() {
                 <GrowthValidationCard key={item.title} item={item} />
               ))}
             </StaggerGroup>
+          </div>
+        </section>
+
+        <section id="news" className={cn(sectionClass, "bg-[#fbfaf7]")}>
+          <div className={containerClass}>
+            <SectionHeader
+              label="News"
+              title="Where we have shared our work"
+              lead="Talks, panels, and events where our team has presented the initiative to researchers, employers, and policymakers."
+            />
+            <NewsList />
+          </div>
+        </section>
+
+        <section id="resources" className={cn(sectionClass, "bg-white")}>
+          <div className={containerClass}>
+            <SectionHeader
+              label="Resources"
+              title="Read our vision. Use our tools."
+              lead="We publish our methods and release our software openly so that others can use, test, and improve on them."
+            />
+            <StaggerGroup className="mt-12 grid gap-5 md:grid-cols-3">
+              {featuredResources.map((resource) => (
+                <ResourceCard key={resource.id} resource={resource} />
+              ))}
+            </StaggerGroup>
+            <Reveal className="mt-10">
+              <CtaButton className={primaryButtonClass} href="/resources/">
+                See all resources
+                <ArrowRightIcon data-icon="inline-end" />
+              </CtaButton>
+            </Reveal>
           </div>
         </section>
 

@@ -1,0 +1,87 @@
+// News items for the landing page, newest first. Add new items at the top.
+
+export type NewsKind = "Keynote" | "Talk" | "Panel" | "Event" | "Convening";
+
+export type NewsItem = {
+  date: string; // ISO date of the (first) day, used for ordering and <time>
+  displayDate: string;
+  kind: NewsKind;
+  title: string;
+  text: string;
+  place: string;
+};
+
+export const newsItems: NewsItem[] = [
+  {
+    date: "2026-11-30",
+    displayDate: "Nov 30, 2026",
+    kind: "Keynote",
+    title: "René Kizilcec gives the opening keynote at ASCILITE 2026",
+    text: "In “Worth Showing Up For,” René made the case for relational capabilities in an AI economy and showed how conversational simulations can make them visible.",
+    place: "Brisbane, Australia",
+  },
+  {
+    date: "2026-11-04",
+    displayDate: "Nov 4, 2026",
+    kind: "Talk",
+    title: "René Kizilcec speaks at the Global HR Forum 2026",
+    text: "In a special session on what to teach and assess in the AI era, René presented the initiative's vision for helping workers grow alongside AI, drawing on our vision paper, “Room to Grow in the AI Economy.”",
+    place: "Seoul, South Korea",
+  },
+  {
+    date: "2026-10-21",
+    displayDate: "Oct 21, 2026",
+    kind: "Talk",
+    title: "“Show, Don't Tell” at the University of Sydney Business School",
+    text: "René presented our approach to behavioral measurement of AI-ready work: simulations that record what people do, scores that cite evidence, and feedback followed by a second attempt.",
+    place: "Sydney, Australia",
+  },
+  {
+    date: "2026-10-15",
+    displayDate: "Oct 15, 2026",
+    kind: "Panel",
+    title: "Rachel Slama speaks at EdTech Week 2026",
+    text: "Rachel joined the session “Beyond the Test Score: Can AI Finally Reveal What Students Truly Know?” to discuss how work simulations can show what people can do.",
+    place: "EdTech Week 2026",
+  },
+  {
+    date: "2026-09-17",
+    displayDate: "Sep 17, 2026",
+    kind: "Panel",
+    title: "Faculty panel at Cornell's AI & the Future of Work Summit",
+    text: "JR Keller, Rachel Slama, and Philipp Kircher discussed how to prepare students for an AI-driven workforce with employers visiting campus for Career Fair Days, in a panel moderated by Steven Jackson.",
+    place: "Cornell University, Ithaca",
+  },
+  {
+    date: "2026-09-16",
+    displayDate: "Sep 16, 2026",
+    kind: "Event",
+    title: "Employer demo and happy hour at Cornell",
+    text: "Employers on campus for the Career Fair tried live demos of our AI fluency and relational fluency simulations and talked with the team about co-designing cases.",
+    place: "The Statler Hotel, Ithaca",
+  },
+  {
+    date: "2026-08-25",
+    displayDate: "Aug 25–26, 2026",
+    kind: "Convening",
+    title: "René Kizilcec presents at the OpenAI Learning Lab",
+    text: "René shared the initiative's work with researchers and OpenAI's education team at the two-day Learning Lab gathering.",
+    place: "San Francisco, CA",
+  },
+  {
+    date: "2026-08-18",
+    displayDate: "Aug 18–19, 2026",
+    kind: "Convening",
+    title: "Rachel Slama at the AI-Enabled Assessment Infrastructure Summit",
+    text: "Rachel represented the initiative at the Gates Foundation's summit on building shared infrastructure for AI-enabled assessment.",
+    place: "Seattle, WA",
+  },
+  {
+    date: "2026-06-15",
+    displayDate: "Jun 15, 2026",
+    kind: "Event",
+    title: "Virtual employer showcase",
+    text: "We introduced the initiative to employers and HR leaders, demonstrated early prototypes, and invited organizations to co-design simulations with us.",
+    place: "Online",
+  },
+];
