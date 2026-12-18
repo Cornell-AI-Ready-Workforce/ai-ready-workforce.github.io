@@ -644,7 +644,7 @@ export function AIWLandingPage() {
           <div className={cn(containerClass, "grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)] lg:items-center lg:gap-16")}>
             <Reveal>
               <SectionLabel>Assessment evidence loop</SectionLabel>
-              <h2 className={cn(sectionHeadingClass, "max-w-xl")}>AI scales the evidence. Humans own the decision.</h2>
+              <h2 className={cn(sectionHeadingClass, "max-w-xl")}>Every score points to what the person actually did.</h2>
               <p className={cn(leadClass, "mt-5 max-w-xl")}>
                 The system is designed around visible behavioral evidence, reviewer calibration, feedback, and partner learning—not opaque scores.
               </p>

@@ -25,8 +25,8 @@ export const newsItems: NewsItem[] = [
     displayDate: "Nov 4, 2026",
     kind: "Talk",
     title: "René Kizilcec speaks at the Global HR Forum 2026",
-    text: "In a special session on what to teach and assess in the AI era, René presented the initiative's vision for helping workers grow alongside AI, drawing on our vision paper, “Room to Grow in the AI Economy.”",
-    place: "Seoul, South Korea",
+    text: "In “Room to Grow in the AI Economy,” part of the special session “AI Answers Everything: What Should We Teach and Assess?”, René argued for assessing how people work, not only what they know. He shared early results from our experiment: people improved on a second, similar task only when they received feedback on how they worked with AI.",
+    place: "Grand Walkerhill, Seoul, South Korea",
   },
   {
     date: "2026-10-21",
