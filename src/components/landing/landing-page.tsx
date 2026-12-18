@@ -78,13 +78,13 @@ type LogoAsset = {
 };
 
 const navItems: NavItem[] = [
+  { label: "Team", href: "#team" },
   { label: "About", href: "#problem" },
   { label: "Framework", href: "#framework" },
   { label: "Evidence", href: "#evidence" },
   { label: "Practices", href: "#practices" },
   { label: "News", href: "#news" },
   { label: "Resources", href: "#resources" },
-  { label: "Team", href: "#team" },
   { label: "Contact", href: "#contact" },
   { label: "Partner With Us", href: withSiteBasePath("/partners/"), highlight: true },
 ];
@@ -580,6 +580,38 @@ export function AIWLandingPage() {
           </div>
         </section>
 
+        <section id="team" className={cn(sectionClass, "bg-white")}>
+          <div className={containerClass}>
+            <SectionHeader
+              align="center"
+              label="Our team"
+              title="Meet the team"
+              lead="Faculty, staff, and students from across Cornell building and studying AI-ready workforce simulations together."
+            />
+            <Reveal className="mx-auto mt-12 max-w-[1120px]">
+              <figure>
+                <div className="relative aspect-[3/2] overflow-hidden rounded-3xl bg-[#e8e2dc] shadow-[0_30px_60px_-30px_rgba(80,48,30,0.45)] ring-1 ring-inset ring-black/5">
+                  <Image
+                    alt="Members of the AI-Ready Workforce team standing together outside a glass building at Cornell"
+                    className="object-cover"
+                    fill
+                    priority
+                    quality={90}
+                    sizes="(min-width: 1180px) 1120px, 100vw"
+                    src={withSiteBasePath("/images/team/ai-ready-workforce-team-2026.jpg")}
+                  />
+                </div>
+                <figcaption className="mt-4 text-center text-sm leading-6 text-[#555]">Members of the AI-Ready Workforce team, June 2026.</figcaption>
+              </figure>
+            </Reveal>
+            <StaggerGroup className="mx-auto mt-16 grid max-w-[1120px] grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-8 lg:gap-y-12">
+              {people.map((person) => (
+                <PersonCard key={person.name} person={person} />
+              ))}
+            </StaggerGroup>
+          </div>
+        </section>
+
         <section id="problem" className={cn(sectionClass, "bg-[#fbfaf7]")}>
           <div className={containerClass}>
             <SectionHeader
@@ -707,17 +739,6 @@ export function AIWLandingPage() {
                 <ArrowRightIcon data-icon="inline-end" />
               </CtaButton>
             </Reveal>
-          </div>
-        </section>
-
-        <section id="team" className={cn(sectionClass, "bg-[#fbfaf7]")}>
-          <div className={containerClass}>
-            <SectionHeader align="center" label="Our team" title="Meet the team" />
-            <StaggerGroup className="mx-auto mt-12 grid max-w-[1120px] grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-8 lg:gap-y-12">
-              {people.map((person) => (
-                <PersonCard key={person.name} person={person} />
-              ))}
-            </StaggerGroup>
           </div>
         </section>
 
