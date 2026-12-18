@@ -227,7 +227,7 @@ export function SiteHeader({ items }: { items: NavItem[] }) {
         <Link href="/" aria-label="AI-Ready Workforce home">
           <AIWMark />
         </Link>
-        <div className="hidden items-center gap-1 lg:flex">
+        <div className="hidden items-center gap-1 xl:flex">
           {items.map((item) => (
             <a
               key={item.href}
@@ -247,7 +247,7 @@ export function SiteHeader({ items }: { items: NavItem[] }) {
           aria-controls="mobile-menu"
           aria-expanded={menuOpen}
           aria-label={menuOpen ? "Close menu" : "Open menu"}
-          className="grid size-10 place-items-center rounded-full border border-white/20 text-white transition hover:bg-white/10 lg:hidden"
+          className="grid size-10 place-items-center rounded-full border border-white/20 text-white transition hover:bg-white/10 xl:hidden"
           onClick={() => setMenuOpen((open) => !open)}
           type="button"
         >
@@ -255,7 +255,7 @@ export function SiteHeader({ items }: { items: NavItem[] }) {
         </button>
       </nav>
       {menuOpen ? (
-        <div id="mobile-menu" className="border-t border-white/10 px-5 pb-5 pt-2 lg:hidden">
+        <div id="mobile-menu" className="border-t border-white/10 px-5 pb-5 pt-2 xl:hidden">
           <div className="grid gap-1">
             {items.map((item) => (
               <a
