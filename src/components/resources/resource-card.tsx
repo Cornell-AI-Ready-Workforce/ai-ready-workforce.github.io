@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-import { ArrowRightIcon, ArrowUpRightIcon, BotIcon, CodeXmlIcon, FileTextIcon, FlaskConicalIcon } from "lucide-react";
+import { ArrowRightIcon, ArrowUpRightIcon, BotIcon, ClipboardCheckIcon, CodeXmlIcon, FileTextIcon, FlaskConicalIcon } from "lucide-react";
 
 import { IconFrame, cardClass, revealVariants, type IconComponent } from "@/components/site/site-ui";
 import { cn } from "@/lib/utils";
@@ -11,6 +11,7 @@ import type { Resource, ResourceKind } from "./resources-data";
 const kindIcons: Record<ResourceKind, IconComponent> = {
   "Vision paper": FileTextIcon,
   "Open-source software": CodeXmlIcon,
+  "Open assessments": ClipboardCheckIcon,
   "AI skill": BotIcon,
   "Research software": FlaskConicalIcon,
 };

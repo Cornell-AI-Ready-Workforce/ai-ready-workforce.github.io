@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { MotionConfig, motion, useReducedMotion } from "motion/react";
+import { MotionConfig, motion } from "motion/react";
 import {
   ArrowRightIcon,
   BrainCircuitIcon,
@@ -173,7 +173,6 @@ function InfoCard({ icon, title, children }: { icon: IconComponent; title: strin
 }
 
 export function PartnersPage() {
-  const reducedMotion = useReducedMotion();
 
   return (
     <MotionConfig reducedMotion="user" transition={{ ease: smoothEase }}>
@@ -186,9 +185,9 @@ export function PartnersPage() {
           />
           <div className="relative z-10 mx-auto max-w-[1304px] px-5 pb-20 pt-32 lg:px-8 lg:pb-28 lg:pt-44">
             <motion.div
-              animate={reducedMotion ? undefined : "visible"}
+              animate="visible"
               className="max-w-4xl"
-              initial={reducedMotion ? undefined : "hidden"}
+              initial="hidden"
               variants={staggerVariants}
             >
               <motion.div variants={heroVariants}>

@@ -5,20 +5,21 @@ import { useRef } from "react";
 import { MotionConfig, motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import {
   ArrowRightIcon,
+  ArrowUpRightIcon,
   BadgeCheckIcon,
   BrainCircuitIcon,
   BriefcaseBusinessIcon,
-  CompassIcon,
+  ClockIcon,
   FileSearchIcon,
   HandshakeIcon,
   MailIcon,
   MapPinIcon,
-  MessageSquareTextIcon,
-  PresentationIcon,
+  PlayIcon,
   RefreshCcwIcon,
+  RepeatIcon,
+  ScaleIcon,
   SearchCheckIcon,
-  ShieldCheckIcon,
-  UsersIcon,
+  UnlockIcon,
 } from "lucide-react";
 
 import {
@@ -36,11 +37,9 @@ import {
   headingSizeClass,
   heroHeadingClass,
   heroVariants,
-  leadClass,
   primaryButtonClass,
   revealVariants,
   sectionClass,
-  sectionHeadingClass,
   smoothEase,
   staggerVariants,
   whiteButtonClass,
@@ -51,6 +50,9 @@ import { ResourceCard } from "@/components/resources/resource-card";
 import { featuredResources } from "@/components/resources/resources-data";
 import { withSiteBasePath } from "@/lib/site-path";
 import { cn } from "@/lib/utils";
+
+import { KnowledgeGraphPreview } from "./knowledge-graph-preview";
+import { demoVideos, sampleAssessmentsHref, simulations, tryoutHref, type DemoVideo, type Simulation } from "./simulations";
 
 type Person = {
   name: string;
@@ -78,121 +80,76 @@ type LogoAsset = {
 };
 
 const navItems: NavItem[] = [
-  { label: "Team", href: "#team" },
-  { label: "About", href: "#problem" },
-  { label: "Framework", href: "#framework" },
-  { label: "Evidence", href: "#evidence" },
-  { label: "Practices", href: "#practices" },
+  { label: "Focus", href: "#focus" },
+  { label: "Approach", href: "#approach" },
+  { label: "Open Resources", href: "#resources" },
   { label: "News", href: "#news" },
-  { label: "Resources", href: "#resources" },
+  { label: "Team", href: "#team" },
   { label: "Contact", href: "#contact" },
   { label: "Partner With Us", href: withSiteBasePath("/partners/"), highlight: true },
 ];
 
-const problemSignals = [
-  {
-    title: "AI-readiness is hard to measure and cultivate",
-    text: "Organizations lack reliable behavioral evidence of who can use AI well, learn with it, and improve over time.",
-  },
-  {
-    title: "Skills-based hiring is too static",
-    text: "Skills are granular and changing quickly, but credentials and job histories often describe the past rather than current capability.",
-  },
-  {
-    title: "Relational skills are hard to observe at scale",
-    text: "Communication, judgment, trust, and repair matter more in AI-mediated work, but interviews are costly and uneven signals.",
-  },
-];
+const heroPrinciples = ["Simulation-based learning", "Performance-based formative assessment", "Open source by principle"];
 
-const frameworkPillars = [
+const focusAreas = [
   {
     icon: BrainCircuitIcon,
     title: "AI Fluency",
-    text: "Delegate, describe, discern, and act diligently when using AI across individual and team workflows.",
+    what: "Working well with AI: deciding what to delegate, describing the goal precisely, judging what comes back, and standing behind what goes out.",
+    why: "Much of this skill shows outside the chat window, in what people check, revise, and refuse to pass along. In teams, one person's unchecked AI output becomes the next person's input.",
   },
   {
     icon: HandshakeIcon,
     title: "Relational Fluency",
-    text: "Build trust, communicate under pressure, repair misunderstandings, and sustain collaboration in AI-mediated work.",
+    what: "Working well with people: resolving disagreements, keeping a team oriented when plans change, and repairing relationships after mistakes.",
+    why: "As AI takes on routine tasks, more of the remaining work happens between people, and that work is the hardest to hand to a machine.",
   },
   {
     icon: RefreshCcwIcon,
     title: "Adaptive Flexibility",
-    text: "Pick up new skills, respond to feedback, revise strategies, and improve performance across attempts.",
+    what: "Learning fast: absorbing feedback, carrying lessons to unfamiliar tasks, and staying effective as tools change.",
+    why: "Jobs now change within months rather than decades, so how quickly someone improves matters more than how good they are today.",
   },
 ];
 
-const designPrinciples = [
+const approachSteps = [
   {
     icon: BriefcaseBusinessIcon,
-    title: "AI-Scaled Work Demonstrations",
-    text: "Participants complete realistic, role-relevant cases with context, source materials, constraints, and deliverables.",
+    title: "Realistic work",
+    text: "People take on a workplace case with source files, constraints, a deliverable, and an AI assistant, as they would on the job.",
   },
   {
     icon: FileSearchIcon,
-    title: "Granular Skill Evidence",
-    text: "Behavioral evidence is linked to competencies, artifacts, decisions, revisions, and rubric anchors.",
-  },
-  {
-    icon: UsersIcon,
-    title: "AI Structures, Humans Judge",
-    text: "AI helps generate cases, organize traces, and surface patterns while trained reviewers own interpretation.",
-  },
-  {
-    icon: BadgeCheckIcon,
-    title: "Validate and Improve",
-    text: "Partners review evidence, calibrate scoring, and refine simulations through pilots and validation studies.",
-  },
-];
-
-const practices = [
-  {
-    icon: CompassIcon,
-    title: "Plan",
-    text: "Frame the problem, constraints, intended user, and where AI should or should not help.",
-  },
-  {
-    icon: MessageSquareTextIcon,
-    title: "Prepare",
-    text: "Give AI enough context, criteria, examples, and boundaries to support the work.",
+    title: "A record of the process",
+    text: "The platform records the conversation with the AI, the edits, and the submitted work, so the evidence shows how the work was done, not only the result.",
   },
   {
     icon: SearchCheckIcon,
-    title: "Collaborate",
-    text: "Check sources, assumptions, calculations, edge cases, and competing explanations.",
+    title: "Scores tied to evidence",
+    text: "An AI scorer rates each skill and cites the behavior behind every rating. Trained human reviewers calibrate and audit the scores.",
   },
   {
-    icon: ShieldCheckIcon,
-    title: "Verify",
-    text: "Work within privacy, policy, fairness, and safety requirements.",
-  },
-  {
-    icon: RefreshCcwIcon,
-    title: "Adapt",
-    text: "Revise the approach when evidence, feedback, or AI errors change the path.",
-  },
-  {
-    icon: PresentationIcon,
-    title: "Deliver",
-    text: "Explain the recommendation, tradeoffs, supporting evidence, and next steps.",
+    icon: RepeatIcon,
+    title: "Feedback, then try again",
+    text: "People get specific feedback and a second task. How much they improve across attempts is evidence of adaptive flexibility.",
   },
 ];
 
-const growthValidationItems = [
+const approachPrinciples = [
   {
     icon: BadgeCheckIcon,
-    title: "Hiring and promotion",
-    text: "Role-relevant simulations show current capability with evidence reviewers can inspect.",
+    title: "Empirically validated",
+    text: "We test whether scores are reliable, fair, and predictive of real performance in studies with learners, workers, and partner organizations, and revise simulations based on the evidence.",
   },
   {
-    icon: RefreshCcwIcon,
-    title: "Upskilling and mobility",
-    text: "Feedback turns assessment into a development loop for teams and internal pathways.",
+    icon: UnlockIcon,
+    title: "Open by default",
+    text: "Simulations, rubrics, and software are released openly so anyone can use, audit, and improve them.",
   },
   {
-    icon: SearchCheckIcon,
-    title: "Validation over time",
-    text: "Repeated attempts reveal adaptation, calibration, and AI-readiness growth across cohorts.",
+    icon: ScaleIcon,
+    title: "People make the decisions",
+    text: "AI helps scale cases and organize evidence. People make, and stand behind, consequential judgments about other people.",
   },
 ];
 
@@ -395,81 +352,134 @@ function LogoTile({ logo }: { logo: LogoAsset }) {
   );
 }
 
-function StepNumber({ index, prefix }: { index: number; prefix?: string }) {
-  return (
-    <span className="font-mono text-xs font-medium tracking-wide text-[#9b9b9b]">
-      {prefix ? `${prefix} ` : null}
-      {String(index + 1).padStart(2, "0")}
-    </span>
-  );
-}
-
-function ProblemCard({ item, index }: { item: (typeof problemSignals)[number]; index: number }) {
-  return (
-    <motion.article className={cn(cardClass, "relative overflow-hidden p-7")} variants={revealVariants}>
-      <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-[#b31b1b]" />
-      <StepNumber index={index} />
-      <h3 className="mt-4 text-xl font-semibold leading-snug text-[#1f1f1f]">{item.title}</h3>
-      <p className="mt-3 text-base leading-7 text-[#555]">{item.text}</p>
-    </motion.article>
-  );
-}
-
-function FrameworkPillar({ item }: { item: (typeof frameworkPillars)[number] }) {
+function FocusCard({ item }: { item: (typeof focusAreas)[number] }) {
   const Icon = item.icon;
 
   return (
-    <motion.article className={cn(cardClass, "p-8")} variants={revealVariants}>
+    <motion.article className={cn(cardClass, "flex flex-col p-8")} variants={revealVariants}>
       <IconFrame icon={Icon} className="size-12" />
       <h3 className="mt-6 text-2xl font-semibold leading-tight tracking-[-0.01em] text-[#1f1f1f]">{item.title}</h3>
-      <p className="mt-3 text-base leading-7 text-[#555]">{item.text}</p>
+      <p className="mt-3 text-base leading-7 text-[#333]">{item.what}</p>
+      <p className="mt-5 border-t border-[#eee8e1] pt-5 text-[15px] leading-7 text-[#666]">
+        <span className="font-semibold text-[#b31b1b]">Why it matters. </span>
+        {item.why}
+      </p>
     </motion.article>
   );
 }
 
-function PrincipleCard({ item, index }: { item: (typeof designPrinciples)[number]; index: number }) {
+function ApproachStep({ item, index }: { item: (typeof approachSteps)[number]; index: number }) {
   const Icon = item.icon;
 
   return (
-    <motion.article className={cn(cardClass, "flex gap-5 p-7")} variants={revealVariants}>
-      <IconFrame icon={Icon} />
-      <div className="min-w-0 flex-1">
-        <div className="flex items-start justify-between gap-4">
-          <h3 className="text-xl font-semibold leading-snug text-[#1f1f1f]">{item.title}</h3>
-          <span className="pt-1.5">
-            <StepNumber index={index} />
+    <motion.div className="relative" variants={revealVariants}>
+      <div className="flex items-center gap-4">
+        <IconFrame icon={Icon} />
+        <span className="font-mono text-xs font-medium tracking-wide text-[#9b9b9b]">{String(index + 1).padStart(2, "0")}</span>
+      </div>
+      <h3 className="mt-5 text-lg font-semibold leading-snug text-[#1f1f1f]">{item.title}</h3>
+      <p className="mt-2 text-[15px] leading-7 text-[#555]">{item.text}</p>
+    </motion.div>
+  );
+}
+
+function SimulationCard({ simulation, featured = false }: { simulation: Simulation; featured?: boolean }) {
+  return (
+    <motion.article
+      className={cn(
+        cardClass,
+        "group relative flex overflow-hidden",
+        featured ? "flex-col md:col-span-2 lg:col-span-3 lg:grid lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]" : "flex-col",
+      )}
+      variants={revealVariants}
+    >
+      <div className={cn("relative overflow-hidden bg-[#f3eee7]", featured ? "aspect-[16/10] lg:order-2 lg:aspect-auto lg:min-h-[340px]" : "aspect-[660/307]")}>
+        <Image
+          alt=""
+          aria-hidden="true"
+          className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+          fill
+          sizes={featured ? "(min-width: 1024px) 680px, 100vw" : "(min-width: 1024px) 400px, 100vw"}
+          src={withSiteBasePath(simulation.art)}
+          unoptimized
+        />
+      </div>
+      <div className={cn("flex flex-1 flex-col", featured ? "p-7 lg:p-10" : "p-6")}>
+        <div className="flex items-center justify-between gap-3">
+          <span className="rounded-full border border-[#0f3d37]/25 px-2.5 py-0.5 text-xs font-semibold text-[#0f3d37]">{simulation.type}</span>
+          <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#555]">
+            <ClockIcon aria-hidden="true" className="size-4" />
+            {simulation.time}
           </span>
         </div>
-        <p className="mt-2 text-base leading-7 text-[#555]">{item.text}</p>
+        <h4 className={cn("mt-4 font-semibold leading-tight tracking-[-0.01em] text-[#1f1f1f]", featured ? "text-3xl" : "text-xl")}>
+          <a
+            className="after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-[#b31b1b]"
+            href={tryoutHref}
+            rel="noreferrer"
+            target="_blank"
+          >
+            {simulation.title}
+          </a>
+        </h4>
+        <p className={cn("mt-2 flex-1 leading-7 text-[#555]", featured ? "text-lg" : "text-[15px]")}>{simulation.description}</p>
+        <div className="mt-5 flex flex-wrap gap-2">
+          {simulation.skills.map((skill) => (
+            <span key={skill} className="rounded-md bg-[#0f3d37]/[0.07] px-2 py-1 text-xs font-semibold text-[#0f3d37]">
+              {skill}
+            </span>
+          ))}
+        </div>
+        {featured ? (
+          <p className="mt-7 inline-flex items-center gap-1.5 text-sm font-semibold text-[#b31b1b]">
+            Try it on the Tryout page
+            <ArrowUpRightIcon aria-hidden="true" className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </p>
+        ) : null}
       </div>
     </motion.article>
   );
 }
 
-function PracticeNode({ item, index }: { item: (typeof practices)[number]; index: number }) {
-  const Icon = item.icon;
-
+function VideoTile({ video }: { video: DemoVideo }) {
   return (
-    <motion.article className={cn(cardClass, "p-6")} variants={revealVariants}>
-      <div className="flex items-center justify-between gap-4">
-        <IconFrame icon={Icon} className="size-10" />
-        <span className="text-xs font-semibold uppercase tracking-[0.12em] text-[#b31b1b]">Step {String(index + 1).padStart(2, "0")}</span>
+    <motion.figure className="group" variants={revealVariants}>
+      <div className="relative aspect-video overflow-hidden rounded-2xl bg-[#1d1a17] ring-1 ring-inset ring-black/5">
+        {video.embed ? (
+          <iframe
+            allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+            className="absolute inset-0 size-full"
+            loading="lazy"
+            src={video.embed}
+            title={video.title}
+          />
+        ) : (
+          <>
+            <Image alt="" aria-hidden="true" className="object-cover opacity-70" fill sizes="(min-width: 1024px) 400px, 100vw" src={withSiteBasePath(video.poster)} unoptimized />
+            <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(18,15,13,0.05)_0%,rgba(18,15,13,0.55)_100%)]" />
+            <span className="absolute left-4 top-4 rounded-full bg-white/90 px-2.5 py-1 text-xs font-semibold text-[#1f1f1f]">Coming soon</span>
+            <span aria-hidden="true" className="absolute inset-0 grid place-items-center">
+              <span className="grid size-14 place-items-center rounded-full bg-white/90 text-[#b31b1b] shadow-lg">
+                <PlayIcon className="ml-0.5 size-6 fill-current" />
+              </span>
+            </span>
+          </>
+        )}
       </div>
-      <h3 className="mt-5 text-xl font-semibold leading-tight text-[#1f1f1f]">{item.title}</h3>
-      <p className="mt-2 text-[15px] leading-7 text-[#555]">{item.text}</p>
-    </motion.article>
+      <figcaption className="mt-4">
+        <p className="text-base font-semibold leading-snug text-[#1f1f1f]">{video.title}</p>
+        <p className="mt-1 text-[15px] leading-6 text-[#555]">{video.text}</p>
+      </figcaption>
+    </motion.figure>
   );
 }
 
-function GrowthValidationCard({ item }: { item: (typeof growthValidationItems)[number] }) {
-  const Icon = item.icon;
-
+function SubsectionHeading({ title, text }: { title: string; text?: string }) {
   return (
-    <motion.article className={cn(cardClass, "p-7")} variants={revealVariants}>
-      <IconFrame icon={Icon} />
-      <h3 className="mt-6 text-xl font-semibold leading-snug text-[#1f1f1f]">{item.title}</h3>
-      <p className="mt-2 text-base leading-7 text-[#555]">{item.text}</p>
-    </motion.article>
+    <Reveal className="max-w-3xl">
+      <h3 className="text-2xl font-semibold leading-tight tracking-[-0.01em] text-[#1f1f1f]">{title}</h3>
+      {text ? <p className="mt-2 text-base leading-7 text-[#555]">{text}</p> : null}
+    </Reveal>
   );
 }
 
@@ -515,6 +525,7 @@ export function AIWLandingPage() {
   });
   const heroImageY = useTransform(heroScroll, [0, 1], ["0%", "7%"]);
   const heroTextY = useTransform(heroScroll, [0, 1], ["0%", "-4%"]);
+  const [featuredSimulation, ...practiceSimulations] = simulations;
 
   return (
     <MotionConfig reducedMotion="user" transition={{ ease: smoothEase }}>
@@ -532,13 +543,13 @@ export function AIWLandingPage() {
               unoptimized
             />
           </motion.div>
-          <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(12,13,18,0.88)_0%,rgba(12,13,18,0.58)_38%,rgba(12,13,18,0.1)_72%)]" />
+          <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(12,13,18,0.9)_0%,rgba(12,13,18,0.62)_42%,rgba(12,13,18,0.12)_76%)]" />
           <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(12,13,18,0.45)_0%,rgba(12,13,18,0)_44%,rgba(12,13,18,0.7)_100%)]" />
           <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-[1304px] items-center px-5 pb-16 pt-28 lg:px-8 lg:pb-20 lg:pt-32">
             <motion.div
-              animate={reducedMotion ? undefined : "visible"}
+              animate="visible"
               className="max-w-4xl"
-              initial={reducedMotion ? undefined : "hidden"}
+              initial="hidden"
               style={reducedMotion ? undefined : { y: heroTextY }}
               variants={staggerVariants}
             >
@@ -549,38 +560,154 @@ export function AIWLandingPage() {
                 <span aria-hidden="true" className="size-1.5 rounded-full bg-white" />
                 A Cornell University research initiative
               </motion.p>
-              <motion.h1
-                className={cn("mt-6", heroHeadingClass)}
-                variants={heroVariants}
-              >
-                Measure and Grow AI-ready workforce skills with realistic work simulations.
+              <motion.h1 className={cn("mt-6", heroHeadingClass)} variants={heroVariants}>
+                Measuring and developing the skills people need to work with AI
               </motion.h1>
               <motion.p className="mt-6 max-w-2xl text-pretty text-lg leading-8 text-white/80 sm:text-xl sm:leading-9" variants={heroVariants}>
-                We create AI-scaled, case-based simulations that reveal how people use AI, adapt to feedback, and collaborate with others under realistic workplace constraints.
+                The Cornell AI-Ready Workforce Initiative builds and validates open, simulation-based assessments of AI fluency, relational fluency, and adaptive flexibility. People do realistic work, get feedback on what they actually did, and try again, so each simulation measures skills and helps people build them.
               </motion.p>
               <motion.div className="mt-10 flex flex-col gap-3 sm:flex-row [&>div]:w-full sm:[&>div]:w-auto" variants={heroVariants}>
-                <CtaButton
-                  className={cn(primaryButtonClass, "w-full sm:w-auto")}
-                  href="#evidence"
-                  size="lg"
-                >
-                  Explore the model
-                  <ArrowRightIcon data-icon="inline-end" />
+                <CtaButton className={cn(primaryButtonClass, "w-full sm:w-auto")} href={tryoutHref} size="lg">
+                  Try a simulation
+                  <ArrowUpRightIcon data-icon="inline-end" />
                 </CtaButton>
-                <CtaButton
-                  className={cn(ghostButtonClass, "w-full sm:w-auto")}
-                  href="#team"
-                  size="lg"
-                  variant="outline"
-                >
-                  Meet our team
+                <CtaButton className={cn(ghostButtonClass, "w-full sm:w-auto")} href="#approach" size="lg" variant="outline">
+                  Our approach
                 </CtaButton>
               </motion.div>
+              <motion.ul className="mt-12 flex flex-wrap gap-x-6 gap-y-3 border-t border-white/15 pt-6 text-sm font-medium text-white/75" variants={heroVariants}>
+                {heroPrinciples.map((principle) => (
+                  <li key={principle} className="inline-flex items-center gap-2">
+                    <span aria-hidden="true" className="size-1.5 rounded-full bg-[#e8504f]" />
+                    {principle}
+                  </li>
+                ))}
+              </motion.ul>
             </motion.div>
           </div>
         </section>
 
-        <section id="team" className={cn(sectionClass, "bg-white")}>
+        <section id="focus" className={cn(sectionClass, "bg-[#fbfaf7]")}>
+          <div className={containerClass}>
+            <SectionHeader
+              label="What we focus on"
+              title="Three human capacities that grow in value as AI takes on more work"
+              lead="Résumés, degrees, and job titles describe what someone has done. They say little about how a person works once AI is part of the job. We study three capacities that are hard to see on paper and matter more with every advance in AI."
+            />
+            <StaggerGroup className="mt-12 grid gap-5 md:grid-cols-3">
+              {focusAreas.map((item) => (
+                <FocusCard key={item.title} item={item} />
+              ))}
+            </StaggerGroup>
+          </div>
+        </section>
+
+        <section id="approach" className={cn(sectionClass, "bg-white")}>
+          <div className={containerClass}>
+            <SectionHeader
+              label="Our approach"
+              title="Measure skills in action, and use every assessment to help people improve"
+              lead="We combine simulation-based learning with performance-based formative assessment. Instead of asking people what they can do, we observe how they do realistic work, give them feedback, and see how they improve."
+            />
+            <StaggerGroup className="mt-14 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+              {approachSteps.map((item, index) => (
+                <ApproachStep key={item.title} index={index} item={item} />
+              ))}
+            </StaggerGroup>
+
+            <Reveal className="mt-16 grid gap-px overflow-hidden rounded-2xl border border-[#e6e0d8] bg-[#e6e0d8] md:grid-cols-3">
+              {approachPrinciples.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <div key={item.title} className="bg-[#fbfaf7] p-7">
+                    <div className="flex items-center gap-3">
+                      <Icon aria-hidden="true" className="size-5 text-[#b31b1b]" />
+                      <h3 className="text-base font-semibold text-[#1f1f1f]">{item.title}</h3>
+                    </div>
+                    <p className="mt-3 text-[15px] leading-7 text-[#555]">{item.text}</p>
+                  </div>
+                );
+              })}
+            </Reveal>
+
+            <KnowledgeGraphPreview />
+          </div>
+        </section>
+
+        <section id="resources" className={cn(sectionClass, "bg-[#fbfaf7]")}>
+          <div className={containerClass}>
+            <SectionHeader
+              label="Open resources"
+              title="Public goods for measuring and building AI-ready skills"
+              lead="We build our simulations, scoring rubrics, and software as public goods. Everything here is free to use, and the code is open source under the MIT license, so researchers, educators, and employers can run it, audit it, and build on it."
+            />
+
+            <div id="simulations" className="mt-14 scroll-mt-24">
+              <SubsectionHeading
+                title="Try a simulation"
+                text="Four public scenarios run on our simulation platform: one full assessment and three short skill-practice tasks. All organizations, people, and data in them are fictional."
+              />
+              <StaggerGroup className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+                <SimulationCard featured simulation={featuredSimulation} />
+                {practiceSimulations.map((simulation) => (
+                  <SimulationCard key={simulation.key} simulation={simulation} />
+                ))}
+              </StaggerGroup>
+              <Reveal className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
+                <CtaButton className={primaryButtonClass} href={tryoutHref}>
+                  Open the Tryout page
+                  <ArrowUpRightIcon data-icon="inline-end" />
+                </CtaButton>
+                <a
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#b31b1b] underline-offset-4 hover:underline"
+                  href={sampleAssessmentsHref}
+                  rel="noreferrer"
+                  target="_blank"
+                >
+                  Get these scenarios, reviewer keys, and rubrics on GitHub (MIT license)
+                  <ArrowUpRightIcon aria-hidden="true" className="size-4" />
+                </a>
+              </Reveal>
+            </div>
+
+            <div id="videos" className="mt-20 scroll-mt-24">
+              <SubsectionHeading title="See the simulations in action" text="Short walkthroughs of the platform, from the first request to feedback." />
+              <StaggerGroup className="mt-8 grid gap-6 md:grid-cols-3">
+                {demoVideos.map((video) => (
+                  <VideoTile key={video.title} video={video} />
+                ))}
+              </StaggerGroup>
+            </div>
+
+            <div className="mt-20">
+              <SubsectionHeading title="Software, assessments, and papers" />
+              <StaggerGroup className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+                {featuredResources.map((resource) => (
+                  <ResourceCard key={resource.id} resource={resource} />
+                ))}
+              </StaggerGroup>
+              <Reveal className="mt-10">
+                <CtaButton className={primaryButtonClass} href={withSiteBasePath("/resources/")}>
+                  See all resources
+                  <ArrowRightIcon data-icon="inline-end" />
+                </CtaButton>
+              </Reveal>
+            </div>
+          </div>
+        </section>
+
+        <section id="news" className={cn(sectionClass, "bg-white")}>
+          <div className={containerClass}>
+            <SectionHeader
+              label="News"
+              title="Where we have shared our work"
+              lead="Talks, panels, and events where our team has presented the initiative to researchers, employers, and policymakers."
+            />
+            <NewsList />
+          </div>
+        </section>
+
+        <section id="team" className={cn(sectionClass, "bg-[#fbfaf7]")}>
           <div className={containerClass}>
             <SectionHeader
               align="center"
@@ -588,16 +715,15 @@ export function AIWLandingPage() {
               title="Meet the team"
               lead="Faculty, staff, and students from across Cornell building and studying AI-ready workforce simulations together."
             />
-            <Reveal className="mx-auto mt-12 max-w-[1120px]">
+            <Reveal className="mx-auto mt-12 max-w-[960px]">
               <figure>
-                <div className="relative aspect-[3/2] overflow-hidden rounded-3xl bg-[#e8e2dc] shadow-[0_30px_60px_-30px_rgba(80,48,30,0.45)] ring-1 ring-inset ring-black/5">
+                <div className="relative aspect-[2/1] overflow-hidden rounded-3xl bg-[#e8e2dc] shadow-[0_30px_60px_-30px_rgba(80,48,30,0.45)] ring-1 ring-inset ring-black/5">
                   <Image
                     alt="Members of the AI-Ready Workforce team standing together outside a glass building at Cornell"
-                    className="object-cover"
+                    className="object-cover object-[50%_70%]"
                     fill
-                    priority
                     quality={90}
-                    sizes="(min-width: 1180px) 1120px, 100vw"
+                    sizes="(min-width: 1000px) 960px, 100vw"
                     src={withSiteBasePath("/images/team/ai-ready-workforce-team-2026.jpg")}
                   />
                 </div>
@@ -609,136 +735,6 @@ export function AIWLandingPage() {
                 <PersonCard key={person.name} person={person} />
               ))}
             </StaggerGroup>
-          </div>
-        </section>
-
-        <section id="problem" className={cn(sectionClass, "bg-[#fbfaf7]")}>
-          <div className={containerClass}>
-            <SectionHeader
-              label="Problem"
-              title="Workforce decisions need better evidence of real capability."
-              lead="Employers need to see how people frame problems, use AI, evaluate evidence, adapt to feedback, and communicate decisions in role-relevant work."
-            />
-            <StaggerGroup className="mt-12 grid gap-5 lg:grid-cols-3">
-              {problemSignals.map((item, index) => (
-                <ProblemCard key={item.title} index={index} item={item} />
-              ))}
-            </StaggerGroup>
-          </div>
-        </section>
-
-        <section id="framework" className={cn(sectionClass, "bg-white")}>
-          <div className={containerClass}>
-            <SectionHeader
-              label="Framework"
-              title="Three competencies define AI-ready work."
-              lead="Our framework separates practical AI use from the human capabilities that make AI-supported work effective, trustworthy, and learnable."
-            />
-            <StaggerGroup className="mt-12 grid gap-5 md:grid-cols-3">
-              {frameworkPillars.map((item) => (
-                <FrameworkPillar key={item.title} item={item} />
-              ))}
-            </StaggerGroup>
-          </div>
-        </section>
-
-        <section id="evidence" className={cn(sectionClass, "bg-[#fbfaf7]")}>
-          <div className={containerClass}>
-            <SectionHeader
-              label="Design principles"
-              title="Case-based simulations that make work visible."
-              lead="Each simulation links role-relevant tasks, source materials, AI collaboration, work artifacts, and reviewer evidence into an inspectable assessment record."
-            />
-            <StaggerGroup className="mt-12 grid gap-5 md:grid-cols-2">
-              {designPrinciples.map((item, index) => (
-                <PrincipleCard key={item.title} index={index} item={item} />
-              ))}
-            </StaggerGroup>
-          </div>
-        </section>
-
-        <section id="practices" className={cn(sectionClass, "bg-white")}>
-          <div className={containerClass}>
-            <SectionHeader
-              label="Six practices"
-              title="A common work pattern reveals AI-ready behavior."
-              lead="Across roles, simulations follow a shared pattern: plan the work, prepare the evidence, collaborate with AI, adapt through feedback, and deliver a decision-ready artifact."
-            />
-            <StaggerGroup className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {practices.map((item, index) => (
-                <PracticeNode key={item.title} index={index} item={item} />
-              ))}
-            </StaggerGroup>
-          </div>
-        </section>
-
-        <section className={cn(sectionClass, "bg-[#fbfaf7]")}>
-          <div className={cn(containerClass, "grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)] lg:items-center lg:gap-16")}>
-            <Reveal>
-              <SectionLabel>Assessment evidence loop</SectionLabel>
-              <h2 className={cn(sectionHeadingClass, "max-w-xl")}>Every score points to what the person actually did.</h2>
-              <p className={cn(leadClass, "mt-5 max-w-xl")}>
-                The system is designed around visible behavioral evidence, reviewer calibration, feedback, and partner learning—not opaque scores.
-              </p>
-            </Reveal>
-            <Reveal className="overflow-hidden rounded-2xl border border-[#e6e0d8] bg-white p-2 shadow-[0_30px_70px_-30px_rgba(80,48,30,0.3)]">
-              <div className="relative aspect-[16/10] overflow-hidden rounded-xl">
-                <Image
-                  alt="Light assessment evidence loop connecting simulation, evidence, review, and scoring"
-                  className="object-cover"
-                  fill
-                  sizes="(min-width: 1024px) 680px, 100vw"
-                  src={withSiteBasePath("/images/aiw-assessment-loop-light.png")}
-                />
-              </div>
-            </Reveal>
-          </div>
-        </section>
-
-        <section className={cn(sectionClass, "bg-white")}>
-          <div className={containerClass}>
-            <SectionHeader
-              label="Growth and validation"
-              title="Measure capability. Help people improve."
-              lead="Simulations can support hiring and promotion, but also upskilling, internal mobility, and workforce-wide AI-readiness assessment. Participants receive feedback, try again, and show how quickly they adapt."
-            />
-            <StaggerGroup className="mt-12 grid gap-5 md:grid-cols-3">
-              {growthValidationItems.map((item) => (
-                <GrowthValidationCard key={item.title} item={item} />
-              ))}
-            </StaggerGroup>
-          </div>
-        </section>
-
-        <section id="news" className={cn(sectionClass, "bg-[#fbfaf7]")}>
-          <div className={containerClass}>
-            <SectionHeader
-              label="News"
-              title="Where we have shared our work"
-              lead="Talks, panels, and events where our team has presented the initiative to researchers, employers, and policymakers."
-            />
-            <NewsList />
-          </div>
-        </section>
-
-        <section id="resources" className={cn(sectionClass, "bg-white")}>
-          <div className={containerClass}>
-            <SectionHeader
-              label="Resources"
-              title="Read our vision. Use our tools."
-              lead="We publish our methods and release our software openly so that others can use, test, and improve on them."
-            />
-            <StaggerGroup className="mt-12 grid gap-5 md:grid-cols-3">
-              {featuredResources.map((resource) => (
-                <ResourceCard key={resource.id} resource={resource} />
-              ))}
-            </StaggerGroup>
-            <Reveal className="mt-10">
-              <CtaButton className={primaryButtonClass} href="/resources/">
-                See all resources
-                <ArrowRightIcon data-icon="inline-end" />
-              </CtaButton>
-            </Reveal>
           </div>
         </section>
 

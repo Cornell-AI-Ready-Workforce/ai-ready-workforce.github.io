@@ -101,12 +101,10 @@ export function Reveal({
   className?: string;
   delay?: number;
 }) {
-  const reducedMotion = useReducedMotion();
-
-  if (reducedMotion) {
-    return <div className={className}>{children}</div>;
-  }
-
+  // No reduced-motion branch here: the server renders the hidden starting state,
+  // so swapping in a plain div on the client left the content invisible for
+  // visitors who prefer reduced motion. MotionConfig reducedMotion="user" on each
+  // page already drops the movement for them.
   return (
     <motion.div
       className={className}
@@ -122,12 +120,6 @@ export function Reveal({
 }
 
 export function StaggerGroup({ children, className }: { children: ReactNode; className?: string }) {
-  const reducedMotion = useReducedMotion();
-
-  if (reducedMotion) {
-    return <div className={className}>{children}</div>;
-  }
-
   return (
     <motion.div className={className} initial="hidden" variants={staggerVariants} viewport={{ once: true, amount: 0.03 }} whileInView="visible">
       {children}
@@ -202,7 +194,6 @@ function AIWMark() {
 
 /** Fixed header: transparent over a dark hero, frosted dark once scrolled. The logo always links home. */
 export function SiteHeader({ items }: { items: NavItem[] }) {
-  const reducedMotion = useReducedMotion();
   const { scrollY } = useScroll();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -215,12 +206,12 @@ export function SiteHeader({ items }: { items: NavItem[] }) {
 
   return (
     <motion.header
-      animate={reducedMotion ? undefined : "visible"}
+      animate="visible"
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-300",
         solid ? "border-b border-white/10 bg-[#120f0d]/85 backdrop-blur-md" : "border-b border-transparent bg-transparent",
       )}
-      initial={reducedMotion ? undefined : "hidden"}
+      initial="hidden"
       variants={heroVariants}
     >
       <nav aria-label="Main navigation" className="mx-auto flex h-16 max-w-[1304px] items-center justify-between gap-5 px-5 lg:h-[72px] lg:px-8">

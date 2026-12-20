@@ -66,7 +66,7 @@ export function ResourcesPage() {
             <SectionHeader
               label="Software"
               title="Open tools for measuring and growing how people work with AI"
-              lead="Our simulation platform and AI Fluency Review are open source under the MIT license. The relational fluency apps hold the code for our ongoing study."
+              lead="Our simulation platform, sample assessments, and AI Fluency Review are open source under the MIT license. The relational fluency apps hold the code for our ongoing study."
             />
 
             <Reveal className="mt-12 grid overflow-hidden rounded-2xl border border-[#e6e0d8] bg-[#fbfaf7] lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
@@ -95,7 +95,7 @@ export function ResourcesPage() {
               </div>
             </Reveal>
 
-            <StaggerGroup className="mt-5 grid gap-5 md:grid-cols-3">
+            <StaggerGroup className="mt-5 grid gap-5 md:grid-cols-2">
               {otherSoftware.map((resource) => (
                 <ResourceCard key={resource.id} resource={resource} />
               ))}
