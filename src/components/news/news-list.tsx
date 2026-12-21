@@ -1,11 +1,48 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "motion/react";
 import { MapPinIcon } from "lucide-react";
 
 import { revealVariants, StaggerGroup } from "@/components/site/site-ui";
+import { withSiteBasePath } from "@/lib/site-path";
+import { cn } from "@/lib/utils";
 
-import { newsItems } from "./news-data";
+import { newsItems, type NewsMedia } from "./news-data";
+
+const mediaFrameClass = "relative aspect-[4/3] w-full overflow-hidden rounded-xl ring-1 ring-inset ring-black/5";
+
+function NewsMediaTile({ media }: { media: NewsMedia }) {
+  if (media.kind === "photo") {
+    return (
+      <div className={cn(mediaFrameClass, "bg-[#e5e5e5]")}>
+        <Image
+          alt={media.alt}
+          className="object-cover"
+          fill
+          sizes="(min-width: 1024px) 240px, (min-width: 640px) 200px, 100vw"
+          src={withSiteBasePath(media.src)}
+        />
+      </div>
+    );
+  }
+
+  if (media.kind === "logo") {
+    return (
+      <div className={cn(mediaFrameClass, "flex items-center justify-center bg-white p-6 ring-[#dedede]")}>
+        <div className="relative size-full">
+          <Image alt={media.alt} className="object-contain" fill sizes="240px" src={withSiteBasePath(media.src)} unoptimized />
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className={cn(mediaFrameClass, "flex items-center justify-center bg-[#f5f5f5] p-6 text-center")}>
+      <p className="font-serif text-lg leading-snug text-[#222222]">{media.label}</p>
+    </div>
+  );
+}
 
 export function NewsList() {
   return (
@@ -13,7 +50,10 @@ export function NewsList() {
       {newsItems.map((item) => (
         <motion.article
           key={`${item.date}-${item.title}`}
-          className="grid gap-2 py-7 sm:grid-cols-[180px_minmax(0,1fr)] sm:gap-8 lg:grid-cols-[200px_minmax(0,1fr)]"
+          className={cn(
+            "grid gap-2 py-7 sm:grid-cols-[180px_minmax(0,1fr)] sm:gap-8 lg:grid-cols-[200px_minmax(0,1fr)]",
+            item.media && "sm:grid-cols-[180px_minmax(0,1fr)_200px] lg:grid-cols-[200px_minmax(0,1fr)_240px]",
+          )}
           variants={revealVariants}
         >
           <div>
@@ -30,6 +70,11 @@ export function NewsList() {
               {item.place}
             </p>
           </div>
+          {item.media ? (
+            <div className="mt-4 max-w-sm sm:mt-0">
+              <NewsMediaTile media={item.media} />
+            </div>
+          ) : null}
         </motion.article>
       ))}
     </StaggerGroup>
