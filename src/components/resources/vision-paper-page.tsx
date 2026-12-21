@@ -45,12 +45,12 @@ function A({ href, children }: { href: string; children: ReactNode }) {
 }
 
 function H2({ children }: { children: ReactNode }) {
-  return <h2 className="!mt-14 text-balance text-2xl font-semibold leading-tight tracking-[-0.01em] text-[#1f1f1f] sm:text-[1.75rem]">{children}</h2>;
+  return <h2 className="!mt-14 text-balance text-2xl font-semibold leading-tight tracking-[-0.01em] text-[#222222] sm:text-[1.75rem]">{children}</h2>;
 }
 
 function PullQuote({ children }: { children: ReactNode }) {
   return (
-    <blockquote className="!my-10 border-l-[3px] border-[#b31b1b] pl-6 text-pretty text-xl font-medium leading-8 text-[#1f1f1f] sm:text-2xl sm:leading-9">
+    <blockquote className="!my-10 border-l-[3px] border-[#b31b1b] pl-6 text-pretty text-xl font-medium leading-8 text-[#222222] sm:text-2xl sm:leading-9">
       {children}
     </blockquote>
   );
@@ -60,13 +60,13 @@ export function VisionPaperPage() {
   return (
     <MotionConfig reducedMotion="user" transition={{ ease: smoothEase }}>
       <SiteHeader items={navItems} />
-      <main className="min-h-screen overflow-x-hidden bg-[#fbfaf7] text-[#1f1f1f]">
+      <main className="min-h-screen overflow-x-hidden bg-white text-[#222222]">
         <PageHero label="Vision paper · September 2026" title="Room to Grow in the AI Economy">
-          <p className="mt-6 max-w-3xl text-pretty text-lg leading-8 text-white/80 sm:text-xl sm:leading-9">
+          <p className="mt-6 max-w-3xl text-pretty text-lg leading-8 text-[#4a4a4a] sm:text-xl sm:leading-9">
             Leveraging the power of simulations to reveal workers&apos; potential to grow alongside AI in three human capacities, and the evidence needed to know it works.
           </p>
-          <p className="mt-8 max-w-3xl text-sm leading-6 text-white/70">
-            <span className="font-semibold text-white">{authors.join(", ")}</span>
+          <p className="mt-8 max-w-3xl text-sm leading-6 text-[#666]">
+            <span className="font-semibold text-[#222222]">{authors.join(", ")}</span>
             <br />
             Cornell University · Written for the Laude Institute&apos;s Moonshots // ONE program
           </p>
@@ -75,7 +75,7 @@ export function VisionPaperPage() {
         <article className="px-5 py-16 lg:px-8 lg:py-24">
           {/* Not wrapped in Reveal: the article is taller than the viewport, so an in-view threshold would never fire. */}
           <div className="mx-auto max-w-[720px] space-y-6 text-pretty text-lg leading-8 text-[#333]">
-            <aside className="!mb-12 rounded-2xl border border-[#b31b1b]/20 bg-[#fff7f5] p-6 lg:p-8">
+            <aside className="!mb-12 rounded-2xl border border-[#b31b1b]/20 bg-[#fdf3f3] p-6 lg:p-8">
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#b31b1b]">Key insights</p>
               <ul className="mt-4 space-y-3 text-base leading-7 text-[#444]">
                 {keyInsights.map((item) => (
@@ -150,7 +150,7 @@ export function VisionPaperPage() {
               People want meaningful work. They live longer and change jobs more often than any generation before them, and they are happier, <A href="https://www.gallup.com/workplace/349484/state-of-the-global-workplace.aspx">surveys find</A>, when their work is enjoyable, gives them choices, and improves other people&apos;s lives. The system that serves them needs to be trustworthy infrastructure that helps people grow alongside the machines beside them, and notices when they do.
             </p>
 
-            <div className="!mt-14 border-t border-[#e6e0d8] pt-8 text-base leading-7 text-[#555]">
+            <div className="!mt-14 border-t border-[#dedede] pt-8 text-base leading-7 text-[#555]">
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#b31b1b]">The team</p>
               <p className="mt-3">
                 René Kizilcec directs the Future of Learning Lab and studies how people learn with technology. Rachel Slama studies how organizations build an AI-ready workforce. Michèle Belot and Philipp Kircher are labor economists who have run experiments with thousands of job seekers. Thorsten Joachims pioneered machine learning from the traces people leave when they use systems. JR Keller studies how organizations hire and move talent. Steven Jackson studies how institutions absorb new technology, and Paul Krause leads eCornell, which upskills working adults worldwide.

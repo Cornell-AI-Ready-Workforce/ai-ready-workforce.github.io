@@ -1,21 +1,18 @@
 "use client";
 
 import Image from "next/image";
-import { useRef } from "react";
-import { MotionConfig, motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { useEffect, useState } from "react";
+import { AnimatePresence, LayoutGroup, MotionConfig, motion } from "motion/react";
 import {
   ArrowRightIcon,
   ArrowUpRightIcon,
   BadgeCheckIcon,
-  BrainCircuitIcon,
   BriefcaseBusinessIcon,
   ClockIcon,
   FileSearchIcon,
-  HandshakeIcon,
   MailIcon,
   MapPinIcon,
   PlayIcon,
-  RefreshCcwIcon,
   RepeatIcon,
   ScaleIcon,
   SearchCheckIcon,
@@ -33,7 +30,6 @@ import {
   cardClass,
   containerClass,
   contactHref,
-  ghostButtonClass,
   headingSizeClass,
   heroHeadingClass,
   heroVariants,
@@ -50,6 +46,8 @@ import { ResourceCard } from "@/components/resources/resource-card";
 import { featuredResources } from "@/components/resources/resources-data";
 import { withSiteBasePath } from "@/lib/site-path";
 import { cn } from "@/lib/utils";
+
+import { FocusTiles } from "@/components/site/tile-motif";
 
 import { KnowledgeGraphPreview } from "./knowledge-graph-preview";
 import { demoVideos, sampleAssessmentsHref, simulations, tryoutHref, type DemoVideo, type Simulation } from "./simulations";
@@ -89,23 +87,50 @@ const navItems: NavItem[] = [
   { label: "Partner With Us", href: withSiteBasePath("/partners/"), highlight: true },
 ];
 
-const heroPrinciples = ["Simulation-based learning", "Performance-based formative assessment", "Open source by principle"];
+// The hero headline cycles through these topics.
+const heroTopics = ["Work", "Learning", "Assessment", "Credentials"];
+
+function RotatingWord({ words }: { words: string[] }) {
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setIndex((current) => (current + 1) % words.length), 2600);
+    return () => window.clearInterval(timer);
+  }, [words.length]);
+
+  return (
+    <span className="relative inline-flex overflow-hidden pb-[0.12em] align-bottom">
+      <AnimatePresence initial={false} mode="popLayout">
+        <motion.span
+          key={words[index]}
+          animate={{ y: "0%", opacity: 1 }}
+          className="inline-block italic text-[#b31b1b]"
+          exit={{ y: "-90%", opacity: 0 }}
+          initial={{ y: "90%", opacity: 0 }}
+          transition={{ duration: 0.55, ease: smoothEase }}
+        >
+          {words[index]}
+        </motion.span>
+      </AnimatePresence>
+    </span>
+  );
+}
 
 const focusAreas = [
   {
-    icon: BrainCircuitIcon,
+    tiles: "ai" as const,
     title: "AI Fluency",
     what: "Working well with AI: deciding what to delegate, describing the goal precisely, judging what comes back, and standing behind what goes out.",
     why: "Much of this skill shows outside the chat window, in what people check, revise, and refuse to pass along. In teams, one person's unchecked AI output becomes the next person's input.",
   },
   {
-    icon: HandshakeIcon,
+    tiles: "relational" as const,
     title: "Relational Fluency",
     what: "Working well with people: resolving disagreements, keeping a team oriented when plans change, and repairing relationships after mistakes.",
     why: "As AI takes on routine tasks, more of the remaining work happens between people, and that work is the hardest to hand to a machine.",
   },
   {
-    icon: RefreshCcwIcon,
+    tiles: "adaptive" as const,
     title: "Adaptive Flexibility",
     what: "Learning fast: absorbing feedback, carrying lessons to unfamiliar tasks, and staying effective as tools change.",
     why: "Jobs now change within months rather than decades, so how quickly someone improves matters more than how good they are today.",
@@ -353,14 +378,14 @@ function LogoTile({ logo }: { logo: LogoAsset }) {
 }
 
 function FocusCard({ item }: { item: (typeof focusAreas)[number] }) {
-  const Icon = item.icon;
-
   return (
     <motion.article className={cn(cardClass, "flex flex-col p-8")} variants={revealVariants}>
-      <IconFrame icon={Icon} className="size-12" />
-      <h3 className="mt-6 text-2xl font-semibold leading-tight tracking-[-0.01em] text-[#1f1f1f]">{item.title}</h3>
+      <div className="w-14">
+        <FocusTiles kind={item.tiles} />
+      </div>
+      <h3 className="mt-7 font-serif text-[1.85rem] font-normal leading-tight tracking-[-0.01em] text-[#222222]">{item.title}</h3>
       <p className="mt-3 text-base leading-7 text-[#333]">{item.what}</p>
-      <p className="mt-5 border-t border-[#eee8e1] pt-5 text-[15px] leading-7 text-[#666]">
+      <p className="mt-5 border-t border-[#e8e8e8] pt-5 text-[15px] leading-7 text-[#666]">
         <span className="font-semibold text-[#b31b1b]">Why it matters. </span>
         {item.why}
       </p>
@@ -377,7 +402,7 @@ function ApproachStep({ item, index }: { item: (typeof approachSteps)[number]; i
         <IconFrame icon={Icon} />
         <span className="font-mono text-xs font-medium tracking-wide text-[#9b9b9b]">{String(index + 1).padStart(2, "0")}</span>
       </div>
-      <h3 className="mt-5 text-lg font-semibold leading-snug text-[#1f1f1f]">{item.title}</h3>
+      <h3 className="mt-5 font-serif text-xl font-normal leading-snug text-[#222222]">{item.title}</h3>
       <p className="mt-2 text-[15px] leading-7 text-[#555]">{item.text}</p>
     </motion.div>
   );
@@ -393,7 +418,7 @@ function SimulationCard({ simulation, featured = false }: { simulation: Simulati
       )}
       variants={revealVariants}
     >
-      <div className={cn("relative overflow-hidden bg-[#f3eee7]", featured ? "aspect-[16/10] lg:order-2 lg:aspect-auto lg:min-h-[340px]" : "aspect-[660/307]")}>
+      <div className={cn("relative overflow-hidden bg-[#eeeeee]", featured ? "aspect-[16/10] lg:order-2 lg:aspect-auto lg:min-h-[340px]" : "aspect-[660/307]")}>
         <Image
           alt=""
           aria-hidden="true"
@@ -406,13 +431,13 @@ function SimulationCard({ simulation, featured = false }: { simulation: Simulati
       </div>
       <div className={cn("flex flex-1 flex-col", featured ? "p-7 lg:p-10" : "p-6")}>
         <div className="flex items-center justify-between gap-3">
-          <span className="rounded-full border border-[#0f3d37]/25 px-2.5 py-0.5 text-xs font-semibold text-[#0f3d37]">{simulation.type}</span>
+          <span className="rounded-full border border-[#222222]/25 px-2.5 py-0.5 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#222222]">{simulation.type}</span>
           <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#555]">
             <ClockIcon aria-hidden="true" className="size-4" />
             {simulation.time}
           </span>
         </div>
-        <h4 className={cn("mt-4 font-semibold leading-tight tracking-[-0.01em] text-[#1f1f1f]", featured ? "text-3xl" : "text-xl")}>
+        <h4 className={cn("mt-4 font-serif font-normal leading-tight tracking-[-0.01em] text-[#222222]", featured ? "text-4xl" : "text-2xl")}>
           <a
             className="after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-[#b31b1b]"
             href={tryoutHref}
@@ -425,7 +450,7 @@ function SimulationCard({ simulation, featured = false }: { simulation: Simulati
         <p className={cn("mt-2 flex-1 leading-7 text-[#555]", featured ? "text-lg" : "text-[15px]")}>{simulation.description}</p>
         <div className="mt-5 flex flex-wrap gap-2">
           {simulation.skills.map((skill) => (
-            <span key={skill} className="rounded-md bg-[#0f3d37]/[0.07] px-2 py-1 text-xs font-semibold text-[#0f3d37]">
+            <span key={skill} className="rounded-full bg-[#222222]/[0.07] px-2.5 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#222222]">
               {skill}
             </span>
           ))}
@@ -444,7 +469,7 @@ function SimulationCard({ simulation, featured = false }: { simulation: Simulati
 function VideoTile({ video }: { video: DemoVideo }) {
   return (
     <motion.figure className="group" variants={revealVariants}>
-      <div className="relative aspect-video overflow-hidden rounded-2xl bg-[#1d1a17] ring-1 ring-inset ring-black/5">
+      <div className="relative aspect-video overflow-hidden rounded-2xl bg-[#222222] ring-1 ring-inset ring-black/5">
         {video.embed ? (
           <iframe
             allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
@@ -456,8 +481,8 @@ function VideoTile({ video }: { video: DemoVideo }) {
         ) : (
           <>
             <Image alt="" aria-hidden="true" className="object-cover opacity-70" fill sizes="(min-width: 1024px) 400px, 100vw" src={withSiteBasePath(video.poster)} unoptimized />
-            <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(18,15,13,0.05)_0%,rgba(18,15,13,0.55)_100%)]" />
-            <span className="absolute left-4 top-4 rounded-full bg-white/90 px-2.5 py-1 text-xs font-semibold text-[#1f1f1f]">Coming soon</span>
+            <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.05)_0%,rgba(0,0,0,0.55)_100%)]" />
+            <span className="absolute left-4 top-4 rounded-full bg-white/90 px-2.5 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#222222]">Coming soon</span>
             <span aria-hidden="true" className="absolute inset-0 grid place-items-center">
               <span className="grid size-14 place-items-center rounded-full bg-white/90 text-[#b31b1b] shadow-lg">
                 <PlayIcon className="ml-0.5 size-6 fill-current" />
@@ -467,7 +492,7 @@ function VideoTile({ video }: { video: DemoVideo }) {
         )}
       </div>
       <figcaption className="mt-4">
-        <p className="text-base font-semibold leading-snug text-[#1f1f1f]">{video.title}</p>
+        <p className="font-serif text-xl font-normal leading-snug text-[#222222]">{video.title}</p>
         <p className="mt-1 text-[15px] leading-6 text-[#555]">{video.text}</p>
       </figcaption>
     </motion.figure>
@@ -477,7 +502,7 @@ function VideoTile({ video }: { video: DemoVideo }) {
 function SubsectionHeading({ title, text }: { title: string; text?: string }) {
   return (
     <Reveal className="max-w-3xl">
-      <h3 className="text-2xl font-semibold leading-tight tracking-[-0.01em] text-[#1f1f1f]">{title}</h3>
+      <h3 className="font-serif text-[1.75rem] font-normal leading-tight tracking-[-0.01em] text-[#222222]">{title}</h3>
       {text ? <p className="mt-2 text-base leading-7 text-[#555]">{text}</p> : null}
     </Reveal>
   );
@@ -486,7 +511,7 @@ function SubsectionHeading({ title, text }: { title: string; text?: string }) {
 function PersonCard({ person }: { person: Person }) {
   const content = (
     <>
-      <div className="relative aspect-square overflow-hidden rounded-2xl bg-[#e8e2dc] ring-1 ring-inset ring-black/5">
+      <div className="relative aspect-square overflow-hidden rounded-2xl bg-[#e5e5e5] ring-1 ring-inset ring-black/5">
         <Image
           alt={`${person.name} headshot`}
           className={cn("object-cover transition-transform duration-500 group-hover:scale-[1.03]", person.imageClassName)}
@@ -497,7 +522,7 @@ function PersonCard({ person }: { person: Person }) {
         />
       </div>
       <div className="px-1 pt-4 text-center">
-        <h3 className="text-base font-semibold leading-snug text-[#1f1f1f] sm:text-lg">{person.name}</h3>
+        <h3 className="text-base font-semibold leading-snug text-[#222222] sm:text-lg">{person.name}</h3>
         <p className="mt-1 text-[13px] leading-5 text-[#555] sm:text-sm sm:leading-6">{person.title}</p>
       </div>
     </>
@@ -517,77 +542,41 @@ function PersonCard({ person }: { person: Person }) {
 }
 
 export function AIWLandingPage() {
-  const heroRef = useRef<HTMLElement>(null);
-  const reducedMotion = useReducedMotion();
-  const { scrollYProgress: heroScroll } = useScroll({
-    target: heroRef,
-    offset: ["start start", "end start"],
-  });
-  const heroImageY = useTransform(heroScroll, [0, 1], ["0%", "7%"]);
-  const heroTextY = useTransform(heroScroll, [0, 1], ["0%", "-4%"]);
   const [featuredSimulation, ...practiceSimulations] = simulations;
 
   return (
     <MotionConfig reducedMotion="user" transition={{ ease: smoothEase }}>
       <SiteHeader items={navItems} />
-      <main className="min-h-screen overflow-x-hidden bg-[#fbfaf7] text-[#1f1f1f]">
-        <section ref={heroRef} id="about" className="relative min-h-[100svh] overflow-hidden bg-[#120f0d] text-white">
-          <motion.div className="absolute inset-0" style={reducedMotion ? undefined : { y: heroImageY }}>
-            <Image
-              alt="People collaborating in a learning workspace with a subtle AI network overlay"
-              className="object-cover"
-              fill
-              priority
-              sizes="100vw"
-              src={withSiteBasePath("/images/aiw-hero-modern.png")}
-              unoptimized
-            />
-          </motion.div>
-          <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(12,13,18,0.9)_0%,rgba(12,13,18,0.62)_42%,rgba(12,13,18,0.12)_76%)]" />
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(12,13,18,0.45)_0%,rgba(12,13,18,0)_44%,rgba(12,13,18,0.7)_100%)]" />
-          <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-[1304px] items-center px-5 pb-16 pt-28 lg:px-8 lg:pb-20 lg:pt-32">
-            <motion.div
-              animate="visible"
-              className="max-w-4xl"
-              initial="hidden"
-              style={reducedMotion ? undefined : { y: heroTextY }}
-              variants={staggerVariants}
-            >
-              <motion.p
-                className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-medium tracking-wide text-white/85 backdrop-blur-md"
-                variants={heroVariants}
-              >
-                <span aria-hidden="true" className="size-1.5 rounded-full bg-white" />
-                A Cornell University research initiative
-              </motion.p>
-              <motion.h1 className={cn("mt-6", heroHeadingClass)} variants={heroVariants}>
-                Measuring and developing the skills people need to work with AI
+      <main className="min-h-screen overflow-x-hidden bg-white text-[#222222]">
+        <section id="about" className="relative overflow-hidden border-b border-[#dedede] bg-white">
+          <div className="mx-auto max-w-[1304px] px-5 pb-20 pt-36 lg:px-8 lg:pb-28 lg:pt-48">
+            <motion.div animate="visible" initial="hidden" variants={staggerVariants}>
+              <motion.h1 className={cn(heroHeadingClass, "max-w-5xl text-[#222222]")} variants={heroVariants}>
+                <span className="sr-only">Researching the future of work, learning, assessment, and credentials with AI</span>
+                <span aria-hidden="true">
+                  Researching the Future of
+                  <br />
+                  <span className="whitespace-nowrap">
+                  <LayoutGroup>
+                    <RotatingWord words={heroTopics} />{" "}
+                    <motion.span className="inline-block" layout="position" transition={{ duration: 0.5, ease: smoothEase }}>
+                      with AI
+                    </motion.span>
+                  </LayoutGroup>
+                  </span>
+                </span>
               </motion.h1>
-              <motion.p className="mt-6 max-w-2xl text-pretty text-lg leading-8 text-white/80 sm:text-xl sm:leading-9" variants={heroVariants}>
-                The Cornell AI-Ready Workforce Initiative builds and validates open, simulation-based assessments of AI fluency, relational fluency, and adaptive flexibility. People do realistic work, get feedback on what they actually did, and try again, so each simulation measures skills and helps people build them.
+              <motion.p className="mt-10 max-w-3xl text-pretty text-lg leading-8 text-[#4a4a4a] sm:text-xl sm:leading-9" variants={heroVariants}>
+                The Cornell AI-Ready Workforce Initiative is a research program on how to measure and develop the capacities people need to work with AI: AI fluency, relational fluency, and adaptive flexibility. We study{" "}
+                <strong className="font-medium text-[#222222]">simulation-based learning</strong> and{" "}
+                <strong className="font-medium text-[#222222]">performance-based formative assessment</strong>, in which people do realistic work, get feedback on what they actually did, and try again, and we test what works in experiments with learners and workers. We release our simulations, methods, and findings as{" "}
+                <strong className="font-medium text-[#222222]">open source</strong>, so that researchers, educators, and employers can build on a solid, evidence-based foundation.
               </motion.p>
-              <motion.div className="mt-10 flex flex-col gap-3 sm:flex-row [&>div]:w-full sm:[&>div]:w-auto" variants={heroVariants}>
-                <CtaButton className={cn(primaryButtonClass, "w-full sm:w-auto")} href={tryoutHref} size="lg">
-                  Try a simulation
-                  <ArrowUpRightIcon data-icon="inline-end" />
-                </CtaButton>
-                <CtaButton className={cn(ghostButtonClass, "w-full sm:w-auto")} href="#approach" size="lg" variant="outline">
-                  Our approach
-                </CtaButton>
-              </motion.div>
-              <motion.ul className="mt-12 flex flex-wrap gap-x-6 gap-y-3 border-t border-white/15 pt-6 text-sm font-medium text-white/75" variants={heroVariants}>
-                {heroPrinciples.map((principle) => (
-                  <li key={principle} className="inline-flex items-center gap-2">
-                    <span aria-hidden="true" className="size-1.5 rounded-full bg-[#e8504f]" />
-                    {principle}
-                  </li>
-                ))}
-              </motion.ul>
             </motion.div>
           </div>
         </section>
 
-        <section id="focus" className={cn(sectionClass, "bg-[#fbfaf7]")}>
+        <section id="focus" className={cn(sectionClass, "bg-[#f5f5f5]")}>
           <div className={containerClass}>
             <SectionHeader
               label="What we focus on"
@@ -615,14 +604,14 @@ export function AIWLandingPage() {
               ))}
             </StaggerGroup>
 
-            <Reveal className="mt-16 grid gap-px overflow-hidden rounded-2xl border border-[#e6e0d8] bg-[#e6e0d8] md:grid-cols-3">
+            <Reveal className="mt-16 grid gap-px overflow-hidden rounded-2xl border border-[#dedede] bg-[#dedede] md:grid-cols-3">
               {approachPrinciples.map((item) => {
                 const Icon = item.icon;
                 return (
-                  <div key={item.title} className="bg-[#fbfaf7] p-7">
+                  <div key={item.title} className="bg-[#f5f5f5] p-7">
                     <div className="flex items-center gap-3">
                       <Icon aria-hidden="true" className="size-5 text-[#b31b1b]" />
-                      <h3 className="text-base font-semibold text-[#1f1f1f]">{item.title}</h3>
+                      <h3 className="text-base font-semibold text-[#222222]">{item.title}</h3>
                     </div>
                     <p className="mt-3 text-[15px] leading-7 text-[#555]">{item.text}</p>
                   </div>
@@ -634,7 +623,7 @@ export function AIWLandingPage() {
           </div>
         </section>
 
-        <section id="resources" className={cn(sectionClass, "bg-[#fbfaf7]")}>
+        <section id="resources" className={cn(sectionClass, "bg-[#f5f5f5]")}>
           <div className={containerClass}>
             <SectionHeader
               label="Open resources"
@@ -707,7 +696,7 @@ export function AIWLandingPage() {
           </div>
         </section>
 
-        <section id="team" className={cn(sectionClass, "bg-[#fbfaf7]")}>
+        <section id="team" className={cn(sectionClass, "bg-[#f5f5f5]")}>
           <div className={containerClass}>
             <SectionHeader
               align="center"
@@ -717,7 +706,7 @@ export function AIWLandingPage() {
             />
             <Reveal className="mx-auto mt-12 max-w-[960px]">
               <figure>
-                <div className="relative aspect-[2/1] overflow-hidden rounded-3xl bg-[#e8e2dc] shadow-[0_30px_60px_-30px_rgba(80,48,30,0.45)] ring-1 ring-inset ring-black/5">
+                <div className="relative aspect-[2/1] overflow-hidden rounded-3xl bg-[#e5e5e5] shadow-[0_30px_60px_-30px_rgba(0,0,0,0.45)] ring-1 ring-inset ring-black/5">
                   <Image
                     alt="Members of the AI-Ready Workforce team standing together outside a glass building at Cornell"
                     className="object-cover object-[50%_70%]"

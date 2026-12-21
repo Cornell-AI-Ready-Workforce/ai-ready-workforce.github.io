@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { Inter } from "next/font/google";
+import { IBM_Plex_Mono, Inter, Newsreader } from "next/font/google";
 import { cn } from "@/lib/utils";
 import { withSiteBasePath } from "@/lib/site-path";
 import { siteDescription, siteName, siteOrigin } from "@/lib/site-meta";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
+// Editorial serif for headings and a mono for small labels.
+const newsreader = Newsreader({ subsets: ["latin"], variable: "--font-newsreader", style: ["normal", "italic"] });
+const plexMono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-plex-mono" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteOrigin),
@@ -97,7 +100,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={cn("font-sans", inter.variable)}>
+    <html lang="en" className={cn("font-sans", inter.variable, newsreader.variable, plexMono.variable)}>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
         {children}

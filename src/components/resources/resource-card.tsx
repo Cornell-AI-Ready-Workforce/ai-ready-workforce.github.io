@@ -23,10 +23,10 @@ export function ResourceCard({ resource, className }: { resource: Resource; clas
     <motion.article className={cn(cardClass, "group relative flex flex-col p-7 lg:p-8", className)} variants={revealVariants}>
       <div className="flex items-center justify-between gap-4">
         <IconFrame icon={kindIcons[resource.kind]} />
-        <span className="text-xs font-semibold uppercase tracking-[0.12em] text-[#9b9b9b]">{resource.date}</span>
+        <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#9b9b9b]">{resource.date}</span>
       </div>
-      <p className="mt-6 text-xs font-semibold uppercase tracking-[0.14em] text-[#b31b1b]">{resource.kind}</p>
-      <h3 className="mt-2 text-xl font-semibold leading-snug text-[#1f1f1f]">
+      <p className="mt-6 font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-[#b31b1b]">{resource.kind}</p>
+      <h3 className="mt-2 font-serif text-2xl font-normal leading-snug text-[#222222]">
         <a
           className="after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-[#b31b1b]"
           href={resource.href}
