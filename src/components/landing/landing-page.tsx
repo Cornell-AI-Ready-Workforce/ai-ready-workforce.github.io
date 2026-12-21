@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { AnimatePresence, LayoutGroup, MotionConfig, motion } from "motion/react";
+import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import {
   ArrowRightIcon,
   ArrowUpRightIcon,
@@ -88,7 +88,7 @@ const navItems: NavItem[] = [
 ];
 
 // The hero headline cycles through these topics.
-const heroTopics = ["Work", "Learning", "Assessment", "Credentials"];
+const heroTopics = ["Learning", "Assessment", "Credentials", "Feedback", "Competencies"];
 
 function RotatingWord({ words }: { words: string[] }) {
   const [index, setIndex] = useState(0);
@@ -99,7 +99,7 @@ function RotatingWord({ words }: { words: string[] }) {
   }, [words.length]);
 
   return (
-    <span className="relative inline-flex overflow-hidden pb-[0.12em] align-bottom">
+    <span className="relative inline-flex overflow-hidden pb-[0.12em] align-baseline">
       <AnimatePresence initial={false} mode="popLayout">
         <motion.span
           key={words[index]}
@@ -552,18 +552,12 @@ export function AIWLandingPage() {
           <div className="mx-auto max-w-[1304px] px-5 pb-20 pt-36 lg:px-8 lg:pb-28 lg:pt-48">
             <motion.div animate="visible" initial="hidden" variants={staggerVariants}>
               <motion.h1 className={cn(heroHeadingClass, "max-w-5xl text-[#222222]")} variants={heroVariants}>
-                <span className="sr-only">Researching the future of work, learning, assessment, and credentials with AI</span>
+                <span className="sr-only">Researching learning, assessment, credentials, feedback, and competencies for work with AI</span>
                 <span aria-hidden="true">
-                  Researching the Future of
+                  Researching <br className="sm:hidden" />
+                  <RotatingWord words={heroTopics} />
                   <br />
-                  <span className="whitespace-nowrap">
-                  <LayoutGroup>
-                    <RotatingWord words={heroTopics} />{" "}
-                    <motion.span className="inline-block" layout="position" transition={{ duration: 0.5, ease: smoothEase }}>
-                      with AI
-                    </motion.span>
-                  </LayoutGroup>
-                  </span>
+                  for Work with AI
                 </span>
               </motion.h1>
               <motion.p className="mt-10 max-w-3xl text-pretty text-lg leading-8 text-[#4a4a4a] sm:text-xl sm:leading-9" variants={heroVariants}>
