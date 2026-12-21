@@ -33,7 +33,6 @@ import {
   cardClass,
   containerClass,
   contactHref,
-  ghostButtonClass,
   headingSizeClass,
   heroHeadingClass,
   heroVariants,
@@ -531,7 +530,7 @@ export function AIWLandingPage() {
     <MotionConfig reducedMotion="user" transition={{ ease: smoothEase }}>
       <SiteHeader items={navItems} />
       <main className="min-h-screen overflow-x-hidden bg-[#fbfaf7] text-[#1f1f1f]">
-        <section ref={heroRef} id="about" className="relative min-h-[100svh] overflow-hidden bg-[#120f0d] text-white">
+        <section ref={heroRef} id="about" className="relative min-h-[86svh] overflow-hidden bg-[#120f0d] text-white">
           <motion.div className="absolute inset-0" style={reducedMotion ? undefined : { y: heroImageY }}>
             <Image
               alt="People collaborating in a learning workspace with a subtle AI network overlay"
@@ -539,13 +538,13 @@ export function AIWLandingPage() {
               fill
               priority
               sizes="100vw"
-              src={withSiteBasePath("/images/aiw-hero-modern.png")}
+              src={withSiteBasePath("/images/aiw-hero-modern.webp")}
               unoptimized
             />
           </motion.div>
           <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(12,13,18,0.9)_0%,rgba(12,13,18,0.62)_42%,rgba(12,13,18,0.12)_76%)]" />
           <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(12,13,18,0.45)_0%,rgba(12,13,18,0)_44%,rgba(12,13,18,0.7)_100%)]" />
-          <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-[1304px] items-center px-5 pb-16 pt-28 lg:px-8 lg:pb-20 lg:pt-32">
+          <div className="relative z-10 mx-auto flex min-h-[86svh] max-w-[1304px] items-center px-5 pb-16 pt-28 lg:px-8 lg:pb-20 lg:pt-32">
             <motion.div
               animate="visible"
               className="max-w-4xl"
@@ -553,32 +552,16 @@ export function AIWLandingPage() {
               style={reducedMotion ? undefined : { y: heroTextY }}
               variants={staggerVariants}
             >
-              <motion.p
-                className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-medium tracking-wide text-white/85 backdrop-blur-md"
-                variants={heroVariants}
-              >
-                <span aria-hidden="true" className="size-1.5 rounded-full bg-white" />
-                A Cornell University research initiative
-              </motion.p>
-              <motion.h1 className={cn("mt-6", heroHeadingClass)} variants={heroVariants}>
+              <motion.h1 className={heroHeadingClass} variants={heroVariants}>
                 Measuring and developing the skills people need to work with AI
               </motion.h1>
               <motion.p className="mt-6 max-w-2xl text-pretty text-lg leading-8 text-white/80 sm:text-xl sm:leading-9" variants={heroVariants}>
                 The Cornell AI-Ready Workforce Initiative builds and validates open, simulation-based assessments of AI fluency, relational fluency, and adaptive flexibility. People do realistic work, get feedback on what they actually did, and try again, so each simulation measures skills and helps people build them.
               </motion.p>
-              <motion.div className="mt-10 flex flex-col gap-3 sm:flex-row [&>div]:w-full sm:[&>div]:w-auto" variants={heroVariants}>
-                <CtaButton className={cn(primaryButtonClass, "w-full sm:w-auto")} href={tryoutHref} size="lg">
-                  Try a simulation
-                  <ArrowUpRightIcon data-icon="inline-end" />
-                </CtaButton>
-                <CtaButton className={cn(ghostButtonClass, "w-full sm:w-auto")} href="#approach" size="lg" variant="outline">
-                  Our approach
-                </CtaButton>
-              </motion.div>
-              <motion.ul className="mt-12 flex flex-wrap gap-x-6 gap-y-3 border-t border-white/15 pt-6 text-sm font-medium text-white/75" variants={heroVariants}>
+              <motion.ul aria-label="Our principles" className="mt-8 flex flex-wrap gap-x-7 gap-y-3 text-lg font-medium leading-7 text-white sm:text-xl" variants={heroVariants}>
                 {heroPrinciples.map((principle) => (
-                  <li key={principle} className="inline-flex items-center gap-2">
-                    <span aria-hidden="true" className="size-1.5 rounded-full bg-[#e8504f]" />
+                  <li key={principle} className="inline-flex items-center gap-2.5">
+                    <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-[#e8504f]" />
                     {principle}
                   </li>
                 ))}

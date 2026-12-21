@@ -180,19 +180,14 @@ export function IconFrame({ icon: Icon, className }: { icon: IconComponent; clas
 
 function AIWMark() {
   return (
-    <div className="flex items-center gap-3">
-      <div className="grid size-10 place-items-center rounded-xl bg-white/95 p-1.5 shadow-sm">
-        <Image alt="" className="size-7 object-contain" height={64} src={withSiteBasePath("/images/aiw-logo.png")} unoptimized width={64} />
-      </div>
-      <div>
-        <p className="text-[15px] font-semibold leading-none text-white">AI-Ready Workforce Initiative</p>
-        <p className="mt-1 text-[13px] leading-none text-white/65">Cornell University</p>
-      </div>
+    <div className="flex items-center gap-2.5">
+      <Image alt="" className="size-9 object-contain" height={64} src={withSiteBasePath("/images/aiw-logo.png")} unoptimized width={64} />
+      <p className="text-[15px] font-semibold leading-tight text-[#1f1f1f] sm:text-base">Cornell AI-Ready Workforce Initiative</p>
     </div>
   );
 }
 
-/** Fixed header: transparent over a dark hero, frosted dark once scrolled. The logo always links home. */
+/** Fixed light header, so the logo shows in its own colors; a shadow appears once scrolled. The logo always links home. */
 export function SiteHeader({ items }: { items: NavItem[] }) {
   const { scrollY } = useScroll();
   const [scrolled, setScrolled] = useState(false);
@@ -209,13 +204,14 @@ export function SiteHeader({ items }: { items: NavItem[] }) {
       animate="visible"
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-300",
-        solid ? "border-b border-white/10 bg-[#120f0d]/85 backdrop-blur-md" : "border-b border-transparent bg-transparent",
+        "border-b border-[#e6e0d8] bg-[#fbfaf7]",
+        solid && "shadow-[0_8px_24px_-16px_rgba(31,31,31,0.25)]",
       )}
       initial="hidden"
       variants={heroVariants}
     >
       <nav aria-label="Main navigation" className="mx-auto flex h-16 max-w-[1304px] items-center justify-between gap-5 px-5 lg:h-[72px] lg:px-8">
-        <Link href="/" aria-label="AI-Ready Workforce home">
+        <Link href={withSiteBasePath("/")} aria-label="Cornell AI-Ready Workforce Initiative home">
           <AIWMark />
         </Link>
         <div className="hidden items-center gap-1 xl:flex">
@@ -225,8 +221,8 @@ export function SiteHeader({ items }: { items: NavItem[] }) {
               className={cn(
                 "rounded-full transition",
                 item.highlight
-                  ? "ml-3 bg-white px-4 py-2 text-sm font-semibold text-[#b31b1b] hover:bg-[#f2e9e4]"
-                  : "px-3.5 py-2 text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white",
+                  ? "ml-3 bg-[#b31b1b] px-4 py-2 text-sm font-semibold text-white hover:bg-[#8f1414]"
+                  : "px-3.5 py-2 text-sm font-medium text-[#444] hover:bg-[#b31b1b]/[0.06] hover:text-[#1f1f1f]",
               )}
               href={item.href}
             >
@@ -238,7 +234,7 @@ export function SiteHeader({ items }: { items: NavItem[] }) {
           aria-controls="mobile-menu"
           aria-expanded={menuOpen}
           aria-label={menuOpen ? "Close menu" : "Open menu"}
-          className="grid size-10 place-items-center rounded-full border border-white/20 text-white transition hover:bg-white/10 xl:hidden"
+          className="grid size-10 place-items-center rounded-full border border-[#e6e0d8] text-[#1f1f1f] transition hover:bg-[#b31b1b]/[0.06] xl:hidden"
           onClick={() => setMenuOpen((open) => !open)}
           type="button"
         >
@@ -246,7 +242,7 @@ export function SiteHeader({ items }: { items: NavItem[] }) {
         </button>
       </nav>
       {menuOpen ? (
-        <div id="mobile-menu" className="border-t border-white/10 px-5 pb-5 pt-2 xl:hidden">
+        <div id="mobile-menu" className="border-t border-[#e6e0d8] px-5 pb-5 pt-2 xl:hidden">
           <div className="grid gap-1">
             {items.map((item) => (
               <a
@@ -254,8 +250,8 @@ export function SiteHeader({ items }: { items: NavItem[] }) {
                 className={cn(
                   "transition",
                   item.highlight
-                    ? "mt-2 rounded-full bg-white px-4 py-3 text-center text-sm font-semibold text-[#b31b1b] hover:bg-[#f2e9e4]"
-                    : "rounded-lg px-3 py-3 text-base font-medium text-white/85 hover:bg-white/10 hover:text-white",
+                    ? "mt-2 rounded-full bg-[#b31b1b] px-4 py-3 text-center text-sm font-semibold text-white hover:bg-[#8f1414]"
+                    : "rounded-lg px-3 py-3 text-base font-medium text-[#333] hover:bg-[#b31b1b]/[0.06] hover:text-[#1f1f1f]",
                 )}
                 href={item.href}
                 onClick={() => setMenuOpen(false)}
