@@ -1,9 +1,5 @@
 "use client";
 
-import { motion } from "motion/react";
-
-import { smoothEase } from "@/components/site/site-ui";
-
 // Illustrations built from the "leaf" tile of the AI-Ready Workforce logo: a
 // square with two opposite corners rounded. Colors are Cornell red, charcoal
 // and greys, as in the logo.
@@ -26,7 +22,7 @@ function leafPath(x: number, y: number, s: number, flip = false) {
   return `M${x + k} ${y}H${x + s - R}A${R} ${R} 0 0 1 ${x + s} ${y + R}V${y + s - k}Q${x + s} ${y + s} ${x + s - k} ${y + s}H${x + R}A${R} ${R} 0 0 1 ${x} ${y + s - R}V${y + k}Q${x} ${y} ${x + k} ${y}Z`;
 }
 
-function TileSet({ tiles, cols, rows, cell = 100, gap = 14, animate = false, label }: { tiles: Tile[]; cols: number; rows: number; cell?: number; gap?: number; animate?: boolean; label?: string }) {
+function TileSet({ tiles, cols, rows, cell = 100, gap = 14, label }: { tiles: Tile[]; cols: number; rows: number; cell?: number; gap?: number; label?: string }) {
   const step = cell + gap;
   const w = cols * step - gap;
   const h = rows * step - gap;
@@ -35,44 +31,10 @@ function TileSet({ tiles, cols, rows, cell = 100, gap = 14, animate = false, lab
     <svg aria-hidden={label ? undefined : true} aria-label={label} className="h-auto w-full" role={label ? "img" : undefined} viewBox={`0 0 ${w} ${h}`} xmlns="http://www.w3.org/2000/svg">
       {tiles.map((t, i) => {
         const d = leafPath(t.c * step, t.r * step, cell, t.flip);
-        if (!animate) return <path key={i} d={d} fill={t.fill} />;
-        return (
-          <motion.path
-            key={i}
-            animate={{ opacity: 1, y: 0 }}
-            d={d}
-            fill={t.fill}
-            initial={{ opacity: 0, y: 18 }}
-            transition={{ delay: 0.15 + i * 0.05, duration: 0.7, ease: smoothEase }}
-          />
-        );
+        return <path key={i} d={d} fill={t.fill} />;
       })}
     </svg>
   );
-}
-
-// The hero: a rising staircase of tiles, read bottom-left to top-right, with
-// Cornell red marking growth.
-const heroTiles: Tile[] = [
-  { c: 4, r: 0, fill: RED },
-  { c: 3, r: 1, fill: LIGHT },
-  { c: 4, r: 1, fill: INK },
-  { c: 2, r: 2, fill: PALE },
-  { c: 3, r: 2, fill: MID },
-  { c: 4, r: 2, fill: LIGHT },
-  { c: 1, r: 3, fill: LIGHT },
-  { c: 2, r: 3, fill: RED },
-  { c: 3, r: 3, fill: PALE },
-  { c: 4, r: 3, fill: MID },
-  { c: 0, r: 4, fill: INK },
-  { c: 1, r: 4, fill: PALE },
-  { c: 2, r: 4, fill: MID },
-  { c: 3, r: 4, fill: LIGHT },
-  { c: 4, r: 4, fill: PALE },
-];
-
-export function HeroTiles() {
-  return <TileSet animate cols={5} rows={5} tiles={heroTiles} />;
 }
 
 const focusTiles: Record<"ai" | "relational" | "adaptive", { cols: number; rows: number; tiles: Tile[] }> = {

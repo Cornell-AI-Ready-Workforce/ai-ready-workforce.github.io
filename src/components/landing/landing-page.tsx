@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { MotionConfig, motion } from "motion/react";
+import { useEffect, useState } from "react";
+import { AnimatePresence, LayoutGroup, MotionConfig, motion } from "motion/react";
 import {
   ArrowRightIcon,
   ArrowUpRightIcon,
@@ -46,7 +47,7 @@ import { featuredResources } from "@/components/resources/resources-data";
 import { withSiteBasePath } from "@/lib/site-path";
 import { cn } from "@/lib/utils";
 
-import { FocusTiles, HeroTiles } from "@/components/site/tile-motif";
+import { FocusTiles } from "@/components/site/tile-motif";
 
 import { KnowledgeGraphPreview } from "./knowledge-graph-preview";
 import { demoVideos, sampleAssessmentsHref, simulations, tryoutHref, type DemoVideo, type Simulation } from "./simulations";
@@ -86,7 +87,34 @@ const navItems: NavItem[] = [
   { label: "Partner With Us", href: withSiteBasePath("/partners/"), highlight: true },
 ];
 
-const heroPrinciples = ["Simulation-based learning", "Performance-based formative assessment", "Open source by principle"];
+// The hero headline cycles through these topics.
+const heroTopics = ["Work", "Learning", "Assessment", "Credentials"];
+
+function RotatingWord({ words }: { words: string[] }) {
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setIndex((current) => (current + 1) % words.length), 2600);
+    return () => window.clearInterval(timer);
+  }, [words.length]);
+
+  return (
+    <span className="relative inline-flex overflow-hidden pb-[0.12em] align-bottom">
+      <AnimatePresence initial={false} mode="popLayout">
+        <motion.span
+          key={words[index]}
+          animate={{ y: "0%", opacity: 1 }}
+          className="inline-block italic text-[#b31b1b]"
+          exit={{ y: "-90%", opacity: 0 }}
+          initial={{ y: "90%", opacity: 0 }}
+          transition={{ duration: 0.55, ease: smoothEase }}
+        >
+          {words[index]}
+        </motion.span>
+      </AnimatePresence>
+    </span>
+  );
+}
 
 const focusAreas = [
   {
@@ -521,26 +549,30 @@ export function AIWLandingPage() {
       <SiteHeader items={navItems} />
       <main className="min-h-screen overflow-x-hidden bg-[#fbfaf7] text-[#1f1f1f]">
         <section id="about" className="relative overflow-hidden border-b border-[#e6e0d8] bg-[#f4f0ea]">
-          <div className="mx-auto grid max-w-[1304px] gap-12 px-5 pb-20 pt-36 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)] lg:items-center lg:gap-16 lg:px-8 lg:pb-28 lg:pt-44">
+          <div className="mx-auto max-w-[1304px] px-5 pb-20 pt-36 lg:px-8 lg:pb-28 lg:pt-48">
             <motion.div animate="visible" initial="hidden" variants={staggerVariants}>
-              <motion.h1 className={cn(heroHeadingClass, "text-[#1f1f1f]")} variants={heroVariants}>
-                Measuring and developing the skills people need <span className="italic text-[#b31b1b]">to work with AI.</span>
+              <motion.h1 className={cn(heroHeadingClass, "max-w-5xl text-[#1f1f1f]")} variants={heroVariants}>
+                <span className="sr-only">Researching the future of work, learning, assessment, and credentials with AI</span>
+                <span aria-hidden="true">
+                  Researching the Future of
+                  <br />
+                  <span className="whitespace-nowrap">
+                  <LayoutGroup>
+                    <RotatingWord words={heroTopics} />{" "}
+                    <motion.span className="inline-block" layout="position" transition={{ duration: 0.5, ease: smoothEase }}>
+                      with AI
+                    </motion.span>
+                  </LayoutGroup>
+                  </span>
+                </span>
               </motion.h1>
-              <motion.p className="mt-8 max-w-2xl text-pretty text-lg leading-8 text-[#4a4a4a] sm:text-xl sm:leading-9" variants={heroVariants}>
-                The Cornell AI-Ready Workforce Initiative builds and validates open, simulation-based assessments of AI fluency, relational fluency, and adaptive flexibility. People do realistic work, get feedback on what they actually did, and try again, so each simulation measures skills and helps people build them.
+              <motion.p className="mt-10 max-w-3xl text-pretty text-lg leading-8 text-[#4a4a4a] sm:text-xl sm:leading-9" variants={heroVariants}>
+                The Cornell AI-Ready Workforce Initiative builds and validates assessments of AI fluency, relational fluency, and adaptive flexibility. We combine{" "}
+                <strong className="font-medium text-[#1f1f1f]">simulation-based learning</strong> with{" "}
+                <strong className="font-medium text-[#1f1f1f]">performance-based formative assessment</strong>: people do realistic work, get feedback on what they actually did, and try again, so each simulation measures skills and helps people build them. And everything we build is{" "}
+                <strong className="font-medium text-[#1f1f1f]">open source</strong>.
               </motion.p>
-              <motion.ul aria-label="Our principles" className="mt-10 grid max-w-3xl gap-px overflow-hidden rounded-xl border border-[#d9d0c5] bg-[#d9d0c5] sm:grid-cols-3" variants={heroVariants}>
-                {heroPrinciples.map((principle, index) => (
-                  <li key={principle} className="bg-[#f4f0ea] px-5 py-4">
-                    <span className="block font-mono text-xs text-[#b31b1b]">{String(index + 1).padStart(2, "0")}</span>
-                    <span className="mt-1 block text-lg font-medium leading-snug text-[#1f1f1f]">{principle}</span>
-                  </li>
-                ))}
-              </motion.ul>
             </motion.div>
-            <div className="mx-auto hidden w-full max-w-[420px] lg:block">
-              <HeroTiles />
-            </div>
           </div>
         </section>
 

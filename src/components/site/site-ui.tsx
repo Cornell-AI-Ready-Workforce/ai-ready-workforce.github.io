@@ -24,7 +24,7 @@ export const contactHref = "https://cornell.ca1.qualtrics.com/jfe/form/SV_bKKQKs
 // Shared type scale and surfaces so every section reads at the same rhythm.
 export const headingSizeClass = "font-serif text-balance text-3xl font-normal leading-[1.08] tracking-[-0.015em] sm:text-4xl lg:text-[2.9rem]";
 // Hero headings take their color from the page (dark text on the light heroes).
-export const heroHeadingClass = "font-serif text-balance text-[clamp(2.6rem,6vw,5.25rem)] font-normal leading-[1.02] tracking-[-0.025em]";
+export const heroHeadingClass = "font-serif text-balance text-[clamp(2.25rem,6vw,5.25rem)] font-normal leading-[1.02] tracking-[-0.025em]";
 export const sectionHeadingClass = cn("mt-4 text-[#1f1f1f]", headingSizeClass);
 export const leadClass = "text-pretty text-lg leading-8 text-[#555]";
 export const sectionClass = "scroll-mt-16 px-5 py-20 lg:px-8 lg:py-24";
@@ -182,9 +182,15 @@ export function IconFrame({ icon: Icon, className }: { icon: IconComponent; clas
 
 function AIWMark() {
   return (
-    <div className="flex items-center gap-2.5">
-      <Image alt="" className="size-9 object-contain" height={64} src={withSiteBasePath("/images/aiw-logo.png")} unoptimized width={64} />
-      <p className="text-[15px] font-semibold leading-tight text-[#1f1f1f] sm:text-base">Cornell AI-Ready Workforce Initiative</p>
+    <div className="flex items-center gap-3">
+      <Image alt="" className="size-11 object-contain" height={64} src={withSiteBasePath("/images/aiw-logo.png")} unoptimized width={64} />
+      <p className="text-[15px] font-semibold leading-[1.1] tracking-[-0.005em] text-[#1f1f1f]">
+        Cornell
+        <br />
+        AI-Ready Workforce
+        <br />
+        Initiative
+      </p>
     </div>
   );
 }
@@ -212,7 +218,7 @@ export function SiteHeader({ items }: { items: NavItem[] }) {
       initial="hidden"
       variants={heroVariants}
     >
-      <nav aria-label="Main navigation" className="mx-auto flex h-16 max-w-[1304px] items-center justify-between gap-5 px-5 lg:h-[72px] lg:px-8">
+      <nav aria-label="Main navigation" className="mx-auto flex h-[76px] max-w-[1304px] items-center justify-between gap-5 px-5 lg:h-[84px] lg:px-8">
         <Link href={withSiteBasePath("/")} aria-label="Cornell AI-Ready Workforce Initiative home">
           <AIWMark />
         </Link>
