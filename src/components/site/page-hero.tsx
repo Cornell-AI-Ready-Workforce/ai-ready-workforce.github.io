@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 export function PageHero({ label, title, children }: { label: string; title: ReactNode; children?: ReactNode }) {
 
   return (
-    <section className="relative overflow-hidden border-b border-[#e6e0d8] bg-[#f4f0ea] text-[#1f1f1f]">
+    <section className="relative overflow-hidden border-b border-[#dedede] bg-white text-[#222222]">
       <div className="relative z-10 mx-auto max-w-[1304px] px-5 pb-16 pt-32 lg:px-8 lg:pb-24 lg:pt-44">
         <motion.div
           animate="visible"

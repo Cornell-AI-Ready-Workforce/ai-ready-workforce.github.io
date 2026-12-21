@@ -42,18 +42,18 @@ export function ResourcesPage() {
   return (
     <MotionConfig reducedMotion="user" transition={{ ease: smoothEase }}>
       <SiteHeader items={navItems} />
-      <main className="min-h-screen overflow-x-hidden bg-[#fbfaf7] text-[#1f1f1f]">
+      <main className="min-h-screen overflow-x-hidden bg-white text-[#222222]">
         <PageHero label="Resources" title="Papers, software, and tools from our work">
           <p className="mt-6 max-w-3xl text-pretty text-lg leading-8 text-[#4a4a4a] sm:text-xl sm:leading-9">
             We publish our methods and release our software openly so that others can use, test, and improve on them.
           </p>
         </PageHero>
 
-        <section id="writing" className={cn(sectionClass, "bg-[#fbfaf7]")}>
+        <section id="writing" className={cn(sectionClass, "bg-[#f5f5f5]")}>
           <div className={cn(containerClass, "grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16")}>
             <Reveal className="lg:sticky lg:top-28 lg:self-start">
               <SectionLabel>Writing</SectionLabel>
-              <h2 className={cn("mt-4 text-[#1f1f1f]", headingSizeClass)}>Vision paper</h2>
+              <h2 className={cn("mt-4 text-[#222222]", headingSizeClass)}>Vision paper</h2>
             </Reveal>
             <StaggerGroup>
               <ResourceCard resource={visionPaper} />
@@ -69,10 +69,10 @@ export function ResourcesPage() {
               lead="Our simulation platform, sample assessments, and AI Fluency Review are open source under the MIT license. The relational fluency apps hold the code for our ongoing study."
             />
 
-            <Reveal className="mt-12 grid overflow-hidden rounded-2xl border border-[#e6e0d8] bg-[#fbfaf7] lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
+            <Reveal className="mt-12 grid overflow-hidden rounded-2xl border border-[#dedede] bg-[#f5f5f5] lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
               <div className="flex flex-col p-7 lg:p-10">
                 <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#b31b1b]">{platform.kind}</p>
-                <h3 className="mt-2 text-2xl font-semibold leading-tight tracking-[-0.01em] text-[#1f1f1f]">{platform.title}</h3>
+                <h3 className="mt-2 text-2xl font-semibold leading-tight tracking-[-0.01em] text-[#222222]">{platform.title}</h3>
                 <p className="mt-1.5 text-sm leading-6 text-[#777]">{platform.meta}</p>
                 <p className="mt-4 flex-1 text-base leading-7 text-[#555]">{platform.text}</p>
                 <div className="mt-8">
@@ -82,7 +82,7 @@ export function ResourcesPage() {
                   </CtaButton>
                 </div>
               </div>
-              <div className="border-t border-[#e6e0d8] bg-white p-2 lg:border-l lg:border-t-0">
+              <div className="border-t border-[#dedede] bg-white p-2 lg:border-l lg:border-t-0">
                 <div className="relative aspect-[16/10] overflow-hidden rounded-xl ring-1 ring-inset ring-black/5">
                   <Image
                     alt="The simulation workspace: the task brief, a conversation with the AI assistant, the progress panel with sources, and the decision memo being drafted"

@@ -25,19 +25,19 @@ export const contactHref = "https://cornell.ca1.qualtrics.com/jfe/form/SV_bKKQKs
 export const headingSizeClass = "font-serif text-balance text-3xl font-normal leading-[1.08] tracking-[-0.015em] sm:text-4xl lg:text-[2.9rem]";
 // Hero headings take their color from the page (dark text on the light heroes).
 export const heroHeadingClass = "font-serif text-balance text-[clamp(2.25rem,6vw,5.25rem)] font-normal leading-[1.02] tracking-[-0.025em]";
-export const sectionHeadingClass = cn("mt-4 text-[#1f1f1f]", headingSizeClass);
+export const sectionHeadingClass = cn("mt-4 text-[#222222]", headingSizeClass);
 export const leadClass = "text-pretty text-lg leading-8 text-[#555]";
 export const sectionClass = "scroll-mt-16 px-5 py-20 lg:px-8 lg:py-24";
 export const containerClass = "mx-auto max-w-[1240px]";
 export const cardClass =
-  "rounded-2xl border border-[#e6e0d8] bg-white shadow-[0_1px_2px_rgba(31,31,31,0.04)] transition-[border-color,box-shadow] duration-300 hover:border-[#b31b1b]/25 hover:shadow-[0_20px_44px_-24px_rgba(80,48,30,0.28)]";
+  "rounded-2xl border border-[#dedede] bg-white shadow-[0_1px_2px_rgba(31,31,31,0.04)] transition-[border-color,box-shadow] duration-300 hover:border-[#b31b1b]/25 hover:shadow-[0_20px_44px_-24px_rgba(0,0,0,0.28)]";
 // The base Button trims padding next to inline icons; pills keep it symmetric.
 export const pillButtonClass =
   "h-12 rounded-full px-6 text-sm font-semibold has-data-[icon=inline-end]:pr-6 has-data-[icon=inline-start]:pl-6";
 export const primaryButtonClass = cn(pillButtonClass, "bg-[#b31b1b] text-white shadow-[0_12px_32px_-12px_rgba(179,27,27,0.7)] hover:bg-[#8f1414]");
 export const ghostButtonClass = cn(pillButtonClass, "border-white/30 bg-white/10 text-white backdrop-blur-md hover:bg-white/20 hover:text-white");
-export const outlineButtonClass = cn(pillButtonClass, "border-[#1f1f1f]/25 bg-transparent text-[#1f1f1f] hover:bg-[#1f1f1f]/[0.05]");
-export const whiteButtonClass = cn(pillButtonClass, "bg-white px-7 text-[#b31b1b] hover:bg-[#f2e9e4]");
+export const outlineButtonClass = cn(pillButtonClass, "border-[#222222]/25 bg-transparent text-[#222222] hover:bg-[#222222]/[0.05]");
+export const whiteButtonClass = cn(pillButtonClass, "bg-white px-7 text-[#b31b1b] hover:bg-[#f0f0f0]");
 
 export const revealVariants: Variants = {
   hidden: { opacity: 0, y: 28 },
@@ -162,7 +162,7 @@ export function SectionHeader({
   }
 
   return (
-    <Reveal className="grid gap-6 border-t border-[#d9d0c5] pt-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-end lg:gap-16">
+    <Reveal className="grid gap-6 border-t border-[#d4d4d4] pt-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-end lg:gap-16">
       <div>
         <SectionLabel>{label}</SectionLabel>
         <h2 className={cn(sectionHeadingClass, "max-w-2xl")}>{title}</h2>
@@ -184,7 +184,7 @@ function AIWMark() {
   return (
     <div className="flex items-center gap-3">
       <Image alt="" className="size-11 object-contain" height={64} src={withSiteBasePath("/images/aiw-logo.png")} unoptimized width={64} />
-      <p className="text-[15px] font-semibold leading-[1.1] tracking-[-0.005em] text-[#1f1f1f]">
+      <p className="text-[15px] font-semibold leading-[1.1] tracking-[-0.005em] text-[#222222]">
         Cornell
         <br />
         AI-Ready Workforce
@@ -212,7 +212,7 @@ export function SiteHeader({ items }: { items: NavItem[] }) {
       animate="visible"
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-300",
-        "border-b border-t-4 border-[#e6e0d8] border-t-[#b31b1b] bg-[#fbfaf7]",
+        "border-b border-t-4 border-[#dedede] border-t-[#b31b1b] bg-white",
         solid && "shadow-[0_8px_24px_-16px_rgba(31,31,31,0.25)]",
       )}
       initial="hidden"
@@ -230,7 +230,7 @@ export function SiteHeader({ items }: { items: NavItem[] }) {
                 "rounded-full transition",
                 item.highlight
                   ? "ml-3 bg-[#b31b1b] px-4 py-2 text-sm font-semibold text-white hover:bg-[#8f1414]"
-                  : "px-3.5 py-2 text-sm font-medium text-[#444] hover:bg-[#b31b1b]/[0.06] hover:text-[#1f1f1f]",
+                  : "px-3.5 py-2 text-sm font-medium text-[#444] hover:bg-[#b31b1b]/[0.06] hover:text-[#222222]",
               )}
               href={item.href}
             >
@@ -242,7 +242,7 @@ export function SiteHeader({ items }: { items: NavItem[] }) {
           aria-controls="mobile-menu"
           aria-expanded={menuOpen}
           aria-label={menuOpen ? "Close menu" : "Open menu"}
-          className="grid size-10 place-items-center rounded-full border border-[#e6e0d8] text-[#1f1f1f] transition hover:bg-[#b31b1b]/[0.06] xl:hidden"
+          className="grid size-10 place-items-center rounded-full border border-[#dedede] text-[#222222] transition hover:bg-[#b31b1b]/[0.06] xl:hidden"
           onClick={() => setMenuOpen((open) => !open)}
           type="button"
         >
@@ -250,7 +250,7 @@ export function SiteHeader({ items }: { items: NavItem[] }) {
         </button>
       </nav>
       {menuOpen ? (
-        <div id="mobile-menu" className="border-t border-[#e6e0d8] px-5 pb-5 pt-2 xl:hidden">
+        <div id="mobile-menu" className="border-t border-[#dedede] px-5 pb-5 pt-2 xl:hidden">
           <div className="grid gap-1">
             {items.map((item) => (
               <a
@@ -259,7 +259,7 @@ export function SiteHeader({ items }: { items: NavItem[] }) {
                   "transition",
                   item.highlight
                     ? "mt-2 rounded-full bg-[#b31b1b] px-4 py-3 text-center text-sm font-semibold text-white hover:bg-[#8f1414]"
-                    : "rounded-lg px-3 py-3 text-base font-medium text-[#333] hover:bg-[#b31b1b]/[0.06] hover:text-[#1f1f1f]",
+                    : "rounded-lg px-3 py-3 text-base font-medium text-[#333] hover:bg-[#b31b1b]/[0.06] hover:text-[#222222]",
                 )}
                 href={item.href}
                 onClick={() => setMenuOpen(false)}

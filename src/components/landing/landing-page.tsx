@@ -383,9 +383,9 @@ function FocusCard({ item }: { item: (typeof focusAreas)[number] }) {
       <div className="w-14">
         <FocusTiles kind={item.tiles} />
       </div>
-      <h3 className="mt-7 font-serif text-[1.85rem] font-normal leading-tight tracking-[-0.01em] text-[#1f1f1f]">{item.title}</h3>
+      <h3 className="mt-7 font-serif text-[1.85rem] font-normal leading-tight tracking-[-0.01em] text-[#222222]">{item.title}</h3>
       <p className="mt-3 text-base leading-7 text-[#333]">{item.what}</p>
-      <p className="mt-5 border-t border-[#eee8e1] pt-5 text-[15px] leading-7 text-[#666]">
+      <p className="mt-5 border-t border-[#e8e8e8] pt-5 text-[15px] leading-7 text-[#666]">
         <span className="font-semibold text-[#b31b1b]">Why it matters. </span>
         {item.why}
       </p>
@@ -402,7 +402,7 @@ function ApproachStep({ item, index }: { item: (typeof approachSteps)[number]; i
         <IconFrame icon={Icon} />
         <span className="font-mono text-xs font-medium tracking-wide text-[#9b9b9b]">{String(index + 1).padStart(2, "0")}</span>
       </div>
-      <h3 className="mt-5 font-serif text-xl font-normal leading-snug text-[#1f1f1f]">{item.title}</h3>
+      <h3 className="mt-5 font-serif text-xl font-normal leading-snug text-[#222222]">{item.title}</h3>
       <p className="mt-2 text-[15px] leading-7 text-[#555]">{item.text}</p>
     </motion.div>
   );
@@ -418,7 +418,7 @@ function SimulationCard({ simulation, featured = false }: { simulation: Simulati
       )}
       variants={revealVariants}
     >
-      <div className={cn("relative overflow-hidden bg-[#f3eee7]", featured ? "aspect-[16/10] lg:order-2 lg:aspect-auto lg:min-h-[340px]" : "aspect-[660/307]")}>
+      <div className={cn("relative overflow-hidden bg-[#eeeeee]", featured ? "aspect-[16/10] lg:order-2 lg:aspect-auto lg:min-h-[340px]" : "aspect-[660/307]")}>
         <Image
           alt=""
           aria-hidden="true"
@@ -431,13 +431,13 @@ function SimulationCard({ simulation, featured = false }: { simulation: Simulati
       </div>
       <div className={cn("flex flex-1 flex-col", featured ? "p-7 lg:p-10" : "p-6")}>
         <div className="flex items-center justify-between gap-3">
-          <span className="rounded-full border border-[#0f3d37]/25 px-2.5 py-0.5 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#0f3d37]">{simulation.type}</span>
+          <span className="rounded-full border border-[#222222]/25 px-2.5 py-0.5 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#222222]">{simulation.type}</span>
           <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#555]">
             <ClockIcon aria-hidden="true" className="size-4" />
             {simulation.time}
           </span>
         </div>
-        <h4 className={cn("mt-4 font-serif font-normal leading-tight tracking-[-0.01em] text-[#1f1f1f]", featured ? "text-4xl" : "text-2xl")}>
+        <h4 className={cn("mt-4 font-serif font-normal leading-tight tracking-[-0.01em] text-[#222222]", featured ? "text-4xl" : "text-2xl")}>
           <a
             className="after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-[#b31b1b]"
             href={tryoutHref}
@@ -450,7 +450,7 @@ function SimulationCard({ simulation, featured = false }: { simulation: Simulati
         <p className={cn("mt-2 flex-1 leading-7 text-[#555]", featured ? "text-lg" : "text-[15px]")}>{simulation.description}</p>
         <div className="mt-5 flex flex-wrap gap-2">
           {simulation.skills.map((skill) => (
-            <span key={skill} className="rounded-full bg-[#0f3d37]/[0.07] px-2.5 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#0f3d37]">
+            <span key={skill} className="rounded-full bg-[#222222]/[0.07] px-2.5 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#222222]">
               {skill}
             </span>
           ))}
@@ -469,7 +469,7 @@ function SimulationCard({ simulation, featured = false }: { simulation: Simulati
 function VideoTile({ video }: { video: DemoVideo }) {
   return (
     <motion.figure className="group" variants={revealVariants}>
-      <div className="relative aspect-video overflow-hidden rounded-2xl bg-[#1d1a17] ring-1 ring-inset ring-black/5">
+      <div className="relative aspect-video overflow-hidden rounded-2xl bg-[#222222] ring-1 ring-inset ring-black/5">
         {video.embed ? (
           <iframe
             allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
@@ -481,8 +481,8 @@ function VideoTile({ video }: { video: DemoVideo }) {
         ) : (
           <>
             <Image alt="" aria-hidden="true" className="object-cover opacity-70" fill sizes="(min-width: 1024px) 400px, 100vw" src={withSiteBasePath(video.poster)} unoptimized />
-            <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(18,15,13,0.05)_0%,rgba(18,15,13,0.55)_100%)]" />
-            <span className="absolute left-4 top-4 rounded-full bg-white/90 px-2.5 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#1f1f1f]">Coming soon</span>
+            <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.05)_0%,rgba(0,0,0,0.55)_100%)]" />
+            <span className="absolute left-4 top-4 rounded-full bg-white/90 px-2.5 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#222222]">Coming soon</span>
             <span aria-hidden="true" className="absolute inset-0 grid place-items-center">
               <span className="grid size-14 place-items-center rounded-full bg-white/90 text-[#b31b1b] shadow-lg">
                 <PlayIcon className="ml-0.5 size-6 fill-current" />
@@ -492,7 +492,7 @@ function VideoTile({ video }: { video: DemoVideo }) {
         )}
       </div>
       <figcaption className="mt-4">
-        <p className="font-serif text-xl font-normal leading-snug text-[#1f1f1f]">{video.title}</p>
+        <p className="font-serif text-xl font-normal leading-snug text-[#222222]">{video.title}</p>
         <p className="mt-1 text-[15px] leading-6 text-[#555]">{video.text}</p>
       </figcaption>
     </motion.figure>
@@ -502,7 +502,7 @@ function VideoTile({ video }: { video: DemoVideo }) {
 function SubsectionHeading({ title, text }: { title: string; text?: string }) {
   return (
     <Reveal className="max-w-3xl">
-      <h3 className="font-serif text-[1.75rem] font-normal leading-tight tracking-[-0.01em] text-[#1f1f1f]">{title}</h3>
+      <h3 className="font-serif text-[1.75rem] font-normal leading-tight tracking-[-0.01em] text-[#222222]">{title}</h3>
       {text ? <p className="mt-2 text-base leading-7 text-[#555]">{text}</p> : null}
     </Reveal>
   );
@@ -511,7 +511,7 @@ function SubsectionHeading({ title, text }: { title: string; text?: string }) {
 function PersonCard({ person }: { person: Person }) {
   const content = (
     <>
-      <div className="relative aspect-square overflow-hidden rounded-2xl bg-[#e8e2dc] ring-1 ring-inset ring-black/5">
+      <div className="relative aspect-square overflow-hidden rounded-2xl bg-[#e5e5e5] ring-1 ring-inset ring-black/5">
         <Image
           alt={`${person.name} headshot`}
           className={cn("object-cover transition-transform duration-500 group-hover:scale-[1.03]", person.imageClassName)}
@@ -522,7 +522,7 @@ function PersonCard({ person }: { person: Person }) {
         />
       </div>
       <div className="px-1 pt-4 text-center">
-        <h3 className="text-base font-semibold leading-snug text-[#1f1f1f] sm:text-lg">{person.name}</h3>
+        <h3 className="text-base font-semibold leading-snug text-[#222222] sm:text-lg">{person.name}</h3>
         <p className="mt-1 text-[13px] leading-5 text-[#555] sm:text-sm sm:leading-6">{person.title}</p>
       </div>
     </>
@@ -547,11 +547,11 @@ export function AIWLandingPage() {
   return (
     <MotionConfig reducedMotion="user" transition={{ ease: smoothEase }}>
       <SiteHeader items={navItems} />
-      <main className="min-h-screen overflow-x-hidden bg-[#fbfaf7] text-[#1f1f1f]">
-        <section id="about" className="relative overflow-hidden border-b border-[#e6e0d8] bg-[#f4f0ea]">
+      <main className="min-h-screen overflow-x-hidden bg-white text-[#222222]">
+        <section id="about" className="relative overflow-hidden border-b border-[#dedede] bg-white">
           <div className="mx-auto max-w-[1304px] px-5 pb-20 pt-36 lg:px-8 lg:pb-28 lg:pt-48">
             <motion.div animate="visible" initial="hidden" variants={staggerVariants}>
-              <motion.h1 className={cn(heroHeadingClass, "max-w-5xl text-[#1f1f1f]")} variants={heroVariants}>
+              <motion.h1 className={cn(heroHeadingClass, "max-w-5xl text-[#222222]")} variants={heroVariants}>
                 <span className="sr-only">Researching the future of work, learning, assessment, and credentials with AI</span>
                 <span aria-hidden="true">
                   Researching the Future of
@@ -567,16 +567,16 @@ export function AIWLandingPage() {
                 </span>
               </motion.h1>
               <motion.p className="mt-10 max-w-3xl text-pretty text-lg leading-8 text-[#4a4a4a] sm:text-xl sm:leading-9" variants={heroVariants}>
-                The Cornell AI-Ready Workforce Initiative builds and validates assessments of AI fluency, relational fluency, and adaptive flexibility. We combine{" "}
-                <strong className="font-medium text-[#1f1f1f]">simulation-based learning</strong> with{" "}
-                <strong className="font-medium text-[#1f1f1f]">performance-based formative assessment</strong>: people do realistic work, get feedback on what they actually did, and try again, so each simulation measures skills and helps people build them. And everything we build is{" "}
-                <strong className="font-medium text-[#1f1f1f]">open source</strong>.
+                The Cornell AI-Ready Workforce Initiative is a research program on how to measure and develop the capacities people need to work with AI: AI fluency, relational fluency, and adaptive flexibility. We study{" "}
+                <strong className="font-medium text-[#222222]">simulation-based learning</strong> and{" "}
+                <strong className="font-medium text-[#222222]">performance-based formative assessment</strong>, in which people do realistic work, get feedback on what they actually did, and try again, and we test what works in experiments with learners and workers. We release our simulations, methods, and findings as{" "}
+                <strong className="font-medium text-[#222222]">open source</strong>, so that researchers, educators, and employers can build on a solid, evidence-based foundation.
               </motion.p>
             </motion.div>
           </div>
         </section>
 
-        <section id="focus" className={cn(sectionClass, "bg-[#fbfaf7]")}>
+        <section id="focus" className={cn(sectionClass, "bg-[#f5f5f5]")}>
           <div className={containerClass}>
             <SectionHeader
               label="What we focus on"
@@ -604,14 +604,14 @@ export function AIWLandingPage() {
               ))}
             </StaggerGroup>
 
-            <Reveal className="mt-16 grid gap-px overflow-hidden rounded-2xl border border-[#e6e0d8] bg-[#e6e0d8] md:grid-cols-3">
+            <Reveal className="mt-16 grid gap-px overflow-hidden rounded-2xl border border-[#dedede] bg-[#dedede] md:grid-cols-3">
               {approachPrinciples.map((item) => {
                 const Icon = item.icon;
                 return (
-                  <div key={item.title} className="bg-[#fbfaf7] p-7">
+                  <div key={item.title} className="bg-[#f5f5f5] p-7">
                     <div className="flex items-center gap-3">
                       <Icon aria-hidden="true" className="size-5 text-[#b31b1b]" />
-                      <h3 className="text-base font-semibold text-[#1f1f1f]">{item.title}</h3>
+                      <h3 className="text-base font-semibold text-[#222222]">{item.title}</h3>
                     </div>
                     <p className="mt-3 text-[15px] leading-7 text-[#555]">{item.text}</p>
                   </div>
@@ -623,7 +623,7 @@ export function AIWLandingPage() {
           </div>
         </section>
 
-        <section id="resources" className={cn(sectionClass, "bg-[#fbfaf7]")}>
+        <section id="resources" className={cn(sectionClass, "bg-[#f5f5f5]")}>
           <div className={containerClass}>
             <SectionHeader
               label="Open resources"
@@ -696,7 +696,7 @@ export function AIWLandingPage() {
           </div>
         </section>
 
-        <section id="team" className={cn(sectionClass, "bg-[#fbfaf7]")}>
+        <section id="team" className={cn(sectionClass, "bg-[#f5f5f5]")}>
           <div className={containerClass}>
             <SectionHeader
               align="center"
@@ -706,7 +706,7 @@ export function AIWLandingPage() {
             />
             <Reveal className="mx-auto mt-12 max-w-[960px]">
               <figure>
-                <div className="relative aspect-[2/1] overflow-hidden rounded-3xl bg-[#e8e2dc] shadow-[0_30px_60px_-30px_rgba(80,48,30,0.45)] ring-1 ring-inset ring-black/5">
+                <div className="relative aspect-[2/1] overflow-hidden rounded-3xl bg-[#e5e5e5] shadow-[0_30px_60px_-30px_rgba(0,0,0,0.45)] ring-1 ring-inset ring-black/5">
                   <Image
                     alt="Members of the AI-Ready Workforce team standing together outside a glass building at Cornell"
                     className="object-cover object-[50%_70%]"

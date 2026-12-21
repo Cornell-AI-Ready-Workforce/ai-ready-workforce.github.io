@@ -7,8 +7,8 @@
 const RED = "#b31b1b";
 const INK = "#2f2f2f";
 const MID = "#9d9d9d";
-const LIGHT = "#d6d3cf";
-const PALE = "#e8e4de";
+const LIGHT = "#d2d2d2";
+const PALE = "#e9e9e9";
 
 type Tile = { c: number; r: number; fill: string; flip?: boolean };
 
