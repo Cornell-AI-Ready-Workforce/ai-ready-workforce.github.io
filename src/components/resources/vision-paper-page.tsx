@@ -24,7 +24,7 @@ import { cn } from "@/lib/utils";
 const navItems: NavItem[] = [
   { label: "Home", href: withSiteBasePath("/") },
   { label: "Resources", href: withSiteBasePath("/resources/") },
-  { label: "Partner With Us", href: withSiteBasePath("/partners/"), highlight: true },
+  { label: "Take Part", href: withSiteBasePath("/partners/"), highlight: true },
 ];
 
 const authors = ["René Kizilcec", "Michèle Belot", "Steven Jackson", "Thorsten Joachims", "JR Keller", "Philipp Kircher", "Paul Krause", "Rachel Slama"];
@@ -165,7 +165,7 @@ export function VisionPaperPage() {
               <SectionLabel tone="inverted">Get involved</SectionLabel>
               <h2 className={cn("mt-4 text-white", headingSizeClass)}>Help us build the evidence</h2>
               <p className="mt-5 max-w-2xl text-pretty text-lg leading-8 text-white/85">
-                We are looking for employers to co-design simulations, workforce organizations to pilot them, and researchers to test whether they work.
+                We are looking for employers to co-design simulations, workforce organizations to take part in studies, and researchers to test whether they work.
               </p>
             </div>
             <div className="flex flex-col gap-3 sm:flex-row lg:flex-col [&>div]:w-full sm:[&>div]:w-auto lg:[&>div]:w-full">

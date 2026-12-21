@@ -3,9 +3,9 @@ import type { Metadata } from "next";
 import { PartnersPage } from "@/components/partners/partners-page";
 
 export const metadata: Metadata = {
-  title: "Partner With Us",
+  title: "Take Part in Our Research",
   description:
-    "Partner with Cornell to co-design and validate realistic work simulations that measure whether people can do their work well with AI. Partner organizations shape what we build, run it with their own teams, and see the results first.",
+    "Employers, educators, and workforce organizations take part in Cornell research on measuring and developing skills for work with AI: describe how roles work, co-design simulations, and run studies with their teams, at no cost and anonymously if preferred.",
   alternates: { canonical: "/partners/" },
   openGraph: { url: "/partners/", images: ["/images/og-image.jpg"] },
 };

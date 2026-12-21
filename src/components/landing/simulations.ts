@@ -67,13 +67,57 @@ export const demoVideos: DemoVideo[] = [
     poster: "/images/cases/recovery-day-wide.svg",
   },
   {
-    title: "How scores point to evidence",
-    text: "Each skill rating cites what the person asked the AI, checked, changed and handed in.",
+    title: "A relational fluency conversation",
+    text: "A participant leads a team meeting with three AI characters after two colleagues resign.",
     poster: "/images/cases/customer-complaints-tile.svg",
   },
   {
     title: "Feedback and a second attempt",
     text: "Feedback after the first task, then a new task that shows how quickly the person adapts.",
     poster: "/images/cases/public-notice-tile.svg",
+  },
+];
+
+// The relational fluency study platform (github.com/Cornell-AI-Ready-Workforce/relational-fluency).
+// Scenario text follows the form A scenarios in that repository's README.
+export const relationalFluencyHref = "https://github.com/Cornell-AI-Ready-Workforce/relational-fluency";
+export const relationalRaterHref = "https://github.com/Cornell-AI-Ready-Workforce/relational-fluency-rater";
+
+export type RelationalScenario = {
+  construct: string;
+  title: string;
+  setting: "One-on-one" | "Group meeting";
+  characters: string[];
+  situation: string;
+};
+
+export const relationalScenarios: RelationalScenario[] = [
+  {
+    construct: "Conflict management",
+    title: "Taken credit",
+    setting: "One-on-one",
+    characters: ["Riley", "Sam"],
+    situation: "A peer has again presented your analysis to leadership as his own. A colleague urges you to hit back, and then you run into him by the elevators.",
+  },
+  {
+    construct: "Influence",
+    title: "Promised raise",
+    setting: "One-on-one",
+    characters: ["Morgan"],
+    situation: "The raise you were promised never came, and your workload has grown. Your manager answers with one objection after another.",
+  },
+  {
+    construct: "Inspirational leadership",
+    title: "After resignations",
+    setting: "Group meeting",
+    characters: ["Alex", "Jordan", "Casey"],
+    situation: "You are the interim lead of a team after two colleagues quit. One challenges you openly, one says he is fine, and one is overloaded.",
+  },
+  {
+    construct: "Teamwork",
+    title: "Internal rollout",
+    setting: "Group meeting",
+    characters: ["Dan", "Priya", "Chris"],
+    situation: "In a planning session, one colleague talks over the person with the key insight and relabels another's idea as his own.",
   },
 ];

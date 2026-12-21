@@ -31,7 +31,7 @@ const navItems: NavItem[] = [
   { label: "Home", href: withSiteBasePath("/") },
   { label: "Vision Paper", href: withSiteBasePath("/vision-paper/") },
   { label: "Software", href: "#software" },
-  { label: "Partner With Us", href: withSiteBasePath("/partners/"), highlight: true },
+  { label: "Take Part", href: withSiteBasePath("/partners/"), highlight: true },
 ];
 
 const visionPaper = resources.find((resource) => resource.id === "vision-paper")!;

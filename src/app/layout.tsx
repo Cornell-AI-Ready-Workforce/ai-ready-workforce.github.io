@@ -13,7 +13,7 @@ const plexMono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], var
 export const metadata: Metadata = {
   metadataBase: new URL(siteOrigin),
   title: {
-    default: "Cornell AI-Ready Workforce Initiative | Measuring and Developing Skills for Work with AI",
+    default: "Cornell AI-Ready Workforce Initiative | Researching Learning and Assessment for Work with AI",
     template: `%s | ${siteName}`,
   },
   description: siteDescription,
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     title: "Cornell AI-Ready Workforce Initiative",
     description: siteDescription,
     locale: "en_US",
-    images: [{ url: "/images/og-image.jpg", width: 1200, height: 630, alt: "Cornell AI-Ready Workforce Initiative: measuring and developing the skills people need to work with AI" }],
+    images: [{ url: "/images/og-image.jpg", width: 1200, height: 630, alt: "Cornell AI-Ready Workforce Initiative: researching learning, assessment, and credentials for work with AI" }],
   },
   twitter: {
     card: "summary_large_image",
