@@ -49,15 +49,15 @@ import { cn } from "@/lib/utils";
 
 // Partners-page sections only. The logo in the header is the way back to the landing page.
 const navItems: NavItem[] = [
-  { label: "Ways to Partner", href: "#ways" },
+  { label: "Ways to Take Part", href: "#ways" },
   { label: "Data & Privacy", href: "#data" },
-  { label: "Deliverables", href: "#deliverables" },
+  { label: "Results", href: "#deliverables" },
   { label: "Timeline", href: "#timeline" },
   { label: "FAQ", href: "#faq" },
   { label: "Start a Conversation", href: "#cta", highlight: true },
 ];
 
-const heroAssurances = ["No cost", "No software to install", "Your organization can stay anonymous"];
+const heroAssurances = ["No cost", "Conducted under Cornell IRB approval", "Your organization can stay anonymous"];
 
 const competencies: { icon: IconComponent; title: string; text: string }[] = [
   {
@@ -92,13 +92,13 @@ const partnershipTiers = [
   },
   {
     number: "3",
-    title: "Run a pilot with your team",
+    title: "Run a study with your team",
     cost: "About one hour per participant · eight to nine weeks end to end",
-    text: "Forty to sixty of your employees complete the simulation. Each one receives private feedback. You receive an aggregate report on where the capability sits, where the gaps are, and how much those gaps closed after a single round of feedback — plus a written interpretation from us and a live debrief.",
+    text: "Forty to sixty of your employees take part in the simulation as research participants. Each one receives private feedback. You receive an aggregate report on where the capability sits, where the gaps are, and how much those gaps closed after a single round of feedback — plus a written interpretation from us and a live debrief.",
   },
   {
     number: "4",
-    title: "Help us establish whether this predicts anything",
+    title: "Help us test whether this predicts real outcomes",
     cost: "Ongoing, for organizations willing to go further",
     text: "The open research question is whether simulation performance predicts outcomes employers actually care about — ramp time, quality, retention, promotion readiness. Answering it requires partners willing to connect assessment results to outcomes over time. If that interests you, it is the most valuable thing you can do with us.",
   },
@@ -116,7 +116,7 @@ const timeline = [
 const frequentlyAsked = [
   {
     question: "Is this a test our employees can fail?",
-    answer: "No, and we would push back on running it that way. It is a development instrument. Results are not tied to employment decisions, and we ask partners to say so explicitly when they invite people to participate.",
+    answer: "No, and we would push back on running it that way. It is a research and development instrument. Results are not tied to employment decisions, and we ask partners to say so explicitly when they invite people to participate.",
   },
   {
     question: "Do participants need to already use AI tools?",
@@ -132,15 +132,15 @@ const frequentlyAsked = [
   },
   {
     question: "How much of our leadership's time does this take?",
-    answer: "For a pilot, roughly two hours from the executive sponsor, two to three hours from the subject-matter experts who help design the scenario, and three to four hours from whoever coordinates logistics. Participant time is about an hour each.",
+    answer: "For a study, roughly two hours from the executive sponsor, two to three hours from the subject-matter experts who help design the scenario, and three to four hours from whoever coordinates logistics. Participant time is about an hour each.",
   },
   {
-    question: "We are a smaller organization. Is a pilot still worth it?",
-    answer: "A full pilot needs around forty participants to produce a signal worth acting on. Below that, the first two ways in are a better fit and are equally useful to us.",
+    question: "Can a smaller organization take part?",
+    answer: "Yes. A full study needs around forty participants to produce a signal worth acting on. Below that, the first two ways in are a better fit and are just as valuable to the research.",
   },
   {
-    question: "What happens after a pilot?",
-    answer: "That is genuinely open, and depends on what we find. Some partners run a second cohort, some extend to new functions, and some tell us it did not earn a place in their process. We want to know either way.",
+    question: "What happens after a study?",
+    answer: "That is genuinely open, and depends on what we find. Some partners run a second cohort, some extend to new functions, and some tell us it did not earn a place in their process. We want to know either way, and what we learn goes into our published findings without naming your organization.",
   },
 ];
 
@@ -188,13 +188,13 @@ export function PartnersPage() {
               variants={staggerVariants}
             >
               <motion.div variants={heroVariants}>
-                <SectionLabel>For Employers</SectionLabel>
+                <SectionLabel>Research partnerships</SectionLabel>
               </motion.div>
               <motion.h1 className={cn("mt-5", heroHeadingClass)} variants={heroVariants}>
-                Partner with us
+                Take part in the research
               </motion.h1>
               <motion.p className="mt-6 max-w-3xl text-pretty text-lg leading-8 text-[#4a4a4a] sm:text-xl sm:leading-9" variants={heroVariants}>
-                We build and validate realistic work simulations that measure whether people can actually do their work well with AI in it — not whether they finished a course or say they feel confident. Partner organizations shape what we build, run it with their own teams, and see the results first.
+                We study how to measure and develop the skills people need for work with AI, and that research depends on real work. Employers, educators, and workforce organizations take part by describing how roles actually work, co-designing simulations, and running studies with their teams. We publish what we learn and release our tools openly, so that everyone can build on the findings.
               </motion.p>
               <motion.div className="mt-10 flex flex-col gap-3 sm:flex-row [&>div]:w-full sm:[&>div]:w-auto" variants={heroVariants}>
                 <CtaButton className={cn(primaryButtonClass, "w-full sm:w-auto")} href="#cta">
@@ -217,7 +217,7 @@ export function PartnersPage() {
           </div>
         </section>
 
-        <ProseSection id="why" label="Why this exists" title="The problem with how AI readiness is measured today" className="bg-[#f5f5f5]">
+        <ProseSection id="why" label="The research question" title="Why AI readiness is hard to measure today" className="bg-[#f5f5f5]">
           <p>Most organizations can report how many employees completed AI training and how many say they feel confident using AI tools. Neither number tells you whether anyone does better work. Course completion measures exposure and self-report measures comfort, and both leave leaders guessing about the thing they actually need to plan around.</p>
           <p>The alternative most often proposed — a skills taxonomy, a certification, a battery of questions about AI — has the opposite problem. It is precise about categories and silent about behavior. Knowing that someone can define a hallucination does not tell you whether they check the output before it goes to a customer.</p>
           <p>What is missing is evidence from the work itself. We put a person into a realistic task from their own function, with AI available, and observe what they do at each step: what they hand to the model and what they keep, how they specify the work, whether they verify against the source, and whether they take responsibility for what they deliver. They receive targeted feedback and attempt a second, comparable task. The change between the two attempts is a measurement in its own right — it separates a gap that closes with coaching from one that does not.</p>
@@ -239,9 +239,9 @@ export function PartnersPage() {
         <section id="ways" className={cn(sectionClass, "bg-[#f5f5f5]")}>
           <div className={containerClass}>
             <SectionHeader
-              label="Ways to partner"
-              title="Four ways in, at four levels of commitment"
-              lead="Not every organization is ready to run a pilot, and you do not need to be. Each of these is useful to us on its own, and each one is a reasonable place to stop."
+              label="Ways to take part"
+              title="Four ways to take part, at four levels of commitment"
+              lead="Not every organization is ready to run a study, and you do not need to be. Each of these advances the research on its own, and each one is a reasonable place to stop."
             />
             <StaggerGroup className="mt-12 grid gap-5 md:grid-cols-2">
               {partnershipTiers.map((tier) => (
@@ -296,7 +296,7 @@ export function PartnersPage() {
 
         <section id="deliverables" className={cn(sectionClass, "bg-white")}>
           <div className={containerClass}>
-            <SectionHeader label="Deliverables" title="What you receive" />
+            <SectionHeader label="Results" title="What participants and partner organizations receive" />
             <StaggerGroup className="mt-12 grid gap-5 md:grid-cols-2">
               <InfoCard icon={UserIcon} title="Each participant, privately">
                 A scored profile across each competency dimension, anchored to specific evidence quoted from their own work. Written feedback on what to do differently. Their own change between the first and second attempt.
@@ -317,14 +317,14 @@ export function PartnersPage() {
         <ProseSection label="Fit" title="Where this works today, and where it does not yet" className="bg-[#f5f5f5]">
           <p>The simulations currently target desk-based work where AI tools sit inside the workflow — analysis, writing, planning, client-facing communication, and the judgment calls around them. We have built scenarios in and around finance, human resources, sales, operations, and technology functions.</p>
           <p>We have not yet built for frontline and field roles where the work is physical and the AI touchpoint is narrower. It is a direction we find genuinely interesting and want partners for, but we would not want an organization to expect a deployable assessment there today.</p>
-          <p>Organizations of any size can partner with us. The pilot design needs roughly forty participants to produce a useful signal, but the first three ways in have no size requirement at all.</p>
+          <p>Organizations of any size can take part. A study needs roughly forty participants to produce a useful signal, but the first three ways in have no size requirement at all.</p>
         </ProseSection>
 
         <section id="timeline" className={cn(sectionClass, "bg-white")}>
           <div className={cn(containerClass, "grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16")}>
             <Reveal className="lg:sticky lg:top-28 lg:self-start">
               <SectionLabel>Timeline</SectionLabel>
-              <h2 className={sectionHeadingClass}>What a pilot looks like, week by week</h2>
+              <h2 className={sectionHeadingClass}>What a study looks like, week by week</h2>
               <p className="mt-6 flex gap-3 rounded-2xl border border-[#dedede] bg-[#f5f5f5] p-5 text-sm leading-6 text-[#555]">
                 <SearchCheckIcon aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-[#b31b1b]" />
                 In our experience the legal review, not the design work, is what moves this date. Starting it in week 0 is the single best thing a partner can do to hold the schedule.
@@ -373,7 +373,7 @@ export function PartnersPage() {
                 <SectionLabel tone="inverted">Get in touch</SectionLabel>
                 <h2 className={cn("mt-4 text-white", headingSizeClass)}>Start with a conversation</h2>
                 <p className="mt-5 max-w-2xl text-pretty text-lg leading-8 text-white/85">
-                  Tell us what your people do and where AI is changing it. We will tell you honestly whether we can help, and what it would take.
+                  Tell us what your people do and where AI is changing it. We will tell you honestly whether it fits our research, and what taking part would involve.
                 </p>
               </div>
               <div className="flex flex-col gap-3 sm:flex-row lg:flex-col [&>div]:w-full sm:[&>div]:w-auto lg:[&>div]:w-full">

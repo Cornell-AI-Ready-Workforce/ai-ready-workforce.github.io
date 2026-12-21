@@ -30,6 +30,7 @@ import {
   cardClass,
   containerClass,
   contactHref,
+  ghostButtonClass,
   headingSizeClass,
   heroHeadingClass,
   heroVariants,
@@ -84,7 +85,7 @@ const navItems: NavItem[] = [
   { label: "News", href: "#news" },
   { label: "Team", href: "#team" },
   { label: "Contact", href: "#contact" },
-  { label: "Partner With Us", href: withSiteBasePath("/partners/"), highlight: true },
+  { label: "Take Part", href: withSiteBasePath("/partners/"), highlight: true },
 ];
 
 // The hero headline cycles through these topics.
@@ -726,19 +727,25 @@ export function AIWLandingPage() {
             <Reveal className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-16">
               <div className="max-w-3xl">
                 <SectionLabel tone="inverted">Contact</SectionLabel>
-                <h2 className={cn("mt-4 text-white", headingSizeClass)}>Partner with us to build and validate AI-ready workforce simulations.</h2>
+                <h2 className={cn("mt-4 text-white", headingSizeClass)}>Take part in the research.</h2>
                 <p className="mt-5 max-w-2xl text-pretty text-lg leading-8 text-white/85">
-                  We are recruiting employer partners to co-design realistic use cases, pilot simulations, and evaluate evidence together.
+                  We work with employers, educators, and workforce organizations to design realistic simulations, run studies with their teams, and test what works. Everything we learn is published and released openly.
                 </p>
                 <p className="mt-6 flex items-start gap-2 text-sm leading-6 text-white/75">
                   <MapPinIcon aria-hidden="true" className="mt-1 size-4 shrink-0" />
                   Computing and Information Science Building 363, Cornell University, Ithaca, NY
                 </p>
               </div>
-              <CtaButton className={whiteButtonClass} href={contactHref}>
-                Contact the team
-                <MailIcon />
-              </CtaButton>
+              <div className="flex flex-col gap-3 sm:flex-row lg:flex-col [&>div]:w-full sm:[&>div]:w-auto lg:[&>div]:w-full">
+                <CtaButton className={cn(whiteButtonClass, "w-full")} href={withSiteBasePath("/partners/")}>
+                  Ways to take part
+                  <ArrowRightIcon data-icon="inline-end" />
+                </CtaButton>
+                <CtaButton className={cn(ghostButtonClass, "w-full border-white/60 bg-transparent px-7 hover:bg-white/10")} href={contactHref} variant="outline">
+                  Contact the team
+                  <MailIcon />
+                </CtaButton>
+              </div>
             </Reveal>
 
             <div className="mt-14 grid gap-10 border-t border-white/20 pt-10">
