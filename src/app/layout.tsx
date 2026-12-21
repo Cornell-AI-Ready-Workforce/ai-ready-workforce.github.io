@@ -50,6 +50,7 @@ export const metadata: Metadata = {
     description: siteDescription,
     images: ["/images/og-image.jpg"],
   },
+  verification: { google: "Ycj016SzZ2_79OhaX9LBAjPongTLDOCimuV93WCe5QM" },
   icons: {
     icon: [{ url: withSiteBasePath("/favicon.png"), type: "image/png" }],
     apple: [{ url: withSiteBasePath("/favicon.png"), type: "image/png" }],
