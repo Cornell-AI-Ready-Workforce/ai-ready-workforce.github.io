@@ -406,17 +406,16 @@ function FocusCard({ item }: { item: (typeof focusAreas)[number] }) {
   );
 }
 
-function ApproachStep({ item, index }: { item: (typeof approachSteps)[number]; index: number }) {
+function ApproachStep({ item }: { item: (typeof approachSteps)[number] }) {
   const Icon = item.icon;
 
   return (
-    <motion.div className="relative" variants={revealVariants}>
-      <div className="flex items-center gap-4">
-        <IconFrame icon={Icon} />
-        <span className="font-mono text-xs font-medium tracking-wide text-[#9b9b9b]">{String(index + 1).padStart(2, "0")}</span>
+    <motion.div className="flex items-start gap-4" variants={revealVariants}>
+      <IconFrame icon={Icon} />
+      <div>
+        <h3 className="font-serif text-xl font-normal leading-snug text-[#222222]">{item.title}</h3>
+        <p className="mt-2 text-[15px] leading-7 text-[#555]">{item.text}</p>
       </div>
-      <h3 className="mt-5 font-serif text-xl font-normal leading-snug text-[#222222]">{item.title}</h3>
-      <p className="mt-2 text-[15px] leading-7 text-[#555]">{item.text}</p>
     </motion.div>
   );
 }
@@ -594,7 +593,7 @@ export function AIWLandingPage() {
         <section id="about" className="relative overflow-hidden border-b border-[#dedede] bg-white">
           <div className="mx-auto max-w-[1304px] px-5 pb-20 pt-36 lg:px-8 lg:pb-28 lg:pt-48">
             <motion.div animate="visible" initial="hidden" variants={staggerVariants}>
-              <motion.h1 className={cn(heroHeadingClass, "max-w-5xl text-[#222222]")} variants={heroVariants}>
+              <motion.h1 className={cn(heroHeadingClass, "max-w-5xl text-[calc((100vw-2.5rem)/7.5)] text-[#222222] sm:text-[clamp(2.25rem,8vw,5.25rem)] leading-[1.02]")} variants={heroVariants}>
                 <span className="sr-only">Researching learning, assessment, credentials, feedback, and competencies for work with AI</span>
                 <span aria-hidden="true">
                   Researching <br className="sm:hidden" />
@@ -636,8 +635,8 @@ export function AIWLandingPage() {
               lead="We combine simulation-based learning with performance-based formative assessment. Instead of asking people what they can do, we observe how they do realistic work, give them feedback, and see how they improve."
             />
             <StaggerGroup className="mt-14 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-              {approachSteps.map((item, index) => (
-                <ApproachStep key={item.title} index={index} item={item} />
+              {approachSteps.map((item) => (
+                <ApproachStep key={item.title} item={item} />
               ))}
             </StaggerGroup>
 
