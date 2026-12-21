@@ -99,7 +99,7 @@ function RotatingWord({ words }: { words: string[] }) {
   }, [words.length]);
 
   return (
-    <span className="relative inline-flex overflow-hidden pb-[0.12em] align-bottom">
+    <span className="relative inline-flex overflow-hidden pb-[0.12em] align-baseline">
       <AnimatePresence initial={false} mode="popLayout">
         <motion.span
           key={words[index]}
