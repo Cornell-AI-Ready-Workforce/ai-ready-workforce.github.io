@@ -22,8 +22,9 @@ export const smoothEase: [number, number, number, number] = [0.22, 1, 0.36, 1];
 export const contactHref = "https://cornell.ca1.qualtrics.com/jfe/form/SV_bKKQKsOe0Y54mYm";
 
 // Shared type scale and surfaces so every section reads at the same rhythm.
-export const headingSizeClass = "text-balance text-3xl font-semibold leading-[1.1] tracking-[-0.02em] sm:text-4xl lg:text-[2.75rem]";
-export const heroHeadingClass = "text-balance text-[clamp(2.5rem,6vw,4.75rem)] font-semibold leading-[1.02] tracking-[-0.03em] text-white";
+export const headingSizeClass = "font-serif text-balance text-3xl font-normal leading-[1.08] tracking-[-0.015em] sm:text-4xl lg:text-[2.9rem]";
+// Hero headings take their color from the page (dark text on the light heroes).
+export const heroHeadingClass = "font-serif text-balance text-[clamp(2.6rem,6vw,5.25rem)] font-normal leading-[1.02] tracking-[-0.025em]";
 export const sectionHeadingClass = cn("mt-4 text-[#1f1f1f]", headingSizeClass);
 export const leadClass = "text-pretty text-lg leading-8 text-[#555]";
 export const sectionClass = "scroll-mt-16 px-5 py-20 lg:px-8 lg:py-24";
@@ -35,6 +36,7 @@ export const pillButtonClass =
   "h-12 rounded-full px-6 text-sm font-semibold has-data-[icon=inline-end]:pr-6 has-data-[icon=inline-start]:pl-6";
 export const primaryButtonClass = cn(pillButtonClass, "bg-[#b31b1b] text-white shadow-[0_12px_32px_-12px_rgba(179,27,27,0.7)] hover:bg-[#8f1414]");
 export const ghostButtonClass = cn(pillButtonClass, "border-white/30 bg-white/10 text-white backdrop-blur-md hover:bg-white/20 hover:text-white");
+export const outlineButtonClass = cn(pillButtonClass, "border-[#1f1f1f]/25 bg-transparent text-[#1f1f1f] hover:bg-[#1f1f1f]/[0.05]");
 export const whiteButtonClass = cn(pillButtonClass, "bg-white px-7 text-[#b31b1b] hover:bg-[#f2e9e4]");
 
 export const revealVariants: Variants = {
@@ -131,8 +133,8 @@ export function SectionLabel({ children, tone = "default" }: { children: ReactNo
   const inverted = tone === "inverted";
 
   return (
-    <p className={cn("inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.14em]", inverted ? "text-white/80" : "text-[#b31b1b]")}>
-      <span aria-hidden="true" className={cn("h-px w-6", inverted ? "bg-white/60" : "bg-[#b31b1b]")} />
+    <p className={cn("inline-flex items-center gap-2.5 font-mono text-[12px] font-medium uppercase tracking-[0.1em]", inverted ? "text-white/80" : "text-[#b31b1b]")}>
+      <span aria-hidden="true" className={cn("size-2 rounded-[2px] rounded-tl-[5px] rounded-br-[5px]", inverted ? "bg-white/70" : "bg-[#b31b1b]")} />
       {children}
     </p>
   );
@@ -160,7 +162,7 @@ export function SectionHeader({
   }
 
   return (
-    <Reveal className="grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-end lg:gap-16">
+    <Reveal className="grid gap-6 border-t border-[#d9d0c5] pt-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-end lg:gap-16">
       <div>
         <SectionLabel>{label}</SectionLabel>
         <h2 className={cn(sectionHeadingClass, "max-w-2xl")}>{title}</h2>
@@ -204,7 +206,7 @@ export function SiteHeader({ items }: { items: NavItem[] }) {
       animate="visible"
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-300",
-        "border-b border-[#e6e0d8] bg-[#fbfaf7]",
+        "border-b border-t-4 border-[#e6e0d8] border-t-[#b31b1b] bg-[#fbfaf7]",
         solid && "shadow-[0_8px_24px_-16px_rgba(31,31,31,0.25)]",
       )}
       initial="hidden"

@@ -62,11 +62,11 @@ export function VisionPaperPage() {
       <SiteHeader items={navItems} />
       <main className="min-h-screen overflow-x-hidden bg-[#fbfaf7] text-[#1f1f1f]">
         <PageHero label="Vision paper · September 2026" title="Room to Grow in the AI Economy">
-          <p className="mt-6 max-w-3xl text-pretty text-lg leading-8 text-white/80 sm:text-xl sm:leading-9">
+          <p className="mt-6 max-w-3xl text-pretty text-lg leading-8 text-[#4a4a4a] sm:text-xl sm:leading-9">
             Leveraging the power of simulations to reveal workers&apos; potential to grow alongside AI in three human capacities, and the evidence needed to know it works.
           </p>
-          <p className="mt-8 max-w-3xl text-sm leading-6 text-white/70">
-            <span className="font-semibold text-white">{authors.join(", ")}</span>
+          <p className="mt-8 max-w-3xl text-sm leading-6 text-[#666]">
+            <span className="font-semibold text-[#1f1f1f]">{authors.join(", ")}</span>
             <br />
             Cornell University · Written for the Laude Institute&apos;s Moonshots // ONE program
           </p>

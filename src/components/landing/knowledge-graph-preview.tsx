@@ -74,8 +74,8 @@ export function KnowledgeGraphPreview() {
   return (
     <Reveal className="mt-16 grid gap-10 overflow-hidden rounded-2xl border border-[#e6e0d8] bg-white p-7 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:items-center lg:gap-12 lg:p-10">
       <div>
-        <span className="inline-flex rounded-full bg-[#b31b1b]/[0.08] px-2.5 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-[#b31b1b]">In development</span>
-        <h3 className="mt-4 text-2xl font-semibold leading-tight tracking-[-0.01em] text-[#1f1f1f]">An open knowledge graph of AI fluency</h3>
+        <span className="inline-flex rounded-full bg-[#b31b1b]/[0.08] px-2.5 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-[#b31b1b]">In development</span>
+        <h3 className="mt-4 font-serif text-[1.85rem] font-normal leading-tight tracking-[-0.01em] text-[#1f1f1f]">An open knowledge graph of AI fluency</h3>
         <p className="mt-3 text-base leading-7 text-[#555]">
           We are mapping AI fluency into a graph that links broad competencies to specific skills, and skills to the observable behaviors that show them in a simulation. The graph will make explicit which behaviors count as evidence for which skill, guide feedback toward the next skill to work on, and let others build assessments and learning materials that fit the same map.
         </p>

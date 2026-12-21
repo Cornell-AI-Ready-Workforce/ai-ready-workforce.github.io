@@ -31,6 +31,7 @@ import {
   containerClass,
   contactHref,
   ghostButtonClass,
+  outlineButtonClass,
   headingSizeClass,
   heroHeadingClass,
   heroVariants,
@@ -178,11 +179,7 @@ export function PartnersPage() {
     <MotionConfig reducedMotion="user" transition={{ ease: smoothEase }}>
       <SiteHeader items={navItems} />
       <main className="min-h-screen overflow-x-hidden bg-[#fbfaf7] text-[#1f1f1f]">
-        <section className="relative overflow-hidden bg-[#120f0d] text-white">
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-[radial-gradient(ellipse_at_85%_10%,rgba(179,27,27,0.38),transparent_55%),radial-gradient(ellipse_at_0%_100%,rgba(179,27,27,0.16),transparent_50%)]"
-          />
+        <section className="relative overflow-hidden border-b border-[#e6e0d8] bg-[#f4f0ea] text-[#1f1f1f]">
           <div className="relative z-10 mx-auto max-w-[1304px] px-5 pb-20 pt-32 lg:px-8 lg:pb-28 lg:pt-44">
             <motion.div
               animate="visible"
@@ -191,12 +188,12 @@ export function PartnersPage() {
               variants={staggerVariants}
             >
               <motion.div variants={heroVariants}>
-                <SectionLabel tone="inverted">For Employers</SectionLabel>
+                <SectionLabel>For Employers</SectionLabel>
               </motion.div>
               <motion.h1 className={cn("mt-5", heroHeadingClass)} variants={heroVariants}>
                 Partner with us
               </motion.h1>
-              <motion.p className="mt-6 max-w-3xl text-pretty text-lg leading-8 text-white/80 sm:text-xl sm:leading-9" variants={heroVariants}>
+              <motion.p className="mt-6 max-w-3xl text-pretty text-lg leading-8 text-[#4a4a4a] sm:text-xl sm:leading-9" variants={heroVariants}>
                 We build and validate realistic work simulations that measure whether people can actually do their work well with AI in it — not whether they finished a course or say they feel confident. Partner organizations shape what we build, run it with their own teams, and see the results first.
               </motion.p>
               <motion.div className="mt-10 flex flex-col gap-3 sm:flex-row [&>div]:w-full sm:[&>div]:w-auto" variants={heroVariants}>
@@ -204,14 +201,14 @@ export function PartnersPage() {
                   Start a conversation
                   <ArrowRightIcon data-icon="inline-end" />
                 </CtaButton>
-                <CtaButton className={cn(ghostButtonClass, "w-full sm:w-auto")} href="#cta" variant="outline">
+                <CtaButton className={cn(outlineButtonClass, "w-full sm:w-auto")} href="#cta" variant="outline">
                   Book 30 minutes
                 </CtaButton>
               </motion.div>
-              <motion.ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/70" variants={heroVariants}>
+              <motion.ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-[#555]" variants={heroVariants}>
                 {heroAssurances.map((item) => (
                   <li key={item} className="inline-flex items-center gap-2">
-                    <CheckIcon aria-hidden="true" className="size-4 text-white" />
+                    <CheckIcon aria-hidden="true" className="size-4 text-[#b31b1b]" />
                     {item}
                   </li>
                 ))}

@@ -6,15 +6,11 @@ import { motion } from "motion/react";
 import { SectionLabel, heroHeadingClass, heroVariants, staggerVariants } from "@/components/site/site-ui";
 import { cn } from "@/lib/utils";
 
-/** Dark hero for inner pages (Resources, Vision Paper), matching the Partners page hero. */
+/** Light editorial hero for inner pages (Resources, Vision Paper), matching the home and Partners heroes. */
 export function PageHero({ label, title, children }: { label: string; title: ReactNode; children?: ReactNode }) {
 
   return (
-    <section className="relative overflow-hidden bg-[#120f0d] text-white">
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-[radial-gradient(ellipse_at_85%_10%,rgba(179,27,27,0.38),transparent_55%),radial-gradient(ellipse_at_0%_100%,rgba(179,27,27,0.16),transparent_50%)]"
-      />
+    <section className="relative overflow-hidden border-b border-[#e6e0d8] bg-[#f4f0ea] text-[#1f1f1f]">
       <div className="relative z-10 mx-auto max-w-[1304px] px-5 pb-16 pt-32 lg:px-8 lg:pb-24 lg:pt-44">
         <motion.div
           animate="visible"
@@ -23,7 +19,7 @@ export function PageHero({ label, title, children }: { label: string; title: Rea
           variants={staggerVariants}
         >
           <motion.div variants={heroVariants}>
-            <SectionLabel tone="inverted">{label}</SectionLabel>
+            <SectionLabel>{label}</SectionLabel>
           </motion.div>
           <motion.h1 className={cn("mt-5", heroHeadingClass)} variants={heroVariants}>
             {title}

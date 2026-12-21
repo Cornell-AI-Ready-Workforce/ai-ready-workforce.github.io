@@ -44,7 +44,7 @@ export function ResourcesPage() {
       <SiteHeader items={navItems} />
       <main className="min-h-screen overflow-x-hidden bg-[#fbfaf7] text-[#1f1f1f]">
         <PageHero label="Resources" title="Papers, software, and tools from our work">
-          <p className="mt-6 max-w-3xl text-pretty text-lg leading-8 text-white/80 sm:text-xl sm:leading-9">
+          <p className="mt-6 max-w-3xl text-pretty text-lg leading-8 text-[#4a4a4a] sm:text-xl sm:leading-9">
             We publish our methods and release our software openly so that others can use, test, and improve on them.
           </p>
         </PageHero>

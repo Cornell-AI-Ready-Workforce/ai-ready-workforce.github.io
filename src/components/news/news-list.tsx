@@ -20,10 +20,10 @@ export function NewsList() {
             <time className="text-sm font-semibold text-[#1f1f1f]" dateTime={item.date}>
               {item.displayDate}
             </time>
-            <p className="mt-1 text-xs font-semibold uppercase tracking-[0.14em] text-[#b31b1b]">{item.kind}</p>
+            <p className="mt-1 font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-[#b31b1b]">{item.kind}</p>
           </div>
           <div className="max-w-3xl">
-            <h3 className="text-lg font-semibold leading-snug text-[#1f1f1f] sm:text-xl">{item.title}</h3>
+            <h3 className="font-serif text-xl font-normal leading-snug text-[#1f1f1f] sm:text-2xl">{item.title}</h3>
             <p className="mt-2 text-base leading-7 text-[#555]">{item.text}</p>
             <p className="mt-2 inline-flex items-center gap-1.5 text-sm text-[#777]">
               <MapPinIcon aria-hidden="true" className="size-3.5 shrink-0" />
