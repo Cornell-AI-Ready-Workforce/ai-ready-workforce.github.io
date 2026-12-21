@@ -1,14 +1,13 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 
 import { SectionLabel, heroHeadingClass, heroVariants, staggerVariants } from "@/components/site/site-ui";
 import { cn } from "@/lib/utils";
 
 /** Dark hero for inner pages (Resources, Vision Paper), matching the Partners page hero. */
 export function PageHero({ label, title, children }: { label: string; title: ReactNode; children?: ReactNode }) {
-  const reducedMotion = useReducedMotion();
 
   return (
     <section className="relative overflow-hidden bg-[#120f0d] text-white">
@@ -18,9 +17,9 @@ export function PageHero({ label, title, children }: { label: string; title: Rea
       />
       <div className="relative z-10 mx-auto max-w-[1304px] px-5 pb-16 pt-32 lg:px-8 lg:pb-24 lg:pt-44">
         <motion.div
-          animate={reducedMotion ? undefined : "visible"}
+          animate="visible"
           className="max-w-4xl"
-          initial={reducedMotion ? undefined : "hidden"}
+          initial="hidden"
           variants={staggerVariants}
         >
           <motion.div variants={heroVariants}>

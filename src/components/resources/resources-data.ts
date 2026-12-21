@@ -3,7 +3,7 @@
 
 import { withSiteBasePath } from "@/lib/site-path";
 
-export type ResourceKind = "Vision paper" | "Open-source software" | "AI skill" | "Research software";
+export type ResourceKind = "Vision paper" | "Open-source software" | "Open assessments" | "AI skill" | "Research software";
 
 export type Resource = {
   id: string;
@@ -37,6 +37,18 @@ export const resources: Resource[] = [
     date: "December 2026",
     text: "The platform behind our simulations. A person works on a realistic task with source documents, editable outputs, and an AI assistant. The platform records the conversation, edits, and submitted work, and an AI scorer rates each AI fluency dimension, citing evidence from what the person did. Feedback and a second task follow.",
     href: "https://github.com/Cornell-AI-Ready-Workforce/AI-Ready-Workforce",
+    linkLabel: "View on GitHub",
+    external: true,
+    featured: true,
+    meta: "MIT license",
+  },
+  {
+    id: "sample-assessments",
+    kind: "Open assessments",
+    title: "Sample assessments",
+    date: "December 2026",
+    text: "Four ready-to-run scenarios for the platform: the Recovery Day assessment and three 15-minute skill-practice tasks. Each comes with the participant's source files, a reviewer key, and the scoring rubric. All organizations, people, and data in them are fictional.",
+    href: "https://github.com/Cornell-AI-Ready-Workforce/sample-assessments",
     linkLabel: "View on GitHub",
     external: true,
     featured: true,

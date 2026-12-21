@@ -3,9 +3,11 @@ import type { Metadata } from "next";
 import { ResourcesPage } from "@/components/resources/resources-page";
 
 export const metadata: Metadata = {
-  title: "Resources — Cornell AI-Ready Workforce Initiative",
+  title: "Open Resources: Simulations, Assessments, and Software",
   description:
-    "Our vision paper and open-source software from the Cornell AI-Ready Workforce Initiative: the simulation platform, the AI Fluency Review skill, and the relational fluency study apps.",
+    "Free, open-source resources from the Cornell AI-Ready Workforce Initiative: the AI fluency simulation platform, sample assessments with rubrics, the AI Fluency Review skill, the relational fluency study apps, and our vision paper.",
+  alternates: { canonical: "/resources/" },
+  openGraph: { url: "/resources/", images: ["/images/og-image.jpg"] },
 };
 
 export default function Resources() {

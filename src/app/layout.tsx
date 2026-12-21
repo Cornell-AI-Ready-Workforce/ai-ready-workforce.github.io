@@ -3,17 +3,92 @@ import "./globals.css";
 import { Inter } from "next/font/google";
 import { cn } from "@/lib/utils";
 import { withSiteBasePath } from "@/lib/site-path";
+import { siteDescription, siteName, siteOrigin } from "@/lib/site-meta";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
 export const metadata: Metadata = {
-  title: "AI-Ready Workforce",
-  description:
-    "A Cornell research initiative building simulation-based assessments, evidence traces, and human review methods for AI-ready skills.",
+  metadataBase: new URL(siteOrigin),
+  title: {
+    default: "Cornell AI-Ready Workforce Initiative | Measuring and Developing Skills for Work with AI",
+    template: `%s | ${siteName}`,
+  },
+  description: siteDescription,
+  applicationName: siteName,
+  keywords: [
+    "AI-ready workforce",
+    "AI fluency",
+    "AI fluency assessment",
+    "relational fluency",
+    "adaptive flexibility",
+    "work simulations",
+    "simulation-based assessment",
+    "performance-based assessment",
+    "formative assessment",
+    "skills-based hiring",
+    "upskilling",
+    "open source",
+    "Cornell University",
+  ],
+  authors: [{ name: siteName, url: siteOrigin }],
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    siteName,
+    url: "/",
+    title: "Cornell AI-Ready Workforce Initiative",
+    description: siteDescription,
+    locale: "en_US",
+    images: [{ url: "/images/og-image.jpg", width: 1200, height: 630, alt: "Cornell AI-Ready Workforce Initiative: measuring and developing the skills people need to work with AI" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Cornell AI-Ready Workforce Initiative",
+    description: siteDescription,
+    images: ["/images/og-image.jpg"],
+  },
   icons: {
     icon: [{ url: withSiteBasePath("/favicon.png"), type: "image/png" }],
     apple: [{ url: withSiteBasePath("/favicon.png"), type: "image/png" }],
   },
+};
+
+// Structured data so search engines know who runs the site and what it is.
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["ResearchProject", "Organization"],
+      "@id": `${siteOrigin}/#organization`,
+      name: siteName,
+      alternateName: ["AI-Ready Workforce", "Cornell AI-Ready Workforce", "AIW"],
+      url: siteOrigin,
+      logo: `${siteOrigin}/images/aiw-logo.png`,
+      description: siteDescription,
+      parentOrganization: { "@type": "CollegeOrUniversity", name: "Cornell University", url: "https://www.cornell.edu" },
+      funder: [
+        { "@type": "Organization", name: "Laude Institute" },
+        { "@type": "Organization", name: "Cornell Center for Social Sciences" },
+      ],
+      knowsAbout: ["AI fluency", "Relational fluency", "Adaptive flexibility", "Simulation-based assessment", "Formative assessment", "Workforce development"],
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "Computing and Information Science Building 363",
+        addressLocality: "Ithaca",
+        addressRegion: "NY",
+        addressCountry: "US",
+      },
+      sameAs: ["https://github.com/Cornell-AI-Ready-Workforce"],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteOrigin}/#website`,
+      url: siteOrigin,
+      name: siteName,
+      publisher: { "@id": `${siteOrigin}/#organization` },
+      inLanguage: "en",
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -23,7 +98,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={cn("font-sans", inter.variable)}>
-      <body>{children}</body>
+      <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
+        {children}
+      </body>
     </html>
   );
 }
