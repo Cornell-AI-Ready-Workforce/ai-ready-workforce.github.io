@@ -12,6 +12,7 @@ import {
   FileSearchIcon,
   MailIcon,
   MapPinIcon,
+  MicIcon,
   PlayIcon,
   RepeatIcon,
   ScaleIcon,
@@ -51,7 +52,18 @@ import { cn } from "@/lib/utils";
 import { FocusTiles } from "@/components/site/tile-motif";
 
 import { KnowledgeGraphPreview } from "./knowledge-graph-preview";
-import { demoVideos, sampleAssessmentsHref, simulations, tryoutHref, type DemoVideo, type Simulation } from "./simulations";
+import {
+  demoVideos,
+  relationalFluencyHref,
+  relationalRaterHref,
+  relationalScenarios,
+  sampleAssessmentsHref,
+  simulations,
+  tryoutHref,
+  type DemoVideo,
+  type RelationalScenario,
+  type Simulation,
+} from "./simulations";
 
 type Person = {
   name: string;
@@ -152,7 +164,7 @@ const approachSteps = [
   {
     icon: SearchCheckIcon,
     title: "Scores tied to evidence",
-    text: "An AI scorer rates each skill and cites the behavior behind every rating. Trained human reviewers calibrate and audit the scores.",
+    text: "An AI scorer rates each skill and cites the behavior behind every rating, so that trained human reviewers can calibrate and audit the scores.",
   },
   {
     icon: RepeatIcon,
@@ -165,7 +177,7 @@ const approachPrinciples = [
   {
     icon: BadgeCheckIcon,
     title: "Empirically validated",
-    text: "We test whether scores are reliable, fair, and predictive of real performance in studies with learners, workers, and partner organizations, and revise simulations based on the evidence.",
+    text: "We are testing whether scores are reliable, fair, and predictive of real performance in studies with learners, workers, and partner organizations, and we revise simulations based on the evidence.",
   },
   {
     icon: UnlockIcon,
@@ -467,6 +479,36 @@ function SimulationCard({ simulation, featured = false }: { simulation: Simulati
   );
 }
 
+function RelationalCard({ scenario }: { scenario: RelationalScenario }) {
+  return (
+    <motion.article className={cn(cardClass, "flex flex-col p-6")} variants={revealVariants}>
+      <p className="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-[#b31b1b]">{scenario.construct}</p>
+      <h4 className="mt-3 font-serif text-2xl font-normal leading-tight text-[#222222]">{scenario.title}</h4>
+      <p className="mt-2 flex-1 text-[15px] leading-7 text-[#555]">{scenario.situation}</p>
+      <div className="mt-5 flex items-center justify-between gap-3 border-t border-[#e8e8e8] pt-4">
+        <div className="flex -space-x-2" aria-label={`AI characters: ${scenario.characters.join(", ")}`}>
+          {scenario.characters.map((name, i) => (
+            <span
+              key={name}
+              className={cn(
+                "grid size-8 place-items-center rounded-full text-xs font-semibold ring-2 ring-white",
+                i === 0 ? "bg-[#222222] text-white" : i === 1 ? "bg-[#9d9d9d] text-white" : "bg-[#d2d2d2] text-[#222222]",
+              )}
+              title={name}
+            >
+              {name[0]}
+            </span>
+          ))}
+        </div>
+        <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.06em] text-[#666]">
+          <MicIcon aria-hidden="true" className="size-3.5" />
+          {scenario.setting}
+        </span>
+      </div>
+    </motion.article>
+  );
+}
+
 function VideoTile({ video }: { video: DemoVideo }) {
   return (
     <motion.figure className="group" variants={revealVariants}>
@@ -654,8 +696,40 @@ export function AIWLandingPage() {
               </Reveal>
             </div>
 
+            <div id="relational-fluency" className="mt-20 scroll-mt-24">
+              <SubsectionHeading
+                title="Relational fluency: voice conversations with AI characters"
+                text="Our relational fluency platform puts people into four spoken workplace conversations, each five to ten minutes long, with AI characters who react to what they say. Trained raters then score each conversation blind, citing a moment from the conversation for every score. Both the conversation app and the rating app are open source; a public demo is coming."
+              />
+              <StaggerGroup className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+                {relationalScenarios.map((scenario) => (
+                  <RelationalCard key={scenario.title} scenario={scenario} />
+                ))}
+              </StaggerGroup>
+              <Reveal className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
+                <a
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#b31b1b] underline-offset-4 hover:underline"
+                  href={relationalFluencyHref}
+                  rel="noreferrer"
+                  target="_blank"
+                >
+                  Conversation app on GitHub
+                  <ArrowUpRightIcon aria-hidden="true" className="size-4" />
+                </a>
+                <a
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#b31b1b] underline-offset-4 hover:underline"
+                  href={relationalRaterHref}
+                  rel="noreferrer"
+                  target="_blank"
+                >
+                  Rating app on GitHub
+                  <ArrowUpRightIcon aria-hidden="true" className="size-4" />
+                </a>
+              </Reveal>
+            </div>
+
             <div id="videos" className="mt-20 scroll-mt-24">
-              <SubsectionHeading title="See the simulations in action" text="Short walkthroughs of the platform, from the first request to feedback." />
+              <SubsectionHeading title="See the simulations in action" text="Short walkthroughs of the simulations and the relational fluency conversations." />
               <StaggerGroup className="mt-8 grid gap-6 md:grid-cols-3">
                 {demoVideos.map((video) => (
                   <VideoTile key={video.title} video={video} />
