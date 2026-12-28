@@ -8,7 +8,7 @@ export const sampleAssessmentsHref = "https://github.com/Cornell-AI-Ready-Workfo
 
 export type Simulation = {
   key: string;
-  type: "Full assessment" | "Skill practice";
+  type: "Full assessment" | "Skill practice" | "One-on-one" | "Group meeting";
   title: string;
   time: string;
   skills: string[];
@@ -78,46 +78,48 @@ export const demoVideos: DemoVideo[] = [
   },
 ];
 
-// The relational fluency study platform (github.com/Cornell-AI-Ready-Workforce/relational-fluency).
-// Scenario text follows the form A scenarios in that repository's README.
+// The relational fluency platform (github.com/Cornell-AI-Ready-Workforce/relational-fluency).
+// The four conversations on that platform's public Tryout page. Titles, skills and
+// descriptions match the page; the pictures are crops of the scenario art there.
+export const relationalTryoutHref = "https://rf.ai-ready-workforce.ai.cornell.edu/tryout";
 export const relationalFluencyHref = "https://github.com/Cornell-AI-Ready-Workforce/relational-fluency";
 export const relationalRaterHref = "https://github.com/Cornell-AI-Ready-Workforce/relational-fluency-rater";
 
-export type RelationalScenario = {
-  construct: string;
-  title: string;
-  setting: "One-on-one" | "Group meeting";
-  characters: string[];
-  situation: string;
-};
-
-export const relationalScenarios: RelationalScenario[] = [
+export const relationalScenarios: Simulation[] = [
   {
-    construct: "Conflict management",
-    title: "Taken credit",
-    setting: "One-on-one",
-    characters: ["Riley", "Sam"],
-    situation: "A peer has again presented your analysis to leadership as his own. A colleague urges you to hit back, and then you run into him by the elevators.",
-  },
-  {
-    construct: "Influence",
-    title: "Promised raise",
-    setting: "One-on-one",
-    characters: ["Morgan"],
-    situation: "The raise you were promised never came, and your workload has grown. Your manager answers with one objection after another.",
-  },
-  {
-    construct: "Inspirational leadership",
+    key: "after-resignations",
+    type: "Group meeting",
     title: "After resignations",
-    setting: "Group meeting",
-    characters: ["Alex", "Jordan", "Casey"],
-    situation: "You are the interim lead of a team after two colleagues quit. One challenges you openly, one says he is fine, and one is overloaded.",
+    time: "10 min",
+    skills: ["Inspirational leadership"],
+    description: "You are the interim lead of a team after two colleagues quit. One challenges you openly, one says he is fine, and one is overloaded.",
+    art: "/images/cases/rf-after-resignations-wide.webp",
   },
   {
-    construct: "Teamwork",
+    key: "taken-credit",
+    type: "One-on-one",
+    title: "Taken credit",
+    time: "10 min",
+    skills: ["Conflict management"],
+    description: "A peer has again presented your analysis to leadership as his own. A colleague urges you to hit back, and then you run into him by the elevators.",
+    art: "/images/cases/rf-taken-credit-tile.webp",
+  },
+  {
+    key: "promised-raise",
+    type: "One-on-one",
+    title: "Promised raise",
+    time: "10 min",
+    skills: ["Influence"],
+    description: "The raise you were promised never came, and your workload has grown. Your manager answers with one objection after another.",
+    art: "/images/cases/rf-promised-raise-tile.webp",
+  },
+  {
+    key: "internal-rollout",
+    type: "Group meeting",
     title: "Internal rollout",
-    setting: "Group meeting",
-    characters: ["Dan", "Priya", "Chris"],
-    situation: "In a planning session, one colleague talks over the person with the key insight and relabels another's idea as his own.",
+    time: "10 min",
+    skills: ["Teamwork"],
+    description: "In a planning session, one colleague talks over the person with the key insight and relabels another's idea as his own.",
+    art: "/images/cases/rf-internal-rollout-tile.webp",
   },
 ];
