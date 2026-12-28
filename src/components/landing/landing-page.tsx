@@ -12,7 +12,6 @@ import {
   FileSearchIcon,
   MailIcon,
   MapPinIcon,
-  MicIcon,
   PlayIcon,
   RepeatIcon,
   ScaleIcon,
@@ -52,16 +51,17 @@ import { cn } from "@/lib/utils";
 import { FocusTiles } from "@/components/site/tile-motif";
 
 import { KnowledgeGraphPreview } from "./knowledge-graph-preview";
+import { CardScene } from "./scenes/card-scene";
 import {
   demoVideos,
   relationalFluencyHref,
   relationalRaterHref,
   relationalScenarios,
+  relationalTryoutHref,
   sampleAssessmentsHref,
   simulations,
   tryoutHref,
   type DemoVideo,
-  type RelationalScenario,
   type Simulation,
 } from "./simulations";
 
@@ -420,7 +420,7 @@ function ApproachStep({ item }: { item: (typeof approachSteps)[number] }) {
   );
 }
 
-function SimulationCard({ simulation, featured = false }: { simulation: Simulation; featured?: boolean }) {
+function SimulationCard({ simulation, featured = false, href = tryoutHref, at = 0 }: { simulation: Simulation; featured?: boolean; href?: string; at?: number }) {
   return (
     <motion.article
       className={cn(
@@ -440,6 +440,7 @@ function SimulationCard({ simulation, featured = false }: { simulation: Simulati
           src={withSiteBasePath(simulation.art)}
           unoptimized
         />
+        <CardScene at={at} featured={featured} scene={simulation.key} />
       </div>
       <div className={cn("flex flex-1 flex-col", featured ? "p-7 lg:p-10" : "p-6")}>
         <div className="flex items-center justify-between gap-3">
@@ -452,7 +453,7 @@ function SimulationCard({ simulation, featured = false }: { simulation: Simulati
         <h4 className={cn("mt-4 font-serif font-normal leading-tight tracking-[-0.01em] text-[#222222]", featured ? "text-4xl" : "text-2xl")}>
           <a
             className="after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-[#b31b1b]"
-            href={tryoutHref}
+            href={href}
             rel="noreferrer"
             target="_blank"
           >
@@ -473,36 +474,6 @@ function SimulationCard({ simulation, featured = false }: { simulation: Simulati
             <ArrowUpRightIcon aria-hidden="true" className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </p>
         ) : null}
-      </div>
-    </motion.article>
-  );
-}
-
-function RelationalCard({ scenario }: { scenario: RelationalScenario }) {
-  return (
-    <motion.article className={cn(cardClass, "flex flex-col p-6")} variants={revealVariants}>
-      <p className="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-[#b31b1b]">{scenario.construct}</p>
-      <h4 className="mt-3 font-serif text-2xl font-normal leading-tight text-[#222222]">{scenario.title}</h4>
-      <p className="mt-2 flex-1 text-[15px] leading-7 text-[#555]">{scenario.situation}</p>
-      <div className="mt-5 flex items-center justify-between gap-3 border-t border-[#e8e8e8] pt-4">
-        <div className="flex -space-x-2" aria-label={`AI characters: ${scenario.characters.join(", ")}`}>
-          {scenario.characters.map((name, i) => (
-            <span
-              key={name}
-              className={cn(
-                "grid size-8 place-items-center rounded-full text-xs font-semibold ring-2 ring-white",
-                i === 0 ? "bg-[#222222] text-white" : i === 1 ? "bg-[#9d9d9d] text-white" : "bg-[#d2d2d2] text-[#222222]",
-              )}
-              title={name}
-            >
-              {name[0]}
-            </span>
-          ))}
-        </div>
-        <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.06em] text-[#666]">
-          <MicIcon aria-hidden="true" className="size-3.5" />
-          {scenario.setting}
-        </span>
       </div>
     </motion.article>
   );
@@ -585,6 +556,7 @@ function PersonCard({ person }: { person: Person }) {
 
 export function AIWLandingPage() {
   const [featuredSimulation, ...practiceSimulations] = simulations;
+  const [featuredConversation, ...conversations] = relationalScenarios;
 
   return (
     <MotionConfig reducedMotion="user" transition={{ ease: smoothEase }}>
@@ -673,9 +645,9 @@ export function AIWLandingPage() {
                 text="Four public scenarios run on our simulation platform: one full assessment and three short skill-practice tasks. All organizations, people, and data in them are fictional."
               />
               <StaggerGroup className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-                <SimulationCard featured simulation={featuredSimulation} />
-                {practiceSimulations.map((simulation) => (
-                  <SimulationCard key={simulation.key} simulation={simulation} />
+                <SimulationCard at={0.1} featured simulation={featuredSimulation} />
+                {practiceSimulations.map((simulation, i) => (
+                  <SimulationCard at={0.4 + i * 0.13} key={simulation.key} simulation={simulation} />
                 ))}
               </StaggerGroup>
               <Reveal className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
@@ -698,14 +670,19 @@ export function AIWLandingPage() {
             <div id="relational-fluency" className="mt-20 scroll-mt-24">
               <SubsectionHeading
                 title="Relational fluency: voice conversations with AI characters"
-                text="Our relational fluency platform puts people into four spoken workplace conversations, each five to ten minutes long, with AI characters who react to what they say. Trained raters then score each conversation blind, citing a moment from the conversation for every score. Both the conversation app and the rating app are open source; a public demo is coming."
+                text="Our relational fluency platform puts people into four spoken workplace conversations, each five to ten minutes long, with AI characters who react to what they say. Trained raters then score each conversation blind, citing a moment from the conversation for every score. Both the conversation app and the rating app are open source, and you can try the four conversations on our Tryout page."
               />
-              <StaggerGroup className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
-                {relationalScenarios.map((scenario) => (
-                  <RelationalCard key={scenario.title} scenario={scenario} />
+              <StaggerGroup className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+                <SimulationCard at={0.1} featured href={relationalTryoutHref} simulation={featuredConversation} />
+                {conversations.map((conversation, i) => (
+                  <SimulationCard at={0.4 + i * 0.13} key={conversation.key} href={relationalTryoutHref} simulation={conversation} />
                 ))}
               </StaggerGroup>
-              <Reveal className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
+              <Reveal className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
+                <CtaButton className={primaryButtonClass} href={relationalTryoutHref}>
+                  Open the Tryout page
+                  <ArrowUpRightIcon data-icon="inline-end" />
+                </CtaButton>
                 <a
                   className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#b31b1b] underline-offset-4 hover:underline"
                   href={relationalFluencyHref}
