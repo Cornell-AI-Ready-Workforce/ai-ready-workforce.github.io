@@ -51,6 +51,7 @@ import { cn } from "@/lib/utils";
 import { FocusTiles } from "@/components/site/tile-motif";
 
 import { KnowledgeGraphPreview } from "./knowledge-graph-preview";
+import { CardScene } from "./scenes/card-scene";
 import {
   demoVideos,
   relationalFluencyHref,
@@ -419,7 +420,7 @@ function ApproachStep({ item }: { item: (typeof approachSteps)[number] }) {
   );
 }
 
-function SimulationCard({ simulation, featured = false, href = tryoutHref }: { simulation: Simulation; featured?: boolean; href?: string }) {
+function SimulationCard({ simulation, featured = false, href = tryoutHref, at = 0 }: { simulation: Simulation; featured?: boolean; href?: string; at?: number }) {
   return (
     <motion.article
       className={cn(
@@ -439,6 +440,7 @@ function SimulationCard({ simulation, featured = false, href = tryoutHref }: { s
           src={withSiteBasePath(simulation.art)}
           unoptimized
         />
+        <CardScene at={at} featured={featured} scene={simulation.key} />
       </div>
       <div className={cn("flex flex-1 flex-col", featured ? "p-7 lg:p-10" : "p-6")}>
         <div className="flex items-center justify-between gap-3">
@@ -643,9 +645,9 @@ export function AIWLandingPage() {
                 text="Four public scenarios run on our simulation platform: one full assessment and three short skill-practice tasks. All organizations, people, and data in them are fictional."
               />
               <StaggerGroup className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-                <SimulationCard featured simulation={featuredSimulation} />
-                {practiceSimulations.map((simulation) => (
-                  <SimulationCard key={simulation.key} simulation={simulation} />
+                <SimulationCard at={0.1} featured simulation={featuredSimulation} />
+                {practiceSimulations.map((simulation, i) => (
+                  <SimulationCard at={0.4 + i * 0.13} key={simulation.key} simulation={simulation} />
                 ))}
               </StaggerGroup>
               <Reveal className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
@@ -671,9 +673,9 @@ export function AIWLandingPage() {
                 text="Our relational fluency platform puts people into four spoken workplace conversations, each five to ten minutes long, with AI characters who react to what they say. Trained raters then score each conversation blind, citing a moment from the conversation for every score. Both the conversation app and the rating app are open source, and you can try the four conversations on our Tryout page."
               />
               <StaggerGroup className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-                <SimulationCard featured href={relationalTryoutHref} simulation={featuredConversation} />
-                {conversations.map((conversation) => (
-                  <SimulationCard key={conversation.key} href={relationalTryoutHref} simulation={conversation} />
+                <SimulationCard at={0.1} featured href={relationalTryoutHref} simulation={featuredConversation} />
+                {conversations.map((conversation, i) => (
+                  <SimulationCard at={0.4 + i * 0.13} key={conversation.key} href={relationalTryoutHref} simulation={conversation} />
                 ))}
               </StaggerGroup>
               <Reveal className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
